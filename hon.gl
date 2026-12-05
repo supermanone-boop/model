@@ -1,0 +1,175 @@
+
+"use strict";
+(()=>{
+const C=window.Cesium,g=window.geofs;
+if(!C||!g?.api?.viewer){
+alert("GeoFSが読み込まれていません");
+return;
+}
+
+window.__honGLBPlacement?.destroy?.();
+
+const scene=g.api.viewer.scene;
+const BASE="https://huggingface.co/supermanone-boop/osaka/resolve/main/";
+const LON=113.917782;
+const LAT=22.309450;
+
+const configs=[
+{
+file:"honkan.glb",
+east:130,north:-710,height:2,
+scale:0.95,rz:51,rx:0,ry:0,
+light:1.59,diffuse:2,specular:2
+},
+{
+file:"honbuil.glb",
+east:670,north:465,height:77.6,
+scale:0.995,rz:51.5,rx:0,ry:0,
+light:1.28,diffuse:2,specular:2
+},
+{
+file:"hont1.glb",
+east:165,north:-670,height:0,
+scale:0.95,rz:52,rx:0,ry:0,
+light:0.8,diffuse:2,specular:2
+},
+{
+file:"hont2.glb",
+east:98,north:-700,height:0,
+scale:0.95,rz:52,rx:0,ry:0,
+light:1,diffuse:2,specular:2
+},
+{
+file:"hont3.glb",
+east:1350,north:760,height:21.5,
+scale:1,rz:51,rx:0,ry:0,
+light:1.26,diffuse:2,specular:2
+},
+{
+file:"hont4.glb",
+east:820,north:-2520,height:0,
+scale:0.97,rz:51,rx:0,ry:0,
+light:0.8,diffuse:2,specular:2
+}
+];
+
+const records=[];
+let destroyed=false;
+
+function getPosition(s){
+const origin=C.Cartesian3.fromDegrees(LON,LAT,0);
+const frame=C.Transforms.eastNorthUpToFixedFrame(origin);
+const local=new C.Cartesian3(s.east,s.north,0);
+
+const horizontal=C.Matrix4.multiplyByPoint(
+frame,local,new C.Cartesian3()
+);
+
+const carto=C.Cartographic.fromCartesian(horizontal);
+
+let terrain=scene.globe.getHeight(carto);
+if(!Number.isFinite(terrain))terrain=0;
+
+return C.Cartesian3.fromRadians(
+carto.longitude,
+carto.latitude,
+terrain+s.height
+);
+}
+
+function placeModel(model,s){
+const position=getPosition(s);
+
+const hpr=new C.HeadingPitchRoll(
+C.Math.toRadians(s.rz),
+C.Math.toRadians(s.rx),
+C.Math.toRadians(s.ry)
+);
+
+model.modelMatrix=
+C.Transforms.headingPitchRollToFixedFrame(
+position,
+hpr,
+C.Ellipsoid.WGS84,
+C.Transforms.eastNorthUpToFixedFrame
+);
+
+model.scale=s.scale;
+model.color=new C.Color(s.light,s.light,s.light,1);
+model.imageBasedLightingFactor=
+new C.Cartesian2(s.diffuse,s.specular);
+}
+
+function load(config){
+if(destroyed)return;
+
+const record={
+file:config.file,
+model:null,
+loaded:false,
+error:null
+};
+
+records.push(record);
+
+try{
+const model=C.Model.fromGltf({
+url:BASE+config.file,
+modelMatrix:C.Matrix4.IDENTITY,
+scale:config.scale
+});
+
+record.model=scene.primitives.add(model);
+record.model.show=false;
+
+const ready=record.model.readyPromise;
+
+Promise.resolve(ready).then(()=>{
+if(destroyed){
+if(record.model){
+scene.primitives.remove(record.model);
+record.model=null;
+}
+return;
+}
+
+placeModel(record.model,config);
+record.model.show=true;
+record.loaded=true;
+
+console.log("GLB配置完了:",config.file);
+
+}).catch(e=>{
+record.error=e;
+if(record.model){
+scene.primitives.remove(record.model);
+record.model=null;
+}
+console.error("GLB読み込み失敗:",config.file,e);
+});
+
+}catch(e){
+record.error=e;
+console.error("GLB生成失敗:",config.file,e);
+}
+}
+
+configs.forEach(load);
+
+window.__honGLBPlacement={
+records,
+configs,
+
+destroy(){
+destroyed=true;
+records.forEach(record=>{
+if(record.model){
+scene.primitives.remove(record.model);
+record.model=null;
+}
+});
+records.length=0;
+}
+};
+
+})();
