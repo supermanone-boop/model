@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const VERSION = '6.3.0';
-  const KEY = '__JETJET_ADDPARTS_V63__';
+  const VERSION = '6.4.0';
+  const KEY = '__JETJET_ADDPARTS_V64__';
   const BASE_ID = '5073';
   const CONFIG_URL = 'https://raw.githubusercontent.com/supermanone-boop/model/main/jetjet_addparts.json';
   const MODEL_BASE = 'https://huggingface.co/supermanone-boop/osaka/resolve/main/';
@@ -142,6 +142,8 @@
         if (!ALLOWED_ANIMATION_TYPES.has(animation.type)) throw new Error(`Unsupported animation type ${animation.type} in ${part.name}.`);
         if (typeof animation.value !== 'string' || !knownValues.has(animation.value)) throw new Error(`Unsupported GeoFS animation value ${animation.value} in ${part.name}.`);
         if (!Number.isFinite(Number(animation.ratio ?? 1))) throw new Error(`Invalid animation ratio in ${part.name}.`);
+        if (animation.offset != null && !Number.isFinite(Number(animation.offset))) throw new Error(`Invalid native animation offset in ${part.name}.`);
+        if (Object.prototype.hasOwnProperty.call(animation, 'preoffset')) throw new Error(`Unsupported GeoFS animation field preoffset in ${part.name}; use offset.`);
         if (animation.type === 'rotate' && !['X', 'Y', 'Z'].includes(animation.axis)) throw new Error(`Invalid rotation axis in ${part.name}.`);
         if (animation.type === 'translate' && !(['X', 'Y', 'Z'].includes(animation.axis) || (Array.isArray(animation.axis) && animation.axis.length === 3 && animation.axis.every(Number.isFinite)))) {
           throw new Error(`Invalid translation axis in ${part.name}.`);
@@ -184,7 +186,7 @@
       throw new Error(`A previous JetJet build is already present (${previousNamespace.slice(0, 4).join(', ')}). Reload aircraft 5073 once before installing v${VERSION}; no duplicate model was added.`);
     }
 
-    let namespace = `JJ63_${BASE_ID}_`;
+    let namespace = `JJ64_${BASE_ID}_`;
     let suffix = 1;
     while (sourceParts.some(part => existingNames.has(namespace + part.name))) {
       namespace = `JJ63_${BASE_ID}_${suffix++}_`;
@@ -201,36 +203,57 @@
     return { parts, namespace, nameMap };
   }
 
-  function removeChildFallback(parent, child) {
+  function detachObject3DChild(parent, child) {
     if (!parent || !child) return;
     try {
-      if (typeof parent.removeChild === 'function') {
-        parent.removeChild(child);
-        return;
-      }
-      if (Array.isArray(parent.children)) {
-        const index = parent.children.indexOf(child);
-        if (index >= 0) parent.children.splice(index, 1);
-      }
-      if (child.parent === parent) child.parent = null;
+      if (typeof parent.removeChild === 'function') parent.removeChild(child);
     } catch (_) {}
+    for (const key of ['_children', 'children']) {
+      const list = parent[key];
+      if (Array.isArray(list)) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          if (list[i] === child) list.splice(i, 1);
+        }
+      }
+    }
+    if (child._parent === parent) child._parent = null;
+    if (child.parent === parent) child.parent = null;
+  }
+
+  function restoreMapInPlace(target, snapshot, additions = {}) {
+    for (const key of Object.keys(target)) delete target[key];
+    Object.assign(target, snapshot, additions);
+    return target;
+  }
+
+  function makePlainDefinition(parts) {
+    return JSON.parse(JSON.stringify(parts));
   }
 
   async function execute() {
     const [{ G, ac, info }, config] = await Promise.all([waitForBase(), fetchConfig()]);
-    if (window.geofs?.aircraft?.instance !== ac) throw new Error('Aircraft changed during setup. Select 5073 and run again; no parts were added.');
+    if (window.geofs?.aircraft?.instance !== ac) throw new Error('Aircraft changed during setup. Select aircraft 5073 and run again; no parts were changed.');
     const currentInfo = aircraftInfo(ac);
-    if (currentInfo?.matchedId !== BASE_ID) throw new Error(`Aircraft identity changed before attachment: ${JSON.stringify(currentInfo)}. No parts were added.`);
+    if (currentInfo?.matchedId !== BASE_ID) throw new Error(`Aircraft identity changed before attachment: ${JSON.stringify(currentInfo)}. No parts were changed.`);
 
-    const oldParts = ac.parts;
-    const oldDefinitionParts = ac.definition.parts.slice();
-    if (!oldParts || !oldParts.root?.object3d || typeof oldParts.root.object3d.addChild !== 'function') {
-      throw new Error('Aircraft 5073 root/object3d is unavailable. No changes were made.');
+    const oldPartsRef = ac.parts;
+    const oldPartsSnapshot = { ...oldPartsRef };
+    const oldRootPart = oldPartsSnapshot.root;
+    const oldDefinitionParts = Array.isArray(ac.definition.parts) ? ac.definition.parts.slice() : [];
+    const baseDefinitionsSnapshot = oldDefinitionParts;
+    const oldModelsRef = ac.models;
+    const oldModelsSnapshot = oldModelsRef.slice();
+    if (!oldRootPart?.object3d || typeof oldRootPart.object3d.addChild !== 'function') {
+      throw new Error('Aircraft 5073 original root/object3d is unavailable. No changes were made.');
     }
-    if (!Array.isArray(ac.models)) throw new Error('Aircraft 5073 model registry is unavailable. No changes were made.');
+    if (!oldPartsRef || typeof oldPartsRef !== 'object') throw new Error('Aircraft 5073 parts map is unavailable. No changes were made.');
+    if (!Array.isArray(oldModelsRef)) throw new Error('Aircraft 5073 model registry is unavailable. No changes were made.');
 
-    const prepared = prepareNamespacedParts(config.parts, oldParts, oldDefinitionParts);
+    const prepared = prepareNamespacedParts(config.parts, oldPartsSnapshot, oldDefinitionParts);
     const defs = prepared.parts;
+    // addParts mutates each part definition (radians, scale, object3d, model, animation state),
+    // so keep a clean serializable copy for ac.definition.parts before invoking it.
+    const definitionsForAircraftRecord = makePlainDefinition(defs);
     const runtimeMountName = prepared.nameMap.get('JetJet_MountRoot');
     const runtimeModelName = prepared.nameMap.get('JetJet_ModelRoot');
     if (!runtimeMountName || !runtimeModelName) throw new Error('Namespaced mount/model roots were not created.');
@@ -239,42 +262,49 @@
       name: 'root', type: 'root', position: [0, 0, 0],
       rotation: [0, 0, 0], scale: [1, 1, 1]
     };
-    const modelsLength = ac.models.length;
-    let createdParts = null;
-    let mountAttached = false;
+    const modelsLength = oldModelsSnapshot.length;
     let mountPart = null;
+    let newMapMode = 'unknown';
     try {
-      // The GeoFS 3.9 native method replaces geofs.aircraft.instance.parts during construction.
-      // Re-check identity immediately before calling it, then merge the generated visual subtree.
       if (window.geofs?.aircraft?.instance !== ac || aircraftInfo(ac)?.matchedId !== BASE_ID) {
         throw new Error('Aircraft 5073 is no longer the active instance. Aborted before addParts().');
       }
+
+      // GeoFS builds parts against geofs.aircraft.instance; invoke the native method on the same active instance.
       ac.addParts([constructionRoot, ...defs], MODEL_BASE, Number(config.scale));
-      createdParts = ac.parts;
-      if (!createdParts || createdParts === oldParts) throw new Error('Native addParts did not create a new parts map.');
+      const generatedParts = ac.parts;
+      if (!generatedParts || typeof generatedParts !== 'object') {
+        throw new Error('Native addParts returned no parts map. The original aircraft parts were not committed.');
+      }
+      newMapMode = generatedParts === oldPartsRef ? 'mutated-in-place-or-reused' : 'replaced-map';
 
-      mountPart = createdParts[runtimeMountName];
-      const modelPart = createdParts[runtimeModelName];
+      const missing = defs.filter(part => !generatedParts[part.name]?.object3d).map(part => part.name);
+      if (missing.length) {
+        const currentKeys = Object.keys(generatedParts).slice(0, 18).join(', ');
+        throw new Error(`Native addParts did not build ${missing.length} JetJet part objects. First missing: ${missing.slice(0, 8).join(', ')}. Map mode: ${newMapMode}. Current keys: ${currentKeys || '(none)'}.`);
+      }
+      mountPart = generatedParts[runtimeMountName];
+      const modelPart = generatedParts[runtimeModelName];
       if (!mountPart?.object3d || !modelPart?.object3d || !modelPart['3dmodel']) {
-        throw new Error(`Native addParts did not create the model/mount objects (${runtimeMountName}, ${runtimeModelName}).`);
+        throw new Error(`Native addParts did not create the GLB model/mount objects. Map mode: ${newMapMode}.`);
       }
-      for (const part of defs) {
-        if (!createdParts[part.name]?.object3d) throw new Error(`Native addParts omitted runtime part ${part.name}.`);
+      if (window.geofs?.aircraft?.instance !== ac) throw new Error('The active aircraft changed while addParts was running; changes were rolled back.');
+
+      const additions = {};
+      for (const part of defs) additions[part.name] = generatedParts[part.name];
+      // The temporary construction root is not the aircraft root. Detach the JetJet mount from it,
+      // then attach it exactly once to the original live aircraft root.
+      const temporaryRoot = generatedParts.root?.object3d;
+      if (temporaryRoot && temporaryRoot !== oldRootPart.object3d) {
+        detachObject3DChild(temporaryRoot, mountPart.object3d);
       }
 
-      const mergedParts = { ...oldParts };
-      const collisions = Object.keys(createdParts).filter(name => name !== 'root' && hasOwn(mergedParts, name));
-      if (collisions.length) throw new Error(`Runtime part-name collision: ${collisions.slice(0, 8).join(', ')}.`);
-      for (const [name, part] of Object.entries(createdParts)) {
-        if (name !== 'root') mergedParts[name] = part;
-      }
-
-      // Commit only after the native build and all name/object checks have succeeded.
-      mountPart.object3d.__jetjetAddPartsVersion = VERSION;
-      ac.definition.parts = oldDefinitionParts.concat(defs);
-      ac.parts = mergedParts;
-      oldParts.root.object3d.addChild(mountPart.object3d);
-      mountAttached = true;
+      // Commit into the original map object. This works whether native addParts replaced ac.parts
+      // or cleared/reused the original map object in place.
+      restoreMapInPlace(oldPartsRef, oldPartsSnapshot, additions);
+      ac.parts = oldPartsRef;
+      ac.definition.parts = baseDefinitionsSnapshot.concat(definitionsForAircraftRecord);
+      oldRootPart.object3d.addChild(mountPart.object3d);
 
       return {
         active: true,
@@ -289,20 +319,23 @@
         animatedPartCount: defs.filter(part => (part.animations || []).length).length,
         animationChannelCount: defs.reduce((sum, part) => sum + (part.animations || []).length, 0),
         modelRotation: config.modelRotation.slice(),
+        partsMapMode: newMapMode,
         startedAt: new Date().toISOString(),
         ac,
-        statusText: 'native addParts completed; JetJet subtree attached to aircraft 5073 root'
+        statusText: `native addParts completed; ${newMapMode}; JetJet attached to original aircraft root`
       };
     } catch (error) {
-      // Restore the base instance if native construction fails partway through.
-      ac.parts = oldParts;
+      detachObject3DChild(oldRootPart.object3d, mountPart?.object3d);
+      restoreMapInPlace(oldPartsRef, oldPartsSnapshot);
+      ac.parts = oldPartsRef;
       ac.definition.parts = oldDefinitionParts;
-      if (mountAttached) removeChildFallback(oldParts.root.object3d, mountPart?.object3d);
-      const addedModels = ac.models.slice(modelsLength);
+      const addedModels = ac.models.filter(model => !oldModelsSnapshot.includes(model));
       for (const model of addedModels) {
         try { model?.destroy?.(); } catch (_) {}
       }
-      ac.models.length = modelsLength;
+      oldModelsRef.length = 0;
+      oldModelsRef.push(...oldModelsSnapshot);
+      ac.models = oldModelsRef;
       throw error;
     }
   }
@@ -323,6 +356,7 @@
         partCount: state.partCount ?? 0,
         animatedPartCount: state.animatedPartCount ?? 0,
         animationChannelCount: state.animationChannelCount ?? 0,
+        partsMapMode: state.partsMapMode ?? null,
         modelRotation: [0, 0, 270],
         status: state.statusText ?? (state.loading ? 'waiting/building' : 'not started'),
         error: state.error ?? null,

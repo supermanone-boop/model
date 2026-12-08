@@ -1,10 +1,9 @@
 {
-  "version": "6.3.0",
+  "version": "6.4.0",
   "baseAircraftId": 5073,
   "sourceGLB": "JetJet_GeoFS_ROOT_UPLOAD_v5_1.zip::jetjet.glb",
   "glbNodes": 721,
   "glbMeshes": 554,
-  "glbMeshPrimitives": 622,
   "glbAnimations": 208,
   "jsonPartDefinitions": 77,
   "animatedParts": 75,
@@ -16,32 +15,40 @@
     0,
     270
   ],
+  "animationOffsetCorrection": {
+    "field": "offset",
+    "previousField": "preoffset",
+    "correctedEntries": 15
+  },
+  "missingGLBNodes": [],
   "staticChecks": {
     "javascriptSyntax": "PASS",
     "jsonParse": "PASS",
-    "glbHeaderAndLength": "PASS",
-    "allPartNodeNamesExistInSourceGLB": "PASS",
-    "partNamesUnique": "PASS",
-    "parentReferencesExist": "PASS",
-    "animationTypeWhitelist": "PASS",
-    "animationValueWhitelist": "PASS",
-    "rotationIs270Degrees": "PASS",
-    "onlyOneModelPart": "PASS",
-    "modelFileNotInGitHub": "PASS"
+    "glbHeaderAndJsonChunk": "PASS",
+    "allConfiguredNodesExistInGLB": true,
+    "uniquePartNames": true,
+    "parentReferencesExist": true,
+    "allAnimationOffsetsFinite": true,
+    "preoffsetRemoved": true,
+    "modelNotPointingToGitHub": true
   },
   "mockRuntimeChecks": {
-    "instanceId6012_recordId5073_aliasAccepted": "PASS",
-    "waitsForAircraft5073InsteadOfImmediateMismatchFailure": "PASS",
-    "basePartsPreserved": "PASS",
-    "nativeAddPartsInvokedOnce": "PASS",
-    "huggingFaceModelBasePassedToAddParts": "PASS",
-    "270RotationKept": "PASS",
-    "repeatExecutionIsIdempotent": "PASS"
+    "nativeAddPartsReplacesMap": "PASS",
+    "nativeAddPartsMutatesMapInPlace": "PASS",
+    "sameMapIdentityNotTreatedAsFailure": "PASS",
+    "basePartMapAndCyclicDefinitionReferencesPreserved": "PASS",
+    "mountMovedToOriginalBaseRootExactlyOnce": "PASS",
+    "modelRegistryRollbackOnFailure": "PASS",
+    "definitionAndPartMapRollbackOnNoopAndPartialFailure": "PASS",
+    "doubleExecutionPrevented": "PASS",
+    "wrongAircraftRejectedWithoutCallingAddParts": "PASS"
   },
   "liveGeoFSRuntimeTested": false,
   "huggingFaceBinaryHeadVerified": false,
   "notes": [
-    "GeoFS instance ID 6012 is not itself treated as proof of aircraft 5073; record ID 5073 is accepted as the underlying base aircraft identity. If neither instance.id nor aircraftRecord.id nor definition.id equals 5073, loader waits 30 seconds and makes no changes.",
-    "The source GLB was cross-checked against the configuration nodes; remote Hugging Face binary availability was not verifiable from this environment."
+    "GeoFS addParts behavior must not be inferred from object-reference identity. This build verifies the generated 77 JetJet part objects instead.",
+    "Some publicly mirrored GeoFS 3.9 implementations assign a new parts map at addParts entry; v6.4 also supports an in-place map mutation implementation.",
+    "Original definition entries are retained by reference because GeoFS definition parts can contain runtime circular references.",
+    "A live GeoFS test on the user device has not been performed."
   ]
 }

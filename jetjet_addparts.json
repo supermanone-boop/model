@@ -541,8 +541,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": 50.0,
-          "preoffset": -0.5,
-          "value": "pitch"
+          "value": "pitch",
+          "offset": -0.5
         }
       ]
     },
@@ -556,8 +556,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": 50.0,
-          "preoffset": -0.5,
-          "value": "pitch"
+          "value": "pitch",
+          "offset": -0.5
         }
       ]
     },
@@ -571,8 +571,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -35.0,
-          "preoffset": -0.5,
-          "value": "roll"
+          "value": "roll",
+          "offset": -0.5
         }
       ]
     },
@@ -586,8 +586,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": 35.0,
-          "preoffset": -0.5,
-          "value": "roll"
+          "value": "roll",
+          "offset": -0.5
         }
       ]
     },
@@ -713,8 +713,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -70.0,
-          "preoffset": -0.5,
-          "value": "yaw"
+          "value": "yaw",
+          "offset": -0.5
         }
       ]
     },
@@ -910,8 +910,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -30.0,
-          "preoffset": -0.5,
-          "value": "pitch"
+          "value": "pitch",
+          "offset": -0.5
         }
       ]
     },
@@ -925,8 +925,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -30.0,
-          "preoffset": -0.5,
-          "value": "pitch"
+          "value": "pitch",
+          "offset": -0.5
         }
       ]
     },
@@ -941,7 +941,7 @@
           "axis": "X",
           "ratio": 20.0,
           "value": "brakes",
-          "preoffset": 0
+          "offset": 0
         }
       ]
     },
@@ -956,7 +956,7 @@
           "axis": "X",
           "ratio": 20.0,
           "value": "brakes",
-          "preoffset": 0
+          "offset": 0
         }
       ]
     },
@@ -970,8 +970,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": 35.0,
-          "preoffset": -0.5,
-          "value": "yaw"
+          "value": "yaw",
+          "offset": -0.5
         }
       ]
     },
@@ -985,8 +985,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -30.0,
-          "preoffset": -0.5,
-          "value": "yaw"
+          "value": "yaw",
+          "offset": -0.5
         }
       ]
     },
@@ -1042,8 +1042,8 @@
           "type": "rotate",
           "axis": "X",
           "ratio": -180.0,
-          "preoffset": -0.5,
-          "value": "roll"
+          "value": "roll",
+          "offset": -0.5
         }
       ]
     },
@@ -1057,8 +1057,8 @@
           "type": "rotate",
           "axis": "Z",
           "ratio": -180.0,
-          "preoffset": -0.5,
-          "value": "roll"
+          "value": "roll",
+          "offset": -0.5
         }
       ]
     },
@@ -1087,7 +1087,7 @@
           "axis": "X",
           "ratio": 20.0,
           "value": "brakes",
-          "preoffset": 0
+          "offset": 0
         }
       ]
     },
@@ -1102,7 +1102,7 @@
           "axis": "X",
           "ratio": 20.0,
           "value": "brakes",
-          "preoffset": 0
+          "offset": 0
         }
       ]
     },
@@ -1238,12 +1238,13 @@
     "HANDLING_RudderPedals_Brake_r": 2
   },
   "notes": [
-    "Base aircraft 5073 is kept active. Native addParts is called once for the JetJet visual tree.",
-    "A temporary construction root is supplied because GeoFS addParts clears instance.parts at entry.",
-    "After native part construction, the JetJet mount frame is attached to the original aircraft root and the original part map is restored/extended.",
-    "The root GLB is loaded from Hugging Face osaka/jetjet.glb, not GitHub.",
-    "No camera, FOV, aircraft physics, engine, mass, COM, or base control definitions are changed.",
-    "Control surfaces and cockpit controls use GeoFS-native animation values. Mapping remains subject to in-simulator tuning."
+    "Base aircraft 5073 remains the host. Native addParts builds the JetJet visual tree once.",
+    "The installer accepts both GeoFS implementations that replace ac.parts and implementations that mutate the existing parts map in place.",
+    "The original base parts map is snapshotted before addParts and merged with JetJet additions after successful validation.",
+    "A temporary construction root is removed from the new JetJet subtree before the mount is attached to the original aircraft root.",
+    "Animation neutral offsets use GeoFS native animation.offset, not the unsupported preoffset field.",
+    "The model URL is Hugging Face osaka/jetjet.glb; GitHub stores only the JS and JSON.",
+    "No camera, FOV, flight physics, engine, mass, center-of-mass, or base control definitions are intentionally changed."
   ],
-  "version": "6.3.0"
+  "version": "6.4.0"
 }

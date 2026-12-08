@@ -1,32 +1,24 @@
-JetJet GeoFS addParts v6.3.0
+JetJet GeoFS addParts v6.4.0
 
-GitHub: supermanone-boop/model — main root
-Replace these two files in the repository root:
+GitHub repository: supermanone-boop/model (main branch, repository root)
+Upload/replace only:
 - jetjet_addparts.js
 - jetjet_addparts.json
 
-GLB remains in Hugging Face osaka (not uploaded to GitHub):
+Model binary stays in Hugging Face osaka:
 https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb
 
-Base aircraft: 5073. v6.3 checks both geofs.aircraft.instance.id and aircraftRecord.id.
-If either field is 5073, the matching base record is accepted. If neither is 5073, the loader waits up to 30 seconds for the correct aircraft to become active, then reports both IDs. It does not attach to an unrelated aircraft.
+Base aircraft: 5073. Current instance/record/definition IDs are checked.
 
-Fixes and audit changes:
-- Waits for 5073 rather than failing immediately on a transient/alias ID.
-- Includes instance.id, aircraftRecord.id, and definition.id in identity diagnostics.
-- Re-checks the active aircraft immediately before addParts.
-- Prevents concurrent/double execution.
-- Checks old v6.0/v6.1 unprefixed and v6.2 namespaced remnants before building.
-- Validates config root, model repo/file, [0,0,270] rotation, part names, types, parent references, animation types/values, axes, and finite ratios.
-- Verifies every part object and GLB model object was created before committing.
-- Restores ac.parts, aircraft definition parts, and ac.models list on a failed build.
-- Keeps base flight physics and cameras unchanged; adds only frame parts with GeoFS animation bindings.
+Important v6.4 fixes:
+- Removed the incorrect assumption that native addParts must replace the parts-map object. GeoFS builds may replace the map or mutate/reuse the existing map. Both behaviors are supported.
+- Snapshots the original base parts map before addParts and restores/merges it after native part creation.
+- Verifies actual JetJet part objects rather than relying on map identity. A no-op or incomplete addParts now reports the missing parts and runtime map mode.
+- Detaches the temporary construction root's mount before attaching it to the original live aircraft root.
+- Rollback restores the original parts map, aircraft definition parts, and model registry.
+- Saves plain serializable part definitions before addParts mutates definitions with runtime objects.
+- Replaces unsupported animation field preoffset with GeoFS native offset.
+- Keeps rotation [0, 0, 270] and Hugging Face model base.
+- Camera, FOV, flight physics, engine and mass settings are not modified.
 
-Static audit of supplied GLB and JSON:
-- GLB nodes: 721; meshes: 554; animations: 208
-- JSON parts: 77; animated parts: 75; animation channels: 77
-- Missing node names: 0; duplicate part names: 0; missing parent references: 0
-- Model file reference: Hugging Face osaka/jetjet.glb
-- Model rotation: [0, 0, 270]
-
-Validation includes Node syntax check, JSON parse, GLB JSON chunk parse, node/part/animation cross-checks, and mocked GeoFS 3.9 addParts tests. Not tested in a live GeoFS session.
+Static source/data checks and mocked tests are included in jetjet_addparts_report.json. A live GeoFS device test is not claimed.
