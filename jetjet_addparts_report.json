@@ -1,5 +1,5 @@
 {
-  "version": "6.1.0",
+  "version": "6.2.0",
   "sourceGlb": "JetJet_GeoFS_ROOT_UPLOAD_v5_1.zip::jetjet.glb",
   "glbNodes": 721,
   "glbMeshes": 554,
@@ -49,22 +49,29 @@
     "HANDLING_RudderPedals_Brake_r": 2
   },
   "checks": {
-    "rootPartPresent": true,
-    "mountFrameParentIsRoot": true,
-    "modelRootParentIsMount": true,
-    "rootRotationExact270": true,
-    "allPartNamesUnique": true,
-    "allNodeNamesExist": true,
-    "allAnimationValuesInKnownSet": true,
-    "usesHuggingFaceModelUrl": true,
-    "noGitHubGlbUrl": true,
-    "noCameraModification": true,
-    "baseAircraftId5073": true
+    "modelUrlHuggingFaceOsaka": true,
+    "noGitHubGlbReference": true,
+    "modelRotationExact270": true,
+    "baseAircraftId5073": true,
+    "namespacedNamesUnique": true,
+    "allParentReferencesRemapped": true,
+    "basePartsCopiedBeforeMerge": true,
+    "collisionCheckBeforeRootAttach": true,
+    "legacyResidueGuard": true,
+    "cameraUntouched": true,
+    "flightPhysicsDefinitionUntouched": true
   },
   "nativeAddPartsCalls": 1,
   "usesTemporaryConstructionRoot": true,
   "restoresOriginalPartsMap": true,
   "mountsJetJetSubtreeUnderOriginalBaseRoot": true,
   "baseAircraftPartsPreservedByMapMerge": true,
-  "runtimeTested": false
+  "runtimeTested": false,
+  "fixes": [
+    "namespaced_runtime_part_ids",
+    "copy_then_merge_original_parts_map",
+    "pre_attach_collision_check",
+    "legacy_v6_0_v6_1_residue_guard"
+  ],
+  "runtimePartNamespace": "JJ62_5073_"
 }
