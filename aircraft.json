@@ -1,6 +1,6 @@
 [
   {
-    "comment": "JetJet Citation Longitude definition built from uploaded jetjet.glb. Geometry positions and wheel radii are model measurements; performance/aero values marked estimated where the manufacturer does not publish required simulation coefficients.",
+    "comment": "JetJet Citation Longitude definition built from uploaded jetjet.glb. Geometry positions and wheel radii are model measurements; performance/aero values marked estimated where the manufacturer does not publish required simulation coefficients. Camera overrides now use complete GeoFS descriptors with orientations/offsets current,last,neutral.",
     "COM": [
       0.0,
       0.0,
@@ -40,14 +40,6 @@
         "rollingFriction": 0.018,
         "lockSpeed": 4.0
       }
-    },
-    "cameras": {
-      "cockpit": [
-        5.896657,
-        0.406874,
-        0.721995
-      ],
-      "follow": 18.0
     },
     "instruments": {
       "rpm": "rpmJet",
@@ -317,9 +309,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -4.044885,
-          6.495853,
-          0.168151
+          -2.95346,
+          2.48792,
+          -0.12781
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -331,9 +323,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.05244,
-          3.485953,
-          -0.207659
+          -3.7811,
+          5.59479,
+          0.18817
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -345,9 +337,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -4.044885,
-          -6.495853,
-          0.168151
+          -2.95346,
+          -2.48792,
+          -0.12781
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -359,9 +351,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.05244,
-          -3.485953,
-          -0.207659
+          -3.7811,
+          -5.5948,
+          0.18817
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -373,9 +365,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -2.723113,
-          3.215087,
-          0.276233
+          -2.77448,
+          3.14887,
+          0.27194
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -387,9 +379,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.187831,
-          4.864132,
-          0.373245
+          -3.21464,
+          4.8027,
+          0.37511
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -401,9 +393,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.187831,
-          4.864132,
-          0.373245
+          -3.72869,
+          6.10428,
+          0.41592
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -415,9 +407,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -2.723113,
-          -3.215087,
-          0.276233
+          -2.77448,
+          -3.14887,
+          0.27194
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -429,9 +421,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.187832,
-          -4.864132,
-          0.373245
+          -3.21464,
+          -4.80271,
+          0.37511
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -443,9 +435,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -3.187832,
-          -4.864132,
-          0.373245
+          -3.72869,
+          -6.10428,
+          0.41592
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -457,9 +449,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -4.327203,
-          7.54886,
-          0.400695
+          -4.62834,
+          8.06995,
+          0.42045
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -471,9 +463,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -4.327203,
-          -7.54886,
-          0.400695
+          -4.62834,
+          -8.06995,
+          0.42045
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -485,9 +477,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -10.968645,
-          0.093274,
-          4.773645
+          -11.69078,
+          0.56719,
+          4.82366
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -499,9 +491,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -10.968849,
-          -0.094422,
-          4.77278
+          -11.69078,
+          -0.56719,
+          4.82366
         ],
         "forceDirection": "Z",
         "liftFactor": 0,
@@ -513,9 +505,9 @@
         "type": "airfoil",
         "parent": "root",
         "position": [
-          -10.651153,
-          0.002397,
-          4.394309
+          -9.93792,
+          0.00021,
+          3.31803
         ],
         "forceDirection": "Y",
         "liftFactor": 0,
@@ -531,6 +523,128 @@
     "reverse": true,
     "autopilot": true,
     "motionSensitivity": 0.2,
-    "cockpitModel": true
+    "cockpitModel": true,
+    "cameras": {
+      "cockpit": {
+        "distance": 0,
+        "FOV": 1.8,
+        "insideView": true,
+        "mode": 1,
+        "name": "cockpit",
+        "offsetBounds": [
+          -0.4,
+          0.4,
+          0,
+          0.1,
+          -0.3,
+          0.3
+        ],
+        "offsets": {
+          "current": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "neutral": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "orientation": [
+          0,
+          0,
+          0
+        ],
+        "orientations": {
+          "current": [
+            0,
+            0,
+            0
+          ],
+          "last": [
+            0,
+            0,
+            0
+          ],
+          "neutral": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": [
+          0.406875,
+          5.896657,
+          0.721995
+        ],
+        "view": "cockpit"
+      },
+      "follow": {
+        "distance": 0,
+        "FOV": 5.5,
+        "insideView": false,
+        "mode": 0,
+        "name": "follow",
+        "offsetBounds": [
+          -0.4,
+          0.4,
+          0,
+          0.1,
+          -0.3,
+          0.3
+        ],
+        "offsets": {
+          "current": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "neutral": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "orientation": [
+          0,
+          -5,
+          0
+        ],
+        "orientations": {
+          "current": [
+            0,
+            -5,
+            0
+          ],
+          "last": [
+            0,
+            -5,
+            0
+          ],
+          "neutral": [
+            0,
+            -5,
+            0
+          ]
+        },
+        "position": [
+          0,
+          -18,
+          5.2
+        ],
+        "view": "follow"
+      }
+    }
   }
 ]

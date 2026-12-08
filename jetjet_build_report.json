@@ -1,0 +1,15 @@
+{
+  "version": "5.5.0",
+  "modelUrl": "https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb",
+  "dataBaseUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/",
+  "modelBytes": 49555624,
+  "nodes": 721,
+  "meshes": 554,
+  "animations": 208,
+  "aircraftParts": 25,
+  "cameraFix": "complete cockpit/follow descriptors; normalize camera.modes, camera.definitions and live currentDefinition before Aircraft.init; forced native addParts base is Hugging Face osaka/resolve/main",
+  "geoFSRuntimeTest": "not run in this environment",
+  "huggingFaceHttpGet": "not performed in this environment",
+  "cameraRepairSimulation": "PASS (missing/null/primitive modes, definitions and currentDefinition repaired to have offsets/orientations current,last,neutral)",
+  "staticValidation": "PASS (node syntax, all JSON, animation node indices, part-node references, URL separation, flat archive, no modal popups)"
+}

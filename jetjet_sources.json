@@ -1,0 +1,10 @@
+{
+  "dataRepository": "https://github.com/supermanone-boop/model",
+  "dataBaseUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/",
+  "modelRepository": "https://huggingface.co/supermanone-boop/osaka",
+  "modelUrl": "https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb",
+  "modelFile": "jetjet.glb",
+  "modelBaseUrl": "https://huggingface.co/supermanone-boop/osaka/resolve/main/",
+  "modelUrlStatus": "Fixed to the user-specified Hugging Face osaka repository; build environment could not perform the remote GET.",
+  "dataDestination": "repository root (all JS/JSON files at top level; no extra folder)"
+}

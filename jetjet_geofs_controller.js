@@ -1,18 +1,18 @@
 (() => {
   'use strict';
 
-  const KEY = '__JETJET_CITATION_LONGITUDE_V5__';
+  const KEY = '__JETJET_CITATION_LONGITUDE_V55__';
   // All JS/JSON/GLB assets are uploaded directly to the repository root.
-  const DEFAULT_ASSET_BASE = 'https://raw.githubusercontent.com/supermanone-boop/geofs-more-aircraft-/main/';
+  const DEFAULT_ASSET_BASE = 'https://raw.githubusercontent.com/supermanone-boop/model/main/';
   const MANIFEST_URL = 'jetjet_animations.json';
   const DEF_URL = 'aircraft.json';
-  const MODEL_FILE = 'jetjet.glb';
+  const SOURCES_URL = 'jetjet_sources.json';
   const PHYSICS_URL = 'jetjet_physics.json';
   const NODES_URL = 'jetjet_nodes.json';
   const CONTROL_MAP_URL = 'jetjet_control_map.json';
   const CONFIG = {
     name: 'Citation Longitude — JetJet GLB (Model-derived)' ,
-    id: 'jetjet-citation-longitude-v5',
+    id: 'jetjet-citation-longitude-v55',
     // Coefficient-only airfoil augmenters are real GeoFS physics parts (no 'area' field).
     flapLiftFactorEach: 0.55,
     flapDragFactorEach: 0.12,
@@ -25,7 +25,7 @@
     maxMach: 0.84,
     vfeKias: [250, 230, 180],
     tireRadiusM: { nose: 0.2049, left: 0.3311, right: 0.3311 },
-    // Camera modes remain native GeoFS modes; no camera definition/FOV/zoom values are modified.
+    // Custom JetJet camera modes are appended with complete GeoFS camera descriptors; base modes are not mutated.
     wheelNodes: ['CenterWheel', 'LeftWheel', 'RightWheel']
   };
 
@@ -35,10 +35,16 @@
   const byName = (items, name) => items.find(x => String(x?.name || '').toLowerCase() === String(name).toLowerCase());
 
   function stopPrevious() {
-    const old = window[KEY];
-    if (old && typeof old.stop === 'function') {
-      try { old.stop(); } catch (e) { console.warn('[JetJet] Previous instance cleanup:', e); }
+    try {
+      const priorApi = window.JETJET_CITATION_LONGITUDE;
+      if (priorApi && typeof priorApi.stop === 'function') priorApi.stop();
+    } catch (e) { console.warn('[JetJet] Previous version cleanup:', e); }
+    for (const legacyKey of ['__JETJET_CITATION_LONGITUDE_V54__','__JETJET_CITATION_LONGITUDE_V53__','__JETJET_CITATION_LONGITUDE_V52__']) {
+      const old = window[legacyKey];
+      if (old) { try { stop(old); } catch (e) { console.warn('[JetJet] Legacy cleanup:', e); } }
     }
+    const old = window[KEY];
+    if (old) { try { stop(old); } catch (e) { console.warn('[JetJet] Previous instance cleanup:', e); } }
   }
 
   function waitForGeoFS(timeoutMs = 30000) {
@@ -46,7 +52,7 @@
       const started = Date.now();
       const poll = () => {
         const G = window.geofs;
-        if (G?.aircraft?.instance && G?.api && G?.camera && G?.animation) return resolve(G);
+        if (G?.aircraft?.instance && G?.api && G?.camera && (G?.animations || G?.animation)) return resolve(G);
         if (Date.now() - started > timeoutMs) return reject(new Error('GeoFS runtime did not become ready in 30 seconds.'));
         setTimeout(poll, 250);
       };
@@ -76,7 +82,7 @@
   }
 
   function getControls(G) { return window.controls || G.controls || G.aircraft?.instance?.controls || {}; }
-  function getAnimValues(G) { return G.animation?.values || window.geofs?.animation?.values || {}; }
+  function getAnimValues(G) { return G.animations?.values || G.animation?.values || window.geofs?.animations?.values || window.geofs?.animation?.values || {}; }
 
   function readFirst(obj, keys, fallback = 0) {
     for (const key of keys) {
@@ -111,29 +117,35 @@
     return (animation?.targetNodes || []).map(t => t.name);
   }
 
+  function clipTargetKeys(clip) {
+    const exact = Array.isArray(clip?.targetChannels) ? clip.targetChannels : [];
+    if (exact.length) return new Set(exact.map(t => `${t.nodeIndex}:${t.path}`));
+    // Backward-compatible fallback; the packaged manifest contains exact channel pairs.
+    const keys = new Set();
+    for (const target of clip?.targetNodes || []) for (const path of clip?.paths || []) keys.add(`${target.index}:${path}`);
+    return keys;
+  }
+
   function makeConflictIndex(manifest) {
-    const targetPath = new Map();
-    for (const a of manifest) {
-      for (const target of a.targetNodes || []) {
-        for (const path of a.paths || []) {
-          const key = `${target.index}:${path}`;
-          if (!targetPath.has(key)) targetPath.set(key, []);
-          targetPath.get(key).push(a.name);
-        }
-      }
-    }
-    const conflictGroups = [];
-    const seen = new Set();
-    for (const arr of targetPath.values()) {
-      const uniq = [...new Set(arr)];
-      if (uniq.length > 1) {
-        const key = uniq.slice().sort().join('|');
-        if (!seen.has(key)) { seen.add(key); conflictGroups.push(uniq); }
+    const targetKeysByName = new Map();
+    const ownersByKey = new Map();
+    for (const clip of manifest) {
+      const keys = clipTargetKeys(clip);
+      targetKeysByName.set(clip.name, keys);
+      for (const key of keys) {
+        if (!ownersByKey.has(key)) ownersByKey.set(key, new Set());
+        ownersByKey.get(key).add(clip.name);
       }
     }
     const conflictByName = new Map();
-    for (const group of conflictGroups) for (const name of group) conflictByName.set(name, group);
-    return { conflictGroups, conflictByName };
+    for (const clip of manifest) {
+      const others = new Set();
+      for (const key of targetKeysByName.get(clip.name) || []) {
+        for (const owner of ownersByKey.get(key) || []) if (owner !== clip.name) others.add(owner);
+      }
+      conflictByName.set(clip.name, others);
+    }
+    return { targetKeysByName, conflictByName };
   }
 
   function getAircraftDefinitionRuntime(G) {
@@ -146,11 +158,14 @@
       model: null,
       active: true,
       frameCallbackId: null,
+      frameErrorCount: 0,
+      frameCallback: null,
       clickHandler: null,
       pointerMoveHandler: null,
       pointerUpHandler: null,
       panel: null,
       activeAnimations: new Map(),
+      activeAnimationKeys: new Map(),
       pendingTimers: new Set(),
       phase: new Map(),
       manual: new Set(),
@@ -174,8 +189,11 @@
       uiRefreshAccumulator: 0,
       lastAero: { coefficients: null },
       cameraIndices: {},
-      cameraAddedIndices: [],
-      cameraOriginalModes: null,
+      cameraAddedModes: [],
+      cameraOriginalMode: null,
+      cameraOriginalModeIndex: -1,
+      nativeAddPartsOriginal: null,
+      nativeAddPartsOverride: null,
       status: { modelReady: false, clipCount: 0, errors: [], cameraFovTouched: false, nodes: nodes?.length || 0 },
       originals: {}
     };
@@ -184,17 +202,18 @@
   }
 
   function addClip(state, clip) {
+    if (!clip || !state.model?.activeAnimations?.add) return false;
     if (state.activeAnimations.has(clip.name)) return true;
-    const group = state.conflict.conflictByName.get(clip.name);
-    if (group) {
-      // Conflicting animation clips target the same glTF node/property. Only one may be active at a time.
-      for (const other of group) {
-        if (other === clip.name) continue;
-        const current = state.activeAnimations.get(other);
-        if (current) {
-          try { state.model.activeAnimations.remove(current); } catch (_) {}
-          state.activeAnimations.delete(other);
-        }
+    const keys = state.conflict.targetKeysByName.get(clip.name) || clipTargetKeys(clip);
+    // Stop only clips that drive the same exact glTF node/property channel.
+    for (const [otherName, current] of [...state.activeAnimations.entries()]) {
+      const otherKeys = state.activeAnimationKeys.get(otherName) || new Set();
+      let overlap = false;
+      for (const key of keys) if (otherKeys.has(key)) { overlap = true; break; }
+      if (overlap) {
+        try { state.model.activeAnimations.remove(current); } catch (_) {}
+        state.activeAnimations.delete(otherName);
+        state.activeAnimationKeys.delete(otherName);
       }
     }
     try {
@@ -202,9 +221,11 @@
         name: clip.name,
         loop: state.G.Cesium?.ModelAnimationLoop?.REPEAT ?? window.Cesium?.ModelAnimationLoop?.REPEAT,
         removeOnStop: false,
-        animationTime: (duration) => Math.max(0, Math.min(duration, duration * as01(state.phase.get(clip.name) ?? 0)))
+        // Cesium 1.96 animationTime callback returns normalized 0..1 local progress, not seconds.
+        animationTime: () => as01(state.phase.get(clip.name) ?? 0)
       });
       state.activeAnimations.set(clip.name, active);
+      state.activeAnimationKeys.set(clip.name, new Set(keys));
       return true;
     } catch (e) {
       state.status.errors.push(`Animation ${clip.name}: ${e.message}`);
@@ -218,16 +239,21 @@
     state.model = model;
     await model.readyPromise;
     if (!state.active) return;
-    for (const clip of state.manifest) {
-      // Keep one representative active for clips that conflict on the same node/property.
-      const group = state.conflict.conflictByName.get(clip.name);
-      if (group && group[0] !== clip.name) continue;
+    bindAutomaticAnimations(state);
+    const runtimeNames = Array.isArray(model._runtime?.animations)
+      ? new Set(model._runtime.animations.map(a => a.name)) : null;
+    const missing = [];
+    for (const name of Object.keys(state.autoMap)) {
+      const clip = byName(state.manifest, name);
+      if (!clip) continue;
+      if (runtimeNames && !runtimeNames.has(name)) { missing.push(name); continue; }
       addClip(state, clip);
     }
+    if (missing.length) throw new Error(`GLB is missing ${missing.length} auto-control animation(s): ${missing.join(', ')}`);
     state.status.modelReady = true;
-    state.status.clipCount = state.activeAnimations.size;
-    bindAutomaticAnimations(state);
-    const live=findFlightValues(state.G); state.flapStep=live.flapStep; state.gear=live.gear; state.spoiler=live.spoiler;
+    state.status.clipCount = state.manifest.length;
+    const live = findFlightValues(state.G);
+    state.flapStep = live.flapStep; state.gear = live.gear; state.spoiler = live.spoiler;
     buildCameraModes(state);
   }
 
@@ -273,7 +299,7 @@
     const flap = clamp(readFirst(flapObj, ['position'], readFirst(av, ['flapsPosition','flaps'], 0)) / flapMax);
     const spoiler = clamp(readFirst(ctr?.airbrakes, ['position'], readFirst(av, ['airbrakesPosition','airbrakes','spoilers'], 0)));
     const gear = clamp(readFirst(ctr?.gear, ['position'], readFirst(av, ['gearPosition','gear'], 1)));
-    // GeoFS documents animation.values.rollingSpeed in metres/second; it is the primary tyre-speed source.
+    // GeoFS geofs.animations.values.rollingSpeed is in m/s. groundContact is the authoritative contact flag.
     let groundSpeedMps = readFirst(av, ['rollingSpeed','groundSpeedMps','groundspeedMps'], NaN);
     if (!Number.isFinite(groundSpeedMps)) {
       const knots = readFirst(av, ['groundSpeedKnots','groundSpeedKts'], NaN);
@@ -282,32 +308,39 @@
       groundSpeedMps = Number.isFinite(knots) ? knots * 0.514444 : Number.isFinite(kmh) ? kmh / 3.6 : raw * 0.514444;
     }
     groundSpeedMps = Math.max(0, Number.isFinite(groundSpeedMps) ? groundSpeedMps : 0);
-    const groundContact = !!(av.onGround ?? av.groundContact ?? ac?.onGround ?? G.flight?.onGround ?? false);
-    const engine1 = ac?.engines?.[0] || ac?.engine1 || ac;
-    const engine2 = ac?.engines?.[1] || ac?.engine2 || ac;
-    const rpm1 = readFirst(engine1, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine1N1','n1_1','rpm1'], throttle * 100));
-    const rpm2 = readFirst(engine2, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine2N1','n1_2','rpm2'], throttle * 100));
-    const rpmRatio1 = clamp(rpm1 > 100 ? rpm1 / 10000 : rpm1 / 100);
-    const rpmRatio2 = clamp(rpm2 > 100 ? rpm2 / 10000 : rpm2 / 100);
-    const airspeedKias = readFirst(av, ['airspeedKias','kias','indicatedAirspeed','airspeed'], 0);
+    const contactRaw = av.groundContact ?? av.onGround ?? ac?.groundContact ?? ac?.onGround ?? G.flight?.onGround ?? false;
+    const groundContact = typeof contactRaw === 'boolean' ? contactRaw : Number(contactRaw) > 0.5;
+    const engine1 = ac?.engines?.[0] || ac?.engine1 || ac?.engine || ac;
+    const engine2 = ac?.engines?.[1] || ac?.engine2 || ac?.engine || ac;
+    const commonRpm = readFirst(av, ['rpm','n1'], throttle * 100);
+    const rpm1 = readFirst(engine1, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine1N1','n1_1','rpm1'], commonRpm));
+    const rpm2 = readFirst(engine2, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine2N1','n1_2','rpm2'], commonRpm));
+    const rpmRatio = x => clamp(x > 100 ? x / 10000 : x > 1 ? x / 100 : x);
+    const airspeedKias = readFirst(av, ['kias','airspeedKias','indicatedAirspeed','airspeed'], 0);
     const mach = readFirst(av, ['mach','machNumber'], 0);
     const brake = clamp(readFirst(ctr, ['brakes'], readFirst(av, ['brakes','brakePosition'], 0)));
+    const engineOn = !!(ctr?.engine?.on ?? (readFirst(av, ['engineOn','enginesOn'], 0) > 0.5));
     return { throttle, pitch, roll, yaw, trim, flap, flapStep: Math.round(flap * 3), spoiler, gear,
-      groundSpeedMps, groundContact, rpm1: rpmRatio1, rpm2: rpmRatio2, airspeedKias, mach, brake,
-      engineOn: !!ctr?.engine?.on, autopilotOn: !!ctr?.autopilot?.on };
+      groundSpeedMps, groundContact, rpm1: rpmRatio(rpm1), rpm2: rpmRatio(rpm2), airspeedKias, mach, brake,
+      engineOn, autopilotOn: !!ctr?.autopilot?.on };
   }
 
   function writeThrottle(state, value) {
     const v = clamp(value);
     const c = getControls(state.G);
     const av = getAnimValues(state.G);
-    if (typeof c.throttle === 'number') c.throttle = v;
-    if (typeof c.setThrottle === 'function') c.setThrottle(v);
-    if (typeof state.G.animation?.setValue === 'function') {
-      try { state.G.animation.setValue('throttle', v); } catch (_) {}
+    let accepted = v;
+    const process = c?.axisSetters?.throttle?.process;
+    if (typeof process === 'function') {
+      try { const result = process(v); if (Number.isFinite(Number(result))) accepted = Number(result); } catch (_) {}
+    } else if (typeof c.throttle === 'number') {
+      c.throttle = v;
     }
-    av.throttle = v;
-    setClipGroup(state, ['ENGINE_Lever_Throttle_1','ENGINE_Lever_Throttle_2'], v);
+    if (typeof state.G.animation?.setValue === 'function') {
+      try { state.G.animation.setValue('throttle', accepted); } catch (_) {}
+    }
+    av.throttle = accepted;
+    setClipGroup(state, ['ENGINE_Lever_Throttle_1','ENGINE_Lever_Throttle_2'], accepted);
     refreshUi(state);
   }
 
@@ -320,17 +353,14 @@
   function commandGear(state, extended) {
     const c = getControls(state.G);
     const target = extended ? 1 : 0;
-    const current = clamp(readFirst(c?.gear, ['positionTarget','position'], findFlightValues(state.G).gear));
+    const current = clamp(readFirst(c?.gear, ['positionTarget','target','position'], findFlightValues(state.G).gear));
     state.gear = target;
-    if (Math.abs(current - target) > 0.45) {
-      if (!runSetter(c, 'setGear')) {
-        if (c.gear && typeof c.gear === 'object') {
-          c.gear.positionTarget = target;
-          c.gear.target = target;
-        }
-      }
+    if (Math.abs(current - target) > 0.01) runSetter(c, 'setGear');
+    if (c.gear && typeof c.gear === 'object') {
+      c.gear.positionTarget = target;
+      c.gear.target = target;
     }
-    // All three GLB gear clips follow the live GeoFS gear position in frameUpdate; do not snap them to the target.
+    // All three native wheel assemblies share the same continuous gear position.
     refreshUi(state);
   }
 
@@ -350,14 +380,12 @@
       const target = maxPosition * n / 3;
       ctrl.positionTarget = target;
       ctrl.target = target;
-      // In builds without discrete flap setters, keep the official controls.flaps target populated.
-      if (typeof c.setPartAnimationDelta === 'function') {
-        try { c.setPartAnimationDelta(ctrl); } catch (_) { /* target fields remain the fallback */ }
-      }
+      // Native controls consume positionTarget/target; the four JetJet GLB flap clips follow the live value.
     }
     if (typeof state.G.animation?.setValue === 'function') {
       try { state.G.animation.setValue('flaps', n / 3); } catch (_) {}
     }
+    getAnimValues(state.G).flapsPosition = n / 3;
     refreshUi(state);
   }
 
@@ -365,8 +393,10 @@
     const v = clamp(value);
     state.spoiler = v;
     const c = getControls(state.G);
+    const process = c?.axisSetters?.airbrakesPosition?.process;
+    if (typeof process === 'function') { try { process(v); } catch (_) {} }
     if (c.airbrakes && typeof c.airbrakes === 'object') {
-      // GeoFS' airbrakes.position is the native flight-control state; do not call the flap animator for it.
+      // Native controls.airbrakes state is the input consumed by GeoFS physics.
       c.airbrakes.position = v;
       c.airbrakes.positionTarget = v;
       c.airbrakes.target = v;
@@ -374,6 +404,7 @@
     if (typeof state.G.animation?.setValue === 'function') {
       try { state.G.animation.setValue('airbrakes', v); } catch (_) {}
     }
+    getAnimValues(state.G).airbrakesPosition = v;
     refreshUi(state);
   }
 
@@ -401,8 +432,14 @@
 
   function commandEngine(state, enabled) {
     const c = getControls(state.G);
-    if (c.engine && typeof c.engine === 'object') c.engine.on = !!enabled;
-    state.engineOn = !!enabled;
+    const on = !!enabled;
+    if (c.engine && typeof c.engine === 'object') c.engine.on = on;
+    const engine = state.ac || state.G.aircraft?.instance;
+    try {
+      if (on && typeof engine?.startEngine === 'function') engine.startEngine();
+      else if (!on && typeof engine?.stopEngine === 'function') engine.stopEngine();
+    } catch (e) { state.status.errors.push(`Engine command: ${e.message}`); }
+    state.engineOn = on;
     refreshUi(state);
   }
 
@@ -517,10 +554,12 @@
       if (!state.manual.has(name)) autoPhase(state, name, fn(values));
     }
     // Turbine rotation uses the two actual engine animation clips. RPM/N1 is preferred; throttle is a safe visual fallback only.
-    const e1 = Math.max(0.015, values.rpm1 || values.throttle * 0.94);
-    const e2 = Math.max(0.015, values.rpm2 || values.throttle * 0.94);
-    state.turbinePhase.left = (state.turbinePhase.left + dt * (0.2 + 34 * e1)) % 1;
-    state.turbinePhase.right = (state.turbinePhase.right + dt * (0.2 + 34 * e2)) % 1;
+    const running1 = values.engineOn || values.rpm1 > 0.02;
+    const running2 = values.engineOn || values.rpm2 > 0.02;
+    const e1 = running1 ? Math.max(0, values.rpm1 || values.throttle * 0.94) : 0;
+    const e2 = running2 ? Math.max(0, values.rpm2 || values.throttle * 0.94) : 0;
+    state.turbinePhase.left = running1 ? (state.turbinePhase.left + dt * (34 * e1)) % 1 : 0;
+    state.turbinePhase.right = running2 ? (state.turbinePhase.right + dt * (34 * e2)) % 1 : 0;
     if (!state.manual.has('ENGINE_Turbine_1')) autoPhase(state, 'ENGINE_Turbine_1', state.turbinePhase.left);
     if (!state.manual.has('ENGINE_Turbine_2')) autoPhase(state, 'ENGINE_Turbine_2', state.turbinePhase.right);
     const rN = CONFIG.tireRadiusM.nose, rM = CONFIG.tireRadiusM.left;
@@ -577,17 +616,23 @@
 
   function actionForCockpitNode(state, nodeName) {
     const n = String(nodeName || '').toLowerCase();
-    if (n.includes('engine_lever_throttle')) { state.throttleDrag = true; state.throttlePointerId = state.lastPointerId ?? null; state.throttleStartY = state.lastClientY ?? null; state.throttleStartValue = findFlightValues(state.G).throttle; return 'throttle'; }
-    if (n.includes('lever_spoiler')) { commandSpoiler(state, findFlightValues(state.G).spoiler > 0.5 ? 0 : 1); return 'spoiler'; }
-    if (n.includes('lever_flap')) { commandFlaps(state, (findFlightValues(state.G).flapStep + 1) % 4); return 'flaps'; }
-    if (n.includes('gear') && (n.includes('lever') || n.includes('switch'))) { commandGear(state, findFlightValues(state.G).gear < 0.5); return 'gear'; }
-    if (n.includes('parking') && (n.includes('brake') || n.includes('switch'))) { commandParkingBrake(state, !state.parkingBrake); return 'parking-brake'; }
-    if (n.includes('reverse')) { commandReverse(state, state.reverser < 0.5); return 'reverser'; }
-    if (n.includes('autopilot_push_autopilot')) { commandAutopilot(state, !getControls(state.G)?.autopilot?.on); return 'autopilot'; }
-    if (n.includes('autopilot_push_disconnect')) { commandAutopilot(state, false); return 'autopilot-disconnect'; }
-    if (n.includes('engine_push_starter') || n.includes('fuel_push_runstop')) { commandEngine(state, !getControls(state.G)?.engine?.on); return 'engine'; }
-    if (n.includes('autogroundspoilers')) { state.autoGroundSpoilers = !state.autoGroundSpoilers; if (!state.autoGroundSpoilers) commandSpoiler(state,0); return 'auto-ground-spoilers'; }
-    if (n.includes('push_flapsreset')) { commandFlaps(state,0); return 'flaps-reset'; }
+    if (n.includes('engine_lever_throttle')) {
+      state.throttleDrag = true;
+      state.throttlePointerId = state.lastPointerId ?? null;
+      state.throttleStartY = state.lastClientY ?? null;
+      state.throttleStartValue = findFlightValues(state.G).throttle;
+      return 'throttle';
+    }
+    if (n === 'handling_lever_spoilers') { commandSpoiler(state, findFlightValues(state.G).spoiler > 0.5 ? 0 : 1); return 'spoiler'; }
+    if (n === 'handling_lever_flaps') { commandFlaps(state, (findFlightValues(state.G).flapStep + 1) % 4); return 'flaps'; }
+    if (n === 'landing_gear_lever_gear') { commandGear(state, findFlightValues(state.G).gear < 0.5); return 'gear'; }
+    if (n === 'landing_gear_switch_parkingbrake') { commandParkingBrake(state, !state.parkingBrake); return 'parking-brake'; }
+    if (n.startsWith('engine_switch_reverse_')) { commandReverse(state, state.reverser < 0.5); return 'reverser'; }
+    if (n === 'autopilot_push_autopilot') { commandAutopilot(state, !getControls(state.G)?.autopilot?.on); return 'autopilot'; }
+    if (n.startsWith('autopilot_push_disconnect')) { commandAutopilot(state, false); return 'autopilot-disconnect'; }
+    if (n.startsWith('engine_push_starter_')) { commandEngine(state, true); return 'engine-start'; }
+    if (n === 'handling_push_autogroundspoilers') { state.autoGroundSpoilers = !state.autoGroundSpoilers; if (!state.autoGroundSpoilers) commandSpoiler(state,0); refreshUi(state); return 'auto-ground-spoilers'; }
+    if (n === 'handling_push_flapsreset') { commandFlaps(state,0); return 'flaps-reset'; }
     const clips = findAnimationForNode(state, nodeName);
     if (clips.length) {
       const clip = clips[0];
@@ -610,8 +655,9 @@
     if (!canvas || typeof scene.pick !== 'function') throw new Error('Cesium scene canvas/picking API is unavailable.');
     state.clickHandler = ev => {
       if (!state.active || ev.button !== 0) return;
-      const cameraName = String(state.G.camera?.currentDefinition?.name || '').toLowerCase();
-      if (!cameraName.includes('cockpit') && !state.G.camera?.currentDefinition?.insideView) return;
+      const cameraDef = state.G.camera?.currentDefinition || state.G.camera?.modes?.[state.G.camera?.currentMode];
+      const cameraName = String(cameraDef?.name || '').toLowerCase();
+      if (!cameraName.includes('cockpit') && cameraDef?.view !== 'cockpit') return;
       const rect = canvas.getBoundingClientRect();
       const C = window.Cesium;
       const pos = C?.Cartesian2 ? new C.Cartesian2(ev.clientX - rect.left, ev.clientY - rect.top) : {x: ev.clientX - rect.left, y: ev.clientY - rect.top};
@@ -670,22 +716,153 @@
     return -1;
   }
 
+  function makeCameraDefinition(mode, key, view, position, orientation, options = {}) {
+    const orient = Array.isArray(orientation) ? orientation.slice(0, 3) : [0, 0, 0];
+    while (orient.length < 3) orient.push(0);
+    const p = Array.isArray(position) ? position.slice(0, 3) : [0, 0, 0];
+    while (p.length < 3) p.push(0);
+    const z = [0, 0, 0];
+    return {
+      distance: 0,
+      FOV: Number.isFinite(+options.FOV) ? +options.FOV : 5,
+      insideView: !!options.insideView,
+      mode: Number.isInteger(mode) ? mode : 0,
+      name: String(key || 'JetJet Camera'),
+      offsetBounds: [-0.4, 0.4, 0, 0.1, -0.3, 0.3],
+      offsets: { current: z.slice(), last: z.slice(), neutral: z.slice() },
+      orientation: orient.slice(),
+      orientations: { current: orient.slice(), last: orient.slice(), neutral: orient.slice() },
+      position: p,
+      view: String(view || key || 'follow')
+    };
+  }
+
+  function normalizeCameraDescriptor(descriptor, index = 0, key = 'GeoFS Camera') {
+    if (!descriptor || typeof descriptor !== 'object' || Array.isArray(descriptor)) {
+      descriptor = makeCameraDefinition(index, key, key, [0, -18, 5.2], [0, 0, 0]);
+    }
+    const vec3 = value => {
+      const a = Array.isArray(value) ? value.slice(0, 3) : [];
+      while (a.length < 3) a.push(0);
+      return a.map(v => nval(v, 0));
+    };
+    const oldOrientations = descriptor.orientations && typeof descriptor.orientations === 'object' ? descriptor.orientations : {};
+    const currentOrientation = vec3(oldOrientations.current ?? oldOrientations.neutral ?? oldOrientations.last ?? descriptor.orientation);
+    const lastOrientation = vec3(oldOrientations.last ?? currentOrientation);
+    const neutralOrientation = vec3(oldOrientations.neutral ?? currentOrientation);
+    descriptor.orientations = { ...oldOrientations, current: currentOrientation, last: lastOrientation, neutral: neutralOrientation };
+    const oldOffsets = descriptor.offsets && typeof descriptor.offsets === 'object' ? descriptor.offsets : {};
+    const currentOffset = vec3(oldOffsets.current ?? oldOffsets.neutral ?? oldOffsets.last);
+    const lastOffset = vec3(oldOffsets.last ?? currentOffset);
+    const neutralOffset = vec3(oldOffsets.neutral ?? currentOffset);
+    descriptor.offsets = { ...oldOffsets, current: currentOffset, last: lastOffset, neutral: neutralOffset };
+    descriptor.orientation = vec3(descriptor.orientation ?? currentOrientation);
+    descriptor.position = vec3(descriptor.position);
+    if (!Number.isInteger(descriptor.mode)) descriptor.mode = index;
+    if (!Number.isFinite(+descriptor.FOV) || +descriptor.FOV <= 0) descriptor.FOV = 5;
+    if (!Number.isFinite(+descriptor.distance)) descriptor.distance = 0;
+    if (typeof descriptor.insideView !== 'boolean') descriptor.insideView = false;
+    if (!Array.isArray(descriptor.offsetBounds) || descriptor.offsetBounds.length < 6) descriptor.offsetBounds = [-0.4, 0.4, 0, 0.1, -0.3, 0.3];
+    if (!descriptor.name) descriptor.name = String(key || `GeoFS Camera ${index}`);
+    if (!descriptor.view) descriptor.view = String(key || descriptor.name);
+    return descriptor;
+  }
+
+  function repairCameraRegistry(camera) {
+    const modes = camera?.modes;
+    const definitions = camera?.definitions;
+    if (!Array.isArray(modes)) throw new Error('GeoFS camera.modes is unavailable.');
+    const keyForIndex = ['follow', 'cockpit', 'cockpitless', 'chase', 'free', 'fixed'];
+    for (let i = 0; i < modes.length; i++) {
+      const old = modes[i];
+      const key = old?.name || old?.view || keyForIndex[i] || `GeoFS Camera ${i}`;
+      modes[i] = normalizeCameraDescriptor(old, i, key);
+    }
+    if (definitions && typeof definitions === 'object') {
+      for (const key of Object.keys(definitions)) {
+        const modeIndex = modes.findIndex(m => String(m?.name || m?.view || '').toLowerCase() === String(key).toLowerCase());
+        const fallbackIndex = keyForIndex.indexOf(String(key).toLowerCase());
+        definitions[key] = normalizeCameraDescriptor(definitions[key], modeIndex >= 0 ? modeIndex : (fallbackIndex >= 0 ? fallbackIndex : modes.length), key);
+      }
+    }
+    // currentDefinition can still point at a malformed pre-repair object even
+    // after modes[] has been repaired. Normalize that live reference as well.
+    if (camera.currentDefinition != null) {
+      const currentRef = camera.currentDefinition;
+      const currentIndex = modes.indexOf(currentRef);
+      const currentKey = currentRef?.name || currentRef?.view || keyForIndex[camera.currentMode] || 'GeoFS Current Camera';
+      const repairedCurrent = normalizeCameraDescriptor(currentRef,
+        currentIndex >= 0 ? currentIndex : (Number.isInteger(camera.currentMode) ? camera.currentMode : modes.length), currentKey);
+      camera.currentDefinition = repairedCurrent;
+      if (currentIndex >= 0) modes[currentIndex] = repairedCurrent;
+    } else if (Number.isInteger(camera.currentMode) && camera.currentMode >= 0 && camera.currentMode < modes.length) {
+      camera.currentDefinition = modes[camera.currentMode];
+    }
+    return { modes, definitions };
+  }
+
+  function prepareAircraftCameras(G, definition) {
+    const camera = G?.camera;
+    repairCameraRegistry(camera);
+    const cockpitIndex = findCameraIndex(camera, ['cockpit']);
+    const followIndex = findCameraIndex(camera, ['follow']);
+    definition[0].cameras = {
+      cockpit: makeCameraDefinition(cockpitIndex >= 0 ? cockpitIndex : 1, 'cockpit', 'cockpit', [0.406875, 5.896657, 0.721995], [0, 0, 0], { FOV: 1.8, insideView: true }),
+      follow: makeCameraDefinition(followIndex >= 0 ? followIndex : 0, 'follow', 'follow', [0, -18, 5.2], [0, -5, 0], { FOV: 5.5, insideView: false })
+    };
+  }
+
   function buildCameraModes(state) {
     const camera = state.G.camera;
+    const { modes, definitions } = repairCameraRegistry(camera);
+    state.cameraOriginalMode = camera.currentDefinition || null;
+    state.cameraOriginalModeIndex = state.cameraOriginalMode ? modes.indexOf(state.cameraOriginalMode) : -1;
+    if (state.cameraOriginalModeIndex < 0 && Number.isInteger(camera.currentMode) && camera.currentMode >= 0 && camera.currentMode < modes.length) {
+      state.cameraOriginalModeIndex = camera.currentMode;
+      state.cameraOriginalMode = modes[camera.currentMode];
+    }
+    if (state.cameraOriginalModeIndex < 0 && modes.length) {
+      state.cameraOriginalModeIndex = 0;
+      state.cameraOriginalMode = modes[0];
+    }
+
+    const entries = [
+      ['jetjetCockpit', 'cockpit', [0.406875, 5.896657, 0.721995], [0, 0, 0], { FOV: 1.8, insideView: true }],
+      ['jetjetFollow', 'follow', [0, -18, 5.2], [0, -5, 0], { FOV: 5.5, insideView: false }],
+      ['jetjetChase', 'chase', [0, -27, 8.0], [0, -7, 0], { FOV: 7.5, insideView: false }]
+    ];
+    for (const [key, view, position, orientation, options] of entries) {
+      const idx = modes.findIndex(m => m?.name === key);
+      let descriptor = idx >= 0 ? modes[idx] : definitions?.[key];
+      descriptor = normalizeCameraDescriptor(descriptor || makeCameraDefinition(modes.length, key, view, position, orientation, options), idx >= 0 ? idx : modes.length, key);
+      Object.assign(descriptor, makeCameraDefinition(idx >= 0 ? idx : modes.length, key, view, position, orientation, options));
+      descriptor.mode = idx >= 0 ? idx : modes.length;
+      if (definitions && typeof definitions === 'object') definitions[key] = descriptor;
+      if (idx >= 0) modes[idx] = descriptor;
+      else modes.push(descriptor);
+      state.cameraAddedModes.push({ key, descriptor, previous: null });
+      state.cameraIndices[view] = modes.indexOf(descriptor);
+    }
+  }
+
+  function removeCameraModes(state) {
+    const camera = state.G?.camera;
     const modes = camera?.modes;
-    if (!Array.isArray(modes)) {
-      state.status.errors.push('GeoFS native camera modes are unavailable.');
-      return;
+    const definitions = camera?.definitions;
+    if (!Array.isArray(modes) || !state.cameraAddedModes?.length) return;
+    const addedRefs = state.cameraAddedModes.map(x => x.descriptor);
+    const activeCustom = addedRefs.includes(camera.currentDefinition) || addedRefs.includes(modes[camera.currentMode]);
+    let originalIndex = state.cameraOriginalMode ? modes.indexOf(state.cameraOriginalMode) : state.cameraOriginalModeIndex;
+    if (activeCustom && originalIndex >= 0 && originalIndex < modes.length) {
+      try { camera.set(originalIndex); } catch (_) {}
     }
-    state.cameraOriginalModes = modes.slice();
-    state.cameraIndices = {
-      cockpit: findCameraIndex(camera, ['cockpit']),
-      follow: findCameraIndex(camera, ['follow']),
-      chase: findCameraIndex(camera, ['chase'])
-    };
-    for (const [key, index] of Object.entries(state.cameraIndices)) {
-      if (index < 0) state.status.errors.push(`Native ${key} camera mode not found; no custom camera definition was injected.`);
+    for (const item of [...state.cameraAddedModes].reverse()) {
+      const index = modes.indexOf(item.descriptor);
+      if (index >= 0) modes.splice(index, 1);
+      if (definitions?.[item.key] === item.descriptor) delete definitions[item.key];
     }
+    state.cameraAddedModes.length = 0;
+    state.cameraIndices = {};
   }
 
   function selectCamera(state, which) {
@@ -720,7 +897,7 @@
         #jetjet-v3-panel .animrow small{display:block;color:#a9b7c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jetjet-v3-panel .animrow input[type=range]{width:100%}
         #jetjet-v3-panel .switches{max-height:54vh;overflow:auto}.xbtn{font-weight:bold;padding:2px 8px!important}
       </style>
-      <header><span>JETJET · CITATION LONGITUDE v4.1</span><button class="xbtn" data-act="close">×</button></header>
+      <header><span>JETJET · CITATION LONGITUDE v5.4</span><button class="xbtn" data-act="close">×</button></header>
       <div class="tabs"><button data-tab="flight">飛行</button><button data-tab="cameras">カメラ</button><button data-tab="cockpit">コックピット</button><button data-tab="animations">208 Anim</button></div>
       <div class="content" id="jetjet-content"></div>`;
     document.body.appendChild(root);
@@ -759,8 +936,8 @@
   function renderCameras(state) {
     return `<div class="card"><b>JetJet camera modes</b>
       <div class="grid"><button data-camera="cockpit">Cockpit</button><button data-camera="follow">FollowCam</button><button data-camera="chase">ChaseCam</button></div>
-      <p class="muted">GeoFS標準のCockpit / Follow / Chaseモードをそのまま使用します。独自の位置・姿勢・FOVは注入しません。</p>
-      <p class="muted">FOV・frustum・ズーム・マウスホイール・GeoFS標準カメラハンドラーには変更を加えません。</p>
+      <p class="muted">JetJet実測コックピット座標を使った専用Cockpit / FollowCam / ChaseCamです。</p>
+      <p class="muted">GeoFS標準FOV・ホイールズーム・マウス視点操作は変更しません。追加モードの位置と初期方向だけを定義します。</p>
       <div class="muted">Current: ${esc(state.G.camera?.currentDefinition?.name || state.G.camera?.currentModeName || 'unknown')}</div>
     </div>`;
   }
@@ -857,11 +1034,25 @@
 
   function setFrameCallback(state) {
     const api = state.G.api;
-    if (typeof api.addFrameCallback === 'function') {
-      state.frameCallbackId = api.addFrameCallback(() => frameUpdate(state));
-      return true;
-    }
-    return false;
+    if (typeof api.addFrameCallback !== 'function') return false;
+    state.frameCallback = () => {
+      if (!state.active) return;
+      try {
+        frameUpdate(state);
+        state.frameErrorCount = 0;
+      } catch (error) {
+        state.frameErrorCount++;
+        const message = `Frame update ${state.frameErrorCount}/3: ${error?.message || error}`;
+        if (state.status.errors.length < 20) state.status.errors.push(message);
+        if (state.frameErrorCount === 1) console.error('[JetJet v5.5] frame update failed:', error);
+        if (state.frameErrorCount >= 3) {
+          removeFrameCallback(state);
+          console.error('[JetJet v5.5] frame callback paused after 3 consecutive errors. See JETJET_CITATION_LONGITUDE.status().');
+        }
+      }
+    };
+    state.frameCallbackId = api.addFrameCallback(state.frameCallback);
+    return state.frameCallbackId != null;
   }
 
   function removeFrameCallback(state) {
@@ -883,10 +1074,22 @@
     }
   }
 
+  function restoreNativeAddParts(state) {
+    if (state?.nativeAddPartsOriginal && state?.ac?.addParts === state.nativeAddPartsOverride) {
+      state.ac.addParts = state.nativeAddPartsOriginal;
+    }
+    if (state) {
+      state.nativeAddPartsOriginal = null;
+      state.nativeAddPartsOverride = null;
+    }
+  }
+
   function stop(state) {
     if (!state || !state.active) return;
     state.active = false;
     removeFrameCallback(state);
+    restoreNativeAddParts(state);
+    removeCameraModes(state);
     for (const timer of state.pendingTimers) clearTimeout(timer);
     state.pendingTimers.clear();
     const scene = getScene(state), canvas = scene?.canvas;
@@ -896,19 +1099,34 @@
     if (state.pointerCancelHandler) window.removeEventListener('pointercancel', state.pointerCancelHandler, true);
     restoreAero(state);
     try { if (state.panel) state.panel.remove(); } catch (_) {}
-    // Native GeoFS camera mode array is never mutated by this controller.
+    // Only the three JetJet camera descriptors appended by this controller are removed.
     try { for (const animation of state.activeAnimations.values()) state.model?.activeAnimations?.remove(animation); } catch (_) {}
     state.activeAnimations.clear();
+    state.activeAnimationKeys.clear();
     if (window[KEY] === state) delete window[KEY];
-    console.info('[JetJet v5.1] stopped and restored aerodynamic coefficient parts.');
+    console.info('[JetJet v5.5] stopped and restored aerodynamic coefficient parts and camera modes.');
   }
 
-  async function loadCustomAircraft(G, assetBase, modelBase, definition) {
-    const instance = G.aircraft.instance;
-    if (typeof instance.parseRecord !== 'function' || typeof instance.init !== 'function') {
-      throw new Error('GeoFS custom-aircraft parseRecord/init API is not available in this build.');
+  function normalizeModelUrl(raw) {
+    const u = new URL(String(raw || '').trim());
+    const expected = '/supermanone-boop/osaka/resolve/main/jetjet.glb';
+    if (u.protocol !== 'https:' || u.hostname !== 'huggingface.co' || u.pathname.toLowerCase() !== expected) {
+      throw new Error('jetjet_sources.json must use exactly https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb');
     }
-    const modelUrl = new URL(MODEL_FILE, modelBase).href;
+    return u.href;
+  }
+
+  async function loadCustomAircraft(G, modelUrl, definition, state) {
+    const instance = G.aircraft.instance;
+    if (typeof instance.parseRecord !== 'function' || typeof instance.init !== 'function' || typeof instance.addParts !== 'function') {
+      throw new Error('GeoFS native Aircraft.parseRecord/init/addParts API is not available in this build.');
+    }
+    const modelBase = new URL('.', modelUrl).href;
+    const root = definition[0].parts.find(p => p.type === 'root');
+    if (!root) throw new Error('aircraft.json has no root model part.');
+    root.model = 'jetjet.glb';
+    const absoluteRootUrl = new URL(root.model, modelBase).href;
+    if (absoluteRootUrl !== modelUrl) throw new Error(`Root model URL mismatch: ${absoluteRootUrl}`);
     const record = {
       id: CONFIG.id,
       name: CONFIG.name,
@@ -919,57 +1137,110 @@
       multiplayerFiles: [modelUrl, modelUrl]
     };
     const parsed = instance.parseRecord(JSON.stringify(record));
+    if (!parsed) throw new Error('GeoFS Aircraft.parseRecord rejected the aircraft record.');
     const coords = typeof instance.getCurrentCoordinates === 'function' ? instance.getCurrentCoordinates() : undefined;
     if (typeof instance.unloadAircraft === 'function') instance.unloadAircraft();
     instance.aircraftRecord = record;
     instance.id = CONFIG.id;
     instance.fullPath = modelBase;
-    const result = instance.init(parsed, coords);
-    if (result && typeof result.then === 'function') await result;
+
+    // GeoFS Aircraft.init() calls addParts(parts, fullPath, scale). Force that
+    // second argument to the Hugging Face directory even when the JS/JSON host
+    // is GitHub. This prevents raw.githubusercontent.com/.../jetjet.glb requests.
+    const originalAddParts = instance.addParts;
+    const forcedAddParts = function(parts, _fullPath, scale) {
+      instance.fullPath = modelBase;
+      if (instance.aircraftRecord) instance.aircraftRecord.fullPath = modelBase;
+      return originalAddParts.call(this, parts, modelBase, scale);
+    };
+    state.nativeAddPartsOriginal = originalAddParts;
+    state.nativeAddPartsOverride = forcedAddParts;
+    instance.addParts = forcedAddParts;
+    try {
+      const result = instance.init(parsed, coords);
+      if (result && typeof result.then === 'function') await result;
+    } catch (error) {
+      restoreNativeAddParts(state);
+      throw error;
+    }
+    instance.fullPath = modelBase;
+    if (instance.aircraftRecord) instance.aircraftRecord.fullPath = modelBase;
+    if (!instance.parts || !Object.keys(instance.parts).length) {
+      restoreNativeAddParts(state);
+      throw new Error('GeoFS Aircraft.init completed without creating parts via addParts.');
+    }
+    console.info('[JetJet v5.5] Native addParts base:', modelBase, 'root GLB:', absoluteRootUrl);
     return instance;
   }
 
-  async function start(assetBaseUrl, modelBaseUrl) {
+  async function start(assetBaseUrl, modelUrlOverride) {
     stopPrevious();
     const G = await waitForGeoFS();
     const base = normalizeBaseUrl(assetBaseUrl || window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE);
-    const modelBase = normalizeBaseUrl(modelBaseUrl || window.__JETJET_MODEL_BASE__ || base);
-    const [manifest, def, physics, nodes, controlMap] = await Promise.all([
+    const [manifest, def, physics, nodes, controlMap, sources] = await Promise.all([
       fetchJson(new URL(MANIFEST_URL, base)),
       fetchJson(new URL(DEF_URL, base)),
       fetchJson(new URL(PHYSICS_URL, base)),
       fetchJson(new URL(NODES_URL, base)),
-      fetchJson(new URL(CONTROL_MAP_URL, base))
+      fetchJson(new URL(CONTROL_MAP_URL, base)),
+      fetchJson(new URL(SOURCES_URL, base))
     ]);
     if (!Array.isArray(def) || def.length !== 1) throw new Error('aircraft.json must be a one-element DefinitionBase array.');
-    const state = createRuntime(G, manifest, physics, nodes, controlMap);
-    window[KEY] = state;
-    await loadCustomAircraft(G, base, modelBase, def);
-    // Wait for addParts -> Cesium Model load and readyPromise.
-    const started = Date.now();
-    let model;
-    while (!(model = findCesiumModel(state.ac))) {
-      if (Date.now() - started > 45000) throw new Error('JetJet root GLB did not load. Check the hosted jetjet.glb URL and aircraft.json root part.');
-      await new Promise(resolve => setTimeout(resolve, 250));
+    if (def[0]?.cameras && (Array.isArray(def[0].cameras.cockpit) || typeof def[0].cameras.follow === 'number')) throw new Error('aircraft.json has legacy camera array/number values; complete GeoFS descriptors are required.');
+    if (!Array.isArray(def[0]?.parts) || !def[0].parts.some(p => p.type === 'root' && p.model === 'jetjet.glb')) throw new Error('aircraft.json root part must point to jetjet.glb.');
+    if (!Array.isArray(nodes) || nodes.length !== 721) throw new Error(`jetjet_nodes.json must contain 721 nodes; got ${nodes?.length}.`);
+    if (!Array.isArray(manifest) || manifest.length !== 208) throw new Error(`jetjet_animations.json must contain 208 clips; got ${manifest?.length}.`);
+    const nodeNames = new Map(nodes.map(n => [n.index, n.name]));
+    for (const part of def[0].parts) {
+      if (part.node && !nodes.some(n => n.name === part.node)) throw new Error(`aircraft.json references missing GLB node: ${part.node}`);
     }
-    await attachAnimations(state);
-    installCockpitPicking(state);
-    if (!setFrameCallback(state)) throw new Error('geofs.api.addFrameCallback is not available.');
-    buildPanel(state);
-    state.status.errors = state.status.errors.slice(0, 20);
-    console.info('[JetJet v5.1] loaded GLB-derived aircraft definition', state.status, physics);
-    return state;
+    for (const clip of manifest) {
+      if (!Array.isArray(clip.targetChannels) || !clip.targetChannels.length) throw new Error(`Animation manifest has no exact targetChannels: ${clip.name}`);
+      for (const t of clip.targetChannels) {
+        if (nodeNames.get(t.nodeIndex) !== t.nodeName) throw new Error(`Animation target mismatch: ${clip.name} -> node ${t.nodeIndex}/${t.nodeName}`);
+      }
+    }
+    const modelUrl = normalizeModelUrl(modelUrlOverride || sources?.modelUrl || window.__JETJET_MODEL_URL__);
+    if (sources?.modelUrl && normalizeModelUrl(sources.modelUrl) !== modelUrl) throw new Error('Model URL differs from jetjet_sources.json; refusing to load from an unexpected host.');
+    prepareAircraftCameras(G, def);
+    const state = createRuntime(G, manifest, physics, nodes, controlMap);
+    state.modelUrl = modelUrl;
+    state.assetBase = base;
+    window[KEY] = state;
+    try {
+      await loadCustomAircraft(G, modelUrl, def, state);
+      state.ac = G.aircraft.instance;
+      // Wait for native addParts -> Cesium Model load and readyPromise.
+      const started = Date.now();
+      let model;
+      while (!(model = findCesiumModel(state.ac))) {
+        if (Date.now() - started > 45000) throw new Error('JetJet root GLB did not load. Check the Hugging Face osaka/jetjet.glb URL and aircraft.json root part.');
+        await new Promise(resolve => setTimeout(resolve, 250));
+      }
+      restoreNativeAddParts(state);
+      await attachAnimations(state);
+      installCockpitPicking(state);
+      if (!setFrameCallback(state)) throw new Error('geofs.api.addFrameCallback is not available.');
+      buildPanel(state);
+      state.status.errors = state.status.errors.slice(0, 20);
+      console.info('[JetJet v5.5] loaded osaka/jetjet.glb via GeoFS native addParts pipeline', state.status, physics);
+      return state;
+    } catch (error) {
+      stop(state);
+      throw error;
+    }
   }
 
+  try { window.JETJET_CITATION_LONGITUDE?.stop?.(); } catch (_) {}
   window.JETJET_CITATION_LONGITUDE = {
-    version: '5.1.0',
+    version: '5.5.0',
     start,
     stop: () => stop(window[KEY]),
     status: () => {
       const s = window[KEY];
       return s ? { active:s.active, modelReady:s.status.modelReady, clips:s.status.clipCount,
         manual:[...s.manual], animations:s.manifest.length, modelNodes:s.status.nodes, collisionPoints:s.ac?.definition?.parts?.find(p=>p.name==='FuselageFrame')?.collisionPoints,
-        wheelParts:s.ac?.definition?.parts?.filter(p=>p.name?.startsWith('GearWheel_')).map(p=>p.node), aero:s.lastAero, currentCamera:s.G.camera?.currentDefinition?.name, errors:s.status.errors } : {active:false};
+        wheelParts:s.ac?.definition?.parts?.filter(p=>p.name?.startsWith('GearWheel_')).map(p=>p.node), aero:s.lastAero, currentCamera:s.G.camera?.currentDefinition?.name, cameraModes:s.cameraIndices, modelUrl:s.modelUrl, errors:s.status.errors } : {active:false};
     },
     setAnimation: (name, phase) => { const s=window[KEY]; return s ? setPhase(s,name,phase,true) : false; },
     setManual: (name, enabled=true) => { const s=window[KEY]; if(!s)return false; enabled?s.manual.add(name):s.manual.delete(name); return true; },
@@ -985,10 +1256,10 @@
 
   // Quiet auto-start with non-modal status reporting.
   function setLoaderStatus(message, isError = false) {
-    let el = document.getElementById('jetjet-loader-status-v51');
+    let el = document.getElementById('jetjet-loader-status-v55');
     if (!el) {
       el = document.createElement('div');
-      el.id = 'jetjet-loader-status-v51';
+      el.id = 'jetjet-loader-status-v55';
       el.setAttribute('role', 'status');
       el.style.cssText = 'position:fixed;z-index:999999;right:12px;top:42px;max-width:76vw;padding:6px 9px;border-radius:6px;background:rgba(18,28,38,.88);color:#eaf4fb;border:1px solid rgba(150,190,220,.42);font:600 11px system-ui;pointer-events:none;';
       document.body.appendChild(el);
@@ -1005,12 +1276,12 @@
       await waitForGeoFS();
       setLoaderStatus('JETJET · 読み込み中');
       const state = await start(window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE,
-        window.__JETJET_MODEL_BASE__ || window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE);
-      const badge = document.getElementById('jetjet-loader-status-v51');
+        window.__JETJET_MODEL_URL__ || null);
+      const badge = document.getElementById('jetjet-loader-status-v55');
       if (badge) badge.remove();
-      console.info('[JetJet v5.1] loaded', state.status);
+      console.info('[JetJet v5.5] loaded', state.status);
     } catch (error) {
-      console.error('[JetJet v5.1] load failed:', error);
+      console.error('[JetJet v5.5] load failed:', error);
       setLoaderStatus('JETJET · 読み込み失敗（詳細はConsole）', true);
       const state = window[KEY];
       if (state) stop(state);

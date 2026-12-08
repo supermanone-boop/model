@@ -2,7 +2,7 @@
   "sourceModel": "jetjet.glb",
   "animationCount": 208,
   "nodes": 721,
-  "manualAnimationPolicy": "All 208 clips are exposed. Clips explicitly selected as Manual in the UI stop automatic state mapping. Target/property conflicts are exclusive: one animation per glTF node/property at a time.",
+  "manualAnimationPolicy": "All 208 GLB clips are exposed. Exact nodeIndex+path channel pairs are supplied from the glTF itself; a clip replaces only the other active clips that share one or more exact channels. Manual overrides suppress only that clip’s automatic mapping.",
   "gear": {
     "clips": [
       "GEAR_Center",
@@ -29,7 +29,7 @@
       "left": 0.3311,
       "right": 0.3311
     },
-    "control": "GeoFS animation.values.rollingSpeed and ground contact"
+    "control": "geofs.animations.values.rollingSpeed (m/s) while ac.groundContact/geofs.animations.values.groundContact is true"
   },
   "flaps": {
     "clips": [
@@ -154,13 +154,39 @@
     ]
   },
   "camera": {
+    "modes": [
+      "jetjetCockpit",
+      "jetjetFollow",
+      "jetjetChase"
+    ],
     "cockpitNode": "PILOT_0",
-    "cockpitPosition": [
+    "cockpitPositionGeoFS": [
       5.896657,
-      0.406874,
+      0.406875,
       0.721995
     ],
-    "modes": "Native GeoFS Cockpit/Follow/Chase indices; no FOV/camera input handlers changed."
+    "followPositionGeoFS": [
+      -18,
+      0,
+      5.2
+    ],
+    "chasePositionGeoFS": [
+      -27,
+      0,
+      8
+    ],
+    "fields": [
+      "mode",
+      "name",
+      "offsets.current/last/neutral",
+      "orientations.current/last/neutral",
+      "position",
+      "view"
+    ],
+    "fovChanged": false,
+    "mouseLookAndWheelZoomChanged": false
   },
-  "clickableCockpit": "Any known animated control node can be selected from the cockpit list; recognized flight controls drive native GeoFS controls, other clips can be clicked or manually set."
+  "clickableCockpit": "Any known animated control node can be selected from the cockpit list; recognized flight controls drive native GeoFS controls, other clips can be clicked or manually set.",
+  "repository": "supermanone-boop/model main branch root; no subfolder",
+  "model": "https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb"
 }

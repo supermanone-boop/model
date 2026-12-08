@@ -6,28 +6,8 @@
     "channels": 34,
     "targetNodes": [
       {
-        "index": 26,
-        "name": "CenterLeg_Aux2"
-      },
-      {
-        "index": 21,
-        "name": "CenterLeg_Aux1"
-      },
-      {
-        "index": 31,
-        "name": "CenterLeg_Aux3.1"
-      },
-      {
         "index": 1,
         "name": "CenterUpLeg"
-      },
-      {
-        "index": 16,
-        "name": "CenterLeg_Aux3.2"
-      },
-      {
-        "index": 10,
-        "name": "CenterLeg_Aux4.1"
       },
       {
         "index": 3,
@@ -38,8 +18,32 @@
         "name": "CenterLeg_Aux4.2"
       },
       {
+        "index": 10,
+        "name": "CenterLeg_Aux4.1"
+      },
+      {
+        "index": 16,
+        "name": "CenterLeg_Aux3.2"
+      },
+      {
+        "index": 21,
+        "name": "CenterLeg_Aux1"
+      },
+      {
         "index": 22,
         "name": "CenterLeg_Aux1.3"
+      },
+      {
+        "index": 26,
+        "name": "CenterLeg_Aux2"
+      },
+      {
+        "index": 27,
+        "name": "CenterLeg_Aux2.3"
+      },
+      {
+        "index": 31,
+        "name": "CenterLeg_Aux3.1"
       },
       {
         "index": 166,
@@ -48,10 +52,6 @@
       {
         "index": 167,
         "name": "CenterLeg_Aux1.2"
-      },
-      {
-        "index": 27,
-        "name": "CenterLeg_Aux2.3"
       },
       {
         "index": 170,
@@ -66,6 +66,246 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 26,
+        "nodeName": "CenterLeg_Aux2",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 21,
+        "nodeName": "CenterLeg_Aux1",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 31,
+        "nodeName": "CenterLeg_Aux3.1",
+        "path": "translation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 31,
+        "nodeName": "CenterLeg_Aux3.1",
+        "path": "rotation",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 31,
+        "nodeName": "CenterLeg_Aux3.1",
+        "path": "scale",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 1,
+        "nodeName": "CenterUpLeg",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 16,
+        "nodeName": "CenterLeg_Aux3.2",
+        "path": "translation",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 16,
+        "nodeName": "CenterLeg_Aux3.2",
+        "path": "rotation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 16,
+        "nodeName": "CenterLeg_Aux3.2",
+        "path": "scale",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 10,
+        "nodeName": "CenterLeg_Aux4.1",
+        "path": "translation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 10,
+        "nodeName": "CenterLeg_Aux4.1",
+        "path": "rotation",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 10,
+        "nodeName": "CenterLeg_Aux4.1",
+        "path": "scale",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 3,
+        "nodeName": "CenterBaseWheel",
+        "path": "translation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 7,
+        "nodeName": "CenterLeg_Aux4.2",
+        "path": "translation",
+        "samplerIndex": 13
+      },
+      {
+        "channelIndex": 14,
+        "nodeIndex": 7,
+        "nodeName": "CenterLeg_Aux4.2",
+        "path": "rotation",
+        "samplerIndex": 14
+      },
+      {
+        "channelIndex": 15,
+        "nodeIndex": 7,
+        "nodeName": "CenterLeg_Aux4.2",
+        "path": "scale",
+        "samplerIndex": 15
+      },
+      {
+        "channelIndex": 16,
+        "nodeIndex": 22,
+        "nodeName": "CenterLeg_Aux1.3",
+        "path": "translation",
+        "samplerIndex": 16
+      },
+      {
+        "channelIndex": 17,
+        "nodeIndex": 22,
+        "nodeName": "CenterLeg_Aux1.3",
+        "path": "rotation",
+        "samplerIndex": 17
+      },
+      {
+        "channelIndex": 18,
+        "nodeIndex": 22,
+        "nodeName": "CenterLeg_Aux1.3",
+        "path": "scale",
+        "samplerIndex": 18
+      },
+      {
+        "channelIndex": 19,
+        "nodeIndex": 166,
+        "nodeName": "CenterLeg_Aux1.1",
+        "path": "translation",
+        "samplerIndex": 19
+      },
+      {
+        "channelIndex": 20,
+        "nodeIndex": 166,
+        "nodeName": "CenterLeg_Aux1.1",
+        "path": "rotation",
+        "samplerIndex": 20
+      },
+      {
+        "channelIndex": 21,
+        "nodeIndex": 166,
+        "nodeName": "CenterLeg_Aux1.1",
+        "path": "scale",
+        "samplerIndex": 21
+      },
+      {
+        "channelIndex": 22,
+        "nodeIndex": 167,
+        "nodeName": "CenterLeg_Aux1.2",
+        "path": "translation",
+        "samplerIndex": 22
+      },
+      {
+        "channelIndex": 23,
+        "nodeIndex": 167,
+        "nodeName": "CenterLeg_Aux1.2",
+        "path": "rotation",
+        "samplerIndex": 23
+      },
+      {
+        "channelIndex": 24,
+        "nodeIndex": 167,
+        "nodeName": "CenterLeg_Aux1.2",
+        "path": "scale",
+        "samplerIndex": 24
+      },
+      {
+        "channelIndex": 25,
+        "nodeIndex": 27,
+        "nodeName": "CenterLeg_Aux2.3",
+        "path": "translation",
+        "samplerIndex": 25
+      },
+      {
+        "channelIndex": 26,
+        "nodeIndex": 27,
+        "nodeName": "CenterLeg_Aux2.3",
+        "path": "rotation",
+        "samplerIndex": 26
+      },
+      {
+        "channelIndex": 27,
+        "nodeIndex": 27,
+        "nodeName": "CenterLeg_Aux2.3",
+        "path": "scale",
+        "samplerIndex": 27
+      },
+      {
+        "channelIndex": 28,
+        "nodeIndex": 170,
+        "nodeName": "CenterLeg_Aux2.1",
+        "path": "translation",
+        "samplerIndex": 28
+      },
+      {
+        "channelIndex": 29,
+        "nodeIndex": 170,
+        "nodeName": "CenterLeg_Aux2.1",
+        "path": "rotation",
+        "samplerIndex": 29
+      },
+      {
+        "channelIndex": 30,
+        "nodeIndex": 170,
+        "nodeName": "CenterLeg_Aux2.1",
+        "path": "scale",
+        "samplerIndex": 30
+      },
+      {
+        "channelIndex": 31,
+        "nodeIndex": 171,
+        "nodeName": "CenterLeg_Aux2.2",
+        "path": "translation",
+        "samplerIndex": 31
+      },
+      {
+        "channelIndex": 32,
+        "nodeIndex": 171,
+        "nodeName": "CenterLeg_Aux2.2",
+        "path": "rotation",
+        "samplerIndex": 32
+      },
+      {
+        "channelIndex": 33,
+        "nodeIndex": 171,
+        "nodeName": "CenterLeg_Aux2.2",
+        "path": "scale",
+        "samplerIndex": 33
+      }
     ]
   },
   {
@@ -99,16 +339,16 @@
         "name": "LeftLeg_Aux3.1"
       },
       {
+        "index": 131,
+        "name": "LeftLeg_Aux2.2"
+      },
+      {
         "index": 133,
         "name": "LeftUpLeg_Aux1"
       },
       {
         "index": 134,
         "name": "LeftLeg_Aux3.2"
-      },
-      {
-        "index": 131,
-        "name": "LeftLeg_Aux2.2"
       },
       {
         "index": 138,
@@ -131,6 +371,225 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 116,
+        "nodeName": "LeftUpLeg",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 117,
+        "nodeName": "LeftLeg",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 121,
+        "nodeName": "LeftLeg_Aux1.2",
+        "path": "translation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 121,
+        "nodeName": "LeftLeg_Aux1.2",
+        "path": "rotation",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 121,
+        "nodeName": "LeftLeg_Aux1.2",
+        "path": "scale",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 124,
+        "nodeName": "LeftLeg_Aux1.1",
+        "path": "translation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 124,
+        "nodeName": "LeftLeg_Aux1.1",
+        "path": "rotation",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 124,
+        "nodeName": "LeftLeg_Aux1.1",
+        "path": "scale",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 126,
+        "nodeName": "LeftLeg_Aux2.1",
+        "path": "translation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 126,
+        "nodeName": "LeftLeg_Aux2.1",
+        "path": "rotation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 126,
+        "nodeName": "LeftLeg_Aux2.1",
+        "path": "scale",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 128,
+        "nodeName": "LeftLeg_Aux3.1",
+        "path": "translation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 128,
+        "nodeName": "LeftLeg_Aux3.1",
+        "path": "rotation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 128,
+        "nodeName": "LeftLeg_Aux3.1",
+        "path": "scale",
+        "samplerIndex": 13
+      },
+      {
+        "channelIndex": 14,
+        "nodeIndex": 133,
+        "nodeName": "LeftUpLeg_Aux1",
+        "path": "rotation",
+        "samplerIndex": 14
+      },
+      {
+        "channelIndex": 15,
+        "nodeIndex": 134,
+        "nodeName": "LeftLeg_Aux3.2",
+        "path": "translation",
+        "samplerIndex": 15
+      },
+      {
+        "channelIndex": 16,
+        "nodeIndex": 134,
+        "nodeName": "LeftLeg_Aux3.2",
+        "path": "rotation",
+        "samplerIndex": 16
+      },
+      {
+        "channelIndex": 17,
+        "nodeIndex": 134,
+        "nodeName": "LeftLeg_Aux3.2",
+        "path": "scale",
+        "samplerIndex": 17
+      },
+      {
+        "channelIndex": 18,
+        "nodeIndex": 131,
+        "nodeName": "LeftLeg_Aux2.2",
+        "path": "translation",
+        "samplerIndex": 18
+      },
+      {
+        "channelIndex": 19,
+        "nodeIndex": 131,
+        "nodeName": "LeftLeg_Aux2.2",
+        "path": "rotation",
+        "samplerIndex": 19
+      },
+      {
+        "channelIndex": 20,
+        "nodeIndex": 131,
+        "nodeName": "LeftLeg_Aux2.2",
+        "path": "scale",
+        "samplerIndex": 20
+      },
+      {
+        "channelIndex": 21,
+        "nodeIndex": 138,
+        "nodeName": "LeftUpLeg_Aux3.1",
+        "path": "translation",
+        "samplerIndex": 21
+      },
+      {
+        "channelIndex": 22,
+        "nodeIndex": 138,
+        "nodeName": "LeftUpLeg_Aux3.1",
+        "path": "rotation",
+        "samplerIndex": 22
+      },
+      {
+        "channelIndex": 23,
+        "nodeIndex": 138,
+        "nodeName": "LeftUpLeg_Aux3.1",
+        "path": "scale",
+        "samplerIndex": 23
+      },
+      {
+        "channelIndex": 24,
+        "nodeIndex": 139,
+        "nodeName": "LeftUpLeg_Aux3.2",
+        "path": "translation",
+        "samplerIndex": 24
+      },
+      {
+        "channelIndex": 25,
+        "nodeIndex": 139,
+        "nodeName": "LeftUpLeg_Aux3.2",
+        "path": "rotation",
+        "samplerIndex": 25
+      },
+      {
+        "channelIndex": 26,
+        "nodeIndex": 139,
+        "nodeName": "LeftUpLeg_Aux3.2",
+        "path": "scale",
+        "samplerIndex": 26
+      },
+      {
+        "channelIndex": 27,
+        "nodeIndex": 187,
+        "nodeName": "LeftUpLeg_Aux2",
+        "path": "rotation",
+        "samplerIndex": 27
+      },
+      {
+        "channelIndex": 28,
+        "nodeIndex": 188,
+        "nodeName": "LeftUpLeg_Aux3.3",
+        "path": "translation",
+        "samplerIndex": 28
+      },
+      {
+        "channelIndex": 29,
+        "nodeIndex": 188,
+        "nodeName": "LeftUpLeg_Aux3.3",
+        "path": "rotation",
+        "samplerIndex": 29
+      },
+      {
+        "channelIndex": 30,
+        "nodeIndex": 188,
+        "nodeName": "LeftUpLeg_Aux3.3",
+        "path": "scale",
+        "samplerIndex": 30
+      }
     ]
   },
   {
@@ -139,26 +598,6 @@
     "durationSeconds": 10.0,
     "channels": 31,
     "targetNodes": [
-      {
-        "index": 182,
-        "name": "RightUpLeg_Aux2"
-      },
-      {
-        "index": 183,
-        "name": "RightUpLeg_Aux3.3"
-      },
-      {
-        "index": 163,
-        "name": "RightUpLeg_Aux3.1"
-      },
-      {
-        "index": 164,
-        "name": "RightUpLeg_Aux3.2"
-      },
-      {
-        "index": 161,
-        "name": "RightLeg_Aux2.2"
-      },
       {
         "index": 141,
         "name": "RightUpLeg"
@@ -190,12 +629,251 @@
       {
         "index": 157,
         "name": "RightLeg_Aux3.2"
+      },
+      {
+        "index": 161,
+        "name": "RightLeg_Aux2.2"
+      },
+      {
+        "index": 163,
+        "name": "RightUpLeg_Aux3.1"
+      },
+      {
+        "index": 164,
+        "name": "RightUpLeg_Aux3.2"
+      },
+      {
+        "index": 182,
+        "name": "RightUpLeg_Aux2"
+      },
+      {
+        "index": 183,
+        "name": "RightUpLeg_Aux3.3"
       }
     ],
     "paths": [
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 182,
+        "nodeName": "RightUpLeg_Aux2",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 183,
+        "nodeName": "RightUpLeg_Aux3.3",
+        "path": "translation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 183,
+        "nodeName": "RightUpLeg_Aux3.3",
+        "path": "rotation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 183,
+        "nodeName": "RightUpLeg_Aux3.3",
+        "path": "scale",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 163,
+        "nodeName": "RightUpLeg_Aux3.1",
+        "path": "translation",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 163,
+        "nodeName": "RightUpLeg_Aux3.1",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 163,
+        "nodeName": "RightUpLeg_Aux3.1",
+        "path": "scale",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 164,
+        "nodeName": "RightUpLeg_Aux3.2",
+        "path": "translation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 164,
+        "nodeName": "RightUpLeg_Aux3.2",
+        "path": "rotation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 164,
+        "nodeName": "RightUpLeg_Aux3.2",
+        "path": "scale",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 161,
+        "nodeName": "RightLeg_Aux2.2",
+        "path": "translation",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 161,
+        "nodeName": "RightLeg_Aux2.2",
+        "path": "rotation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 161,
+        "nodeName": "RightLeg_Aux2.2",
+        "path": "scale",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 141,
+        "nodeName": "RightUpLeg",
+        "path": "rotation",
+        "samplerIndex": 13
+      },
+      {
+        "channelIndex": 14,
+        "nodeIndex": 142,
+        "nodeName": "RightLeg",
+        "path": "rotation",
+        "samplerIndex": 14
+      },
+      {
+        "channelIndex": 15,
+        "nodeIndex": 146,
+        "nodeName": "RightLeg_Aux1.2",
+        "path": "translation",
+        "samplerIndex": 15
+      },
+      {
+        "channelIndex": 16,
+        "nodeIndex": 146,
+        "nodeName": "RightLeg_Aux1.2",
+        "path": "rotation",
+        "samplerIndex": 16
+      },
+      {
+        "channelIndex": 17,
+        "nodeIndex": 146,
+        "nodeName": "RightLeg_Aux1.2",
+        "path": "scale",
+        "samplerIndex": 17
+      },
+      {
+        "channelIndex": 18,
+        "nodeIndex": 149,
+        "nodeName": "RightLeg_Aux1.1",
+        "path": "translation",
+        "samplerIndex": 18
+      },
+      {
+        "channelIndex": 19,
+        "nodeIndex": 149,
+        "nodeName": "RightLeg_Aux1.1",
+        "path": "rotation",
+        "samplerIndex": 19
+      },
+      {
+        "channelIndex": 20,
+        "nodeIndex": 149,
+        "nodeName": "RightLeg_Aux1.1",
+        "path": "scale",
+        "samplerIndex": 20
+      },
+      {
+        "channelIndex": 21,
+        "nodeIndex": 151,
+        "nodeName": "RightLeg_Aux3.1",
+        "path": "translation",
+        "samplerIndex": 21
+      },
+      {
+        "channelIndex": 22,
+        "nodeIndex": 151,
+        "nodeName": "RightLeg_Aux3.1",
+        "path": "rotation",
+        "samplerIndex": 22
+      },
+      {
+        "channelIndex": 23,
+        "nodeIndex": 151,
+        "nodeName": "RightLeg_Aux3.1",
+        "path": "scale",
+        "samplerIndex": 23
+      },
+      {
+        "channelIndex": 24,
+        "nodeIndex": 153,
+        "nodeName": "RightLeg_Aux2.1",
+        "path": "translation",
+        "samplerIndex": 24
+      },
+      {
+        "channelIndex": 25,
+        "nodeIndex": 153,
+        "nodeName": "RightLeg_Aux2.1",
+        "path": "rotation",
+        "samplerIndex": 25
+      },
+      {
+        "channelIndex": 26,
+        "nodeIndex": 153,
+        "nodeName": "RightLeg_Aux2.1",
+        "path": "scale",
+        "samplerIndex": 26
+      },
+      {
+        "channelIndex": 27,
+        "nodeIndex": 156,
+        "nodeName": "RightUpLeg_Aux1",
+        "path": "rotation",
+        "samplerIndex": 27
+      },
+      {
+        "channelIndex": 28,
+        "nodeIndex": 157,
+        "nodeName": "RightLeg_Aux3.2",
+        "path": "translation",
+        "samplerIndex": 28
+      },
+      {
+        "channelIndex": 29,
+        "nodeIndex": 157,
+        "nodeName": "RightLeg_Aux3.2",
+        "path": "rotation",
+        "samplerIndex": 29
+      },
+      {
+        "channelIndex": 30,
+        "nodeIndex": 157,
+        "nodeName": "RightLeg_Aux3.2",
+        "path": "scale",
+        "samplerIndex": 30
+      }
     ]
   },
   {
@@ -215,6 +893,22 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 38,
+        "nodeName": "LeftElevator",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 43,
+        "nodeName": "RightElevator",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -230,6 +924,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 192,
+        "nodeName": "LeftAileron",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -245,6 +948,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 194,
+        "nodeName": "RightAileron",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -258,30 +970,130 @@
         "name": "RightFlaps1"
       },
       {
-        "index": 102,
-        "name": "RightFlaps_Aux1"
-      },
-      {
         "index": 99,
         "name": "RightFlaps_Aux2"
+      },
+      {
+        "index": 102,
+        "name": "RightFlaps_Aux1"
       },
       {
         "index": 109,
         "name": "RightFlaps2"
       },
       {
-        "index": 113,
-        "name": "RighFlaps2_Aux2"
-      },
-      {
         "index": 110,
         "name": "RightFlaps2_Aux1"
+      },
+      {
+        "index": 113,
+        "name": "RighFlaps2_Aux2"
       }
     ],
     "paths": [
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 98,
+        "nodeName": "RightFlaps1",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 102,
+        "nodeName": "RightFlaps_Aux1",
+        "path": "translation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 102,
+        "nodeName": "RightFlaps_Aux1",
+        "path": "rotation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 102,
+        "nodeName": "RightFlaps_Aux1",
+        "path": "scale",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 99,
+        "nodeName": "RightFlaps_Aux2",
+        "path": "translation",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 99,
+        "nodeName": "RightFlaps_Aux2",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 99,
+        "nodeName": "RightFlaps_Aux2",
+        "path": "scale",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 109,
+        "nodeName": "RightFlaps2",
+        "path": "rotation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 113,
+        "nodeName": "RighFlaps2_Aux2",
+        "path": "translation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 113,
+        "nodeName": "RighFlaps2_Aux2",
+        "path": "rotation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 113,
+        "nodeName": "RighFlaps2_Aux2",
+        "path": "scale",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 110,
+        "nodeName": "RightFlaps2_Aux1",
+        "path": "translation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 110,
+        "nodeName": "RightFlaps2_Aux1",
+        "path": "rotation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 110,
+        "nodeName": "RightFlaps2_Aux1",
+        "path": "scale",
+        "samplerIndex": 13
+      }
     ]
   },
   {
@@ -297,6 +1109,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 80,
+        "nodeName": "LeftSpoiler3",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -312,6 +1133,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 107,
+        "nodeName": "RightSpoiler1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -327,6 +1157,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 2,
+        "nodeName": "CenterLeg",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -342,6 +1181,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 35,
+        "nodeName": "Rudder",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -361,6 +1209,22 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 39,
+        "nodeName": "LeftTrimElevator",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 44,
+        "nodeName": "RightTrimElevator",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -376,6 +1240,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 52,
+        "nodeName": "Prop1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -391,6 +1264,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 48,
+        "nodeName": "Prop2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -406,6 +1288,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 4,
+        "nodeName": "CenterWheel",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -421,6 +1312,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 118,
+        "nodeName": "LeftWheel",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -436,6 +1336,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 143,
+        "nodeName": "RightWheel",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -445,16 +1354,16 @@
     "channels": 14,
     "targetNodes": [
       {
+        "index": 56,
+        "name": "Prop1_Aux1.2"
+      },
+      {
         "index": 58,
         "name": "Prop1_Aux1"
       },
       {
         "index": 59,
         "name": "Prop1_Aux1.1"
-      },
-      {
-        "index": 56,
-        "name": "Prop1_Aux1.2"
       },
       {
         "index": 62,
@@ -473,6 +1382,106 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 58,
+        "nodeName": "Prop1_Aux1",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 59,
+        "nodeName": "Prop1_Aux1.1",
+        "path": "translation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 59,
+        "nodeName": "Prop1_Aux1.1",
+        "path": "rotation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 59,
+        "nodeName": "Prop1_Aux1.1",
+        "path": "scale",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 56,
+        "nodeName": "Prop1_Aux1.2",
+        "path": "translation",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 56,
+        "nodeName": "Prop1_Aux1.2",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 56,
+        "nodeName": "Prop1_Aux1.2",
+        "path": "scale",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 62,
+        "nodeName": "Prop1_Aux2",
+        "path": "rotation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 64,
+        "nodeName": "Prop1_Aux2.1",
+        "path": "translation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 64,
+        "nodeName": "Prop1_Aux2.1",
+        "path": "rotation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 64,
+        "nodeName": "Prop1_Aux2.1",
+        "path": "scale",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 66,
+        "nodeName": "Prop1_Aux2.2",
+        "path": "translation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 66,
+        "nodeName": "Prop1_Aux2.2",
+        "path": "rotation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 66,
+        "nodeName": "Prop1_Aux2.2",
+        "path": "scale",
+        "samplerIndex": 13
+      }
     ]
   },
   {
@@ -510,6 +1519,106 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 68,
+        "nodeName": "Prop2_Aux1",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 69,
+        "nodeName": "Prop2_Aux1.1",
+        "path": "translation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 69,
+        "nodeName": "Prop2_Aux1.1",
+        "path": "rotation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 69,
+        "nodeName": "Prop2_Aux1.1",
+        "path": "scale",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 72,
+        "nodeName": "Prop2_Aux1.2",
+        "path": "translation",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 72,
+        "nodeName": "Prop2_Aux1.2",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 72,
+        "nodeName": "Prop2_Aux1.2",
+        "path": "scale",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 74,
+        "nodeName": "Prop2_Aux2",
+        "path": "rotation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 75,
+        "nodeName": "Prop2_Aux2.1",
+        "path": "translation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 75,
+        "nodeName": "Prop2_Aux2.1",
+        "path": "rotation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 75,
+        "nodeName": "Prop2_Aux2.1",
+        "path": "scale",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 78,
+        "nodeName": "Prop2_Aux2.2",
+        "path": "translation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 78,
+        "nodeName": "Prop2_Aux2.2",
+        "path": "rotation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 78,
+        "nodeName": "Prop2_Aux2.2",
+        "path": "scale",
+        "samplerIndex": 13
+      }
     ]
   },
   {
@@ -523,12 +1632,12 @@
         "name": "LeftFlaps1"
       },
       {
-        "index": 86,
-        "name": "LeftFlaps_Aux1"
-      },
-      {
         "index": 83,
         "name": "LeftFlaps_Aux2"
+      },
+      {
+        "index": 86,
+        "name": "LeftFlaps_Aux1"
       },
       {
         "index": 91,
@@ -547,6 +1656,106 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 82,
+        "nodeName": "LeftFlaps1",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 86,
+        "nodeName": "LeftFlaps_Aux1",
+        "path": "translation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 86,
+        "nodeName": "LeftFlaps_Aux1",
+        "path": "rotation",
+        "samplerIndex": 2
+      },
+      {
+        "channelIndex": 3,
+        "nodeIndex": 86,
+        "nodeName": "LeftFlaps_Aux1",
+        "path": "scale",
+        "samplerIndex": 3
+      },
+      {
+        "channelIndex": 4,
+        "nodeIndex": 83,
+        "nodeName": "LeftFlaps_Aux2",
+        "path": "translation",
+        "samplerIndex": 4
+      },
+      {
+        "channelIndex": 5,
+        "nodeIndex": 83,
+        "nodeName": "LeftFlaps_Aux2",
+        "path": "rotation",
+        "samplerIndex": 5
+      },
+      {
+        "channelIndex": 6,
+        "nodeIndex": 83,
+        "nodeName": "LeftFlaps_Aux2",
+        "path": "scale",
+        "samplerIndex": 6
+      },
+      {
+        "channelIndex": 7,
+        "nodeIndex": 91,
+        "nodeName": "LeftFlaps2",
+        "path": "rotation",
+        "samplerIndex": 7
+      },
+      {
+        "channelIndex": 8,
+        "nodeIndex": 92,
+        "nodeName": "LeftFlaps2_Aux1",
+        "path": "translation",
+        "samplerIndex": 8
+      },
+      {
+        "channelIndex": 9,
+        "nodeIndex": 92,
+        "nodeName": "LeftFlaps2_Aux1",
+        "path": "rotation",
+        "samplerIndex": 9
+      },
+      {
+        "channelIndex": 10,
+        "nodeIndex": 92,
+        "nodeName": "LeftFlaps2_Aux1",
+        "path": "scale",
+        "samplerIndex": 10
+      },
+      {
+        "channelIndex": 11,
+        "nodeIndex": 95,
+        "nodeName": "LeftFlaps2_Aux2",
+        "path": "translation",
+        "samplerIndex": 11
+      },
+      {
+        "channelIndex": 12,
+        "nodeIndex": 95,
+        "nodeName": "LeftFlaps2_Aux2",
+        "path": "rotation",
+        "samplerIndex": 12
+      },
+      {
+        "channelIndex": 13,
+        "nodeIndex": 95,
+        "nodeName": "LeftFlaps2_Aux2",
+        "path": "scale",
+        "samplerIndex": 13
+      }
     ]
   },
   {
@@ -562,6 +1771,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 89,
+        "nodeName": "LeftSpoiler1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -577,6 +1795,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 174,
+        "nodeName": "RightSpoiler2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -592,6 +1819,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 176,
+        "nodeName": "LeftSpoiler2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -607,6 +1843,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 105,
+        "nodeName": "RightSpoiler3",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -622,6 +1867,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 664,
+        "nodeName": "TRANSPONDER_Push_Ident_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -639,6 +1893,29 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 652,
+        "nodeName": "TRANSPONDER_Push_Ident_1",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 652,
+        "nodeName": "TRANSPONDER_Push_Ident_1",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 652,
+        "nodeName": "TRANSPONDER_Push_Ident_1",
+        "path": "scale",
+        "samplerIndex": 2
+      }
     ]
   },
   {
@@ -654,6 +1931,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 274,
+        "nodeName": "SAFETY_Switch_ELT",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -669,6 +1955,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 369,
+        "nodeName": "SAFETY_Push_Extinguisher_APU_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -684,6 +1979,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 368,
+        "nodeName": "SAFETY_Push_Extinguisher_2_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -699,6 +2003,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 367,
+        "nodeName": "SAFETY_Push_Extinguisher_1_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -714,6 +2027,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 494,
+        "nodeName": "PRESSURIZATION_Push_Flow",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -729,6 +2051,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 538,
+        "nodeName": "PRESSURIZATION_Push_Dump_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -744,6 +2075,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 482,
+        "nodeName": "PRESSURIZATION_Push_Bleed_Mode_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -759,6 +2099,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 500,
+        "nodeName": "PRESSURIZATION_Push_Bleed_Mode_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -774,6 +2123,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 488,
+        "nodeName": "PRESSURIZATION_Push_Bleed_Isolate",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -789,6 +2147,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 491,
+        "nodeName": "PRESSURIZATION_Push_Bleed_APU",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -804,6 +2171,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 497,
+        "nodeName": "PRESSURIZATION_Push_Bleed_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -819,6 +2195,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 479,
+        "nodeName": "PRESSURIZATION_Push_Bleed_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -834,6 +2219,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 468,
+        "nodeName": "PRESSURIZATION_Knob_Mode",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -849,6 +2243,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 397,
+        "nodeName": "LIGHTING_Switch_Wing",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -864,6 +2267,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 403,
+        "nodeName": "LIGHTING_Switch_Taxi",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -879,6 +2291,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 389,
+        "nodeName": "LIGHTING_Switch_Seatbelt",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -894,6 +2315,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 401,
+        "nodeName": "LIGHTING_Switch_Recognition",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -909,6 +2339,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 399,
+        "nodeName": "LIGHTING_Switch_Pulse",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -924,6 +2363,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 393,
+        "nodeName": "LIGHTING_Switch_Logo",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -939,6 +2387,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 405,
+        "nodeName": "LIGHTING_Switch_Landing_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -954,6 +2411,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 407,
+        "nodeName": "LIGHTING_Switch_Landing_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -969,6 +2435,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 353,
+        "nodeName": "LIGHTING_Switch_Emergency",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -984,6 +2459,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 391,
+        "nodeName": "LIGHTING_Switch_Doors",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -999,6 +2483,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 395,
+        "nodeName": "LIGHTING_Switch_Beacon",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1014,6 +2507,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 451,
+        "nodeName": "LIGHTING_Knob_PFD_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1029,6 +2531,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 449,
+        "nodeName": "LIGHTING_Knob_PFD_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1044,6 +2555,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 546,
+        "nodeName": "LIGHTING_Knob_Panel",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1059,6 +2579,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 377,
+        "nodeName": "LIGHTING_Knob_Map_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1076,6 +2605,29 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 460,
+        "nodeName": "LIGHTING_Knob_Map_1",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 460,
+        "nodeName": "LIGHTING_Knob_Map_1",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 460,
+        "nodeName": "LIGHTING_Knob_Map_1",
+        "path": "scale",
+        "samplerIndex": 2
+      }
     ]
   },
   {
@@ -1091,6 +2643,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 548,
+        "nodeName": "LIGHTING_Knob_Flood",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1106,6 +2667,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 550,
+        "nodeName": "LIGHTING_Knob_Aux",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1121,6 +2691,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 387,
+        "nodeName": "LANDING_GEAR_Switch_ParkingBrake",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1136,6 +2715,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 265,
+        "nodeName": "LANDING_GEAR_Lever_Gear",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1151,6 +2739,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 270,
+        "nodeName": "HYDRAULICS_Switch_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1166,6 +2763,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 271,
+        "nodeName": "HYDRAULICS_Switch_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1181,6 +2787,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 464,
+        "nodeName": "HYDRAULICS_Knob_Mode",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1198,6 +2813,29 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 667,
+        "nodeName": "HANDLING_YOKE_Switch_ElevatorTrim_2",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 667,
+        "nodeName": "HANDLING_YOKE_Switch_ElevatorTrim_2",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 667,
+        "nodeName": "HANDLING_YOKE_Switch_ElevatorTrim_2",
+        "path": "scale",
+        "samplerIndex": 2
+      }
     ]
   },
   {
@@ -1213,6 +2851,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 655,
+        "nodeName": "HANDLING_YOKE_Switch_ElevatorTrim_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1232,6 +2879,22 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 648,
+        "nodeName": "HANDLING_Yoke_1_Rod_helper",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 659,
+        "nodeName": "HANDLING_Yoke_2_Rod_helper",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -1247,6 +2910,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 375,
+        "nodeName": "HANDLING_Switch_Trim",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1262,6 +2934,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 463,
+        "nodeName": "HANDLING_Switch_AileronTrim_LR",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1271,16 +2952,32 @@
     "channels": 2,
     "targetNodes": [
       {
-        "index": 586,
-        "name": "HANDLING_RudderPedals_1_2_Brake"
-      },
-      {
         "index": 584,
         "name": "HANDLING_RudderPedals_1_1_Brake"
+      },
+      {
+        "index": 586,
+        "name": "HANDLING_RudderPedals_1_2_Brake"
       }
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 586,
+        "nodeName": "HANDLING_RudderPedals_1_2_Brake",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 584,
+        "nodeName": "HANDLING_RudderPedals_1_1_Brake",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -1300,6 +2997,22 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 583,
+        "nodeName": "HANDLING_RudderPedals_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 588,
+        "nodeName": "HANDLING_RudderPedals_2",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -1315,6 +3028,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 264,
+        "nodeName": "HANDLING_Lever_Flaps",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1330,6 +3052,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 541,
+        "nodeName": "HANDLING_Knob_RudderTrim",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1345,6 +3076,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 509,
+        "nodeName": "FUEL_Switch_Pump_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1360,6 +3100,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 512,
+        "nodeName": "FUEL_Switch_Pump_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1375,6 +3124,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 506,
+        "nodeName": "FUEL_Switch_OpenClosed",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1390,6 +3148,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 515,
+        "nodeName": "FUEL_Switch_NormOff",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1405,6 +3172,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 370,
+        "nodeName": "FUEL_Switch_Crossfeed",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1420,6 +3196,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 532,
+        "nodeName": "FUEL_Push_RunStop_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1435,6 +3220,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 529,
+        "nodeName": "FUEL_Push_RunStop_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1450,6 +3244,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 528,
+        "nodeName": "ENGINE_Push_Starter_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1465,6 +3268,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 527,
+        "nodeName": "ENGINE_Push_Starter_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1480,6 +3292,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 568,
+        "nodeName": "ENGINE_Lever_Throttle_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1495,6 +3316,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 257,
+        "nodeName": "ENGINE_Lever_Throttle_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1510,6 +3340,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 442,
+        "nodeName": "ELECTRICAL_Switch_ExternalPower_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1525,6 +3364,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 352,
+        "nodeName": "ELECTRICAL_Switch_Battery_STBY_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1540,6 +3388,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 439,
+        "nodeName": "ELECTRICAL_Switch_Battery_Master_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1555,6 +3412,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 436,
+        "nodeName": "ELECTRICAL_Switch_Battery_Master_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1570,6 +3436,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 472,
+        "nodeName": "ELECTRICAL_Switch_APU_Starter",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1585,6 +3460,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 458,
+        "nodeName": "ELECTRICAL_Switch_APU_Generator",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1600,6 +3484,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 456,
+        "nodeName": "ELECTRICAL_Switch_Alternator_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1615,6 +3508,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 457,
+        "nodeName": "ELECTRICAL_Switch_Alternator_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1630,6 +3532,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 433,
+        "nodeName": "ELECTRICAL_Push_BusTie",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1645,6 +3556,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 430,
+        "nodeName": "ELECTRICAL_Switch_Connection_MAIN_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1660,6 +3580,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 427,
+        "nodeName": "ELECTRICAL_Switch_Connection_ELEC_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1675,6 +3604,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 421,
+        "nodeName": "ELECTRICAL_Switch_Connection_ELEC_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1690,6 +3628,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 418,
+        "nodeName": "ELECTRICAL_Switch_Connection_MAIN_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1705,6 +3652,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 424,
+        "nodeName": "ELECTRICAL_Push_Cabin",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1720,6 +3676,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 290,
+        "nodeName": "DEICE_Push_Tail",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1735,6 +3700,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 281,
+        "nodeName": "DEICE_Push_Pitot",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1750,6 +3724,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 278,
+        "nodeName": "DEICE_Push_Engine_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1765,6 +3748,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 287,
+        "nodeName": "DEICE_Push_Engine_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1780,6 +3772,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 284,
+        "nodeName": "DEICE_Push_Airframe",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1795,6 +3796,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 328,
+        "nodeName": "AUTOPILOT_Push_VerticalSpeed",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1810,6 +3820,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 330,
+        "nodeName": "AUTOPILOT_Push_VerticalNavigation",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1825,6 +3844,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 336,
+        "nodeName": "AUTOPILOT_Push_Navigation",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1840,6 +3868,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 338,
+        "nodeName": "AUTOPILOT_Push_Heading",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1855,6 +3892,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 332,
+        "nodeName": "AUTOPILOT_Push_FlightLevelChange",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1870,6 +3916,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 344,
+        "nodeName": "AUTOPILOT_Push_FlightDirector_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1885,6 +3940,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 326,
+        "nodeName": "AUTOPILOT_Push_FlightDirector_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1900,6 +3964,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 665,
+        "nodeName": "AUTOPILOT_Push_Disconnect_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1915,6 +3988,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 653,
+        "nodeName": "AUTOPILOT_Push_Disconnect_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1930,6 +4012,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 346,
+        "nodeName": "AUTOPILOT_Push_CPL",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1945,6 +4036,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 347,
+        "nodeName": "AUTOPILOT_Push_Bank",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1960,6 +4060,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 349,
+        "nodeName": "AUTOPILOT_Push_BackCourse",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1975,6 +4084,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 334,
+        "nodeName": "AUTOPILOT_Push_Autopilot",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -1990,6 +4108,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 340,
+        "nodeName": "AUTOPILOT_Push_Approach",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2005,6 +4132,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 342,
+        "nodeName": "AUTOPILOT_Push_Altitude",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2020,6 +4156,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 623,
+        "nodeName": "AUTOPILOT_Knob_Speed_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2035,6 +4180,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 627,
+        "nodeName": "AUTOPILOT_Knob_Heading_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2050,6 +4204,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 625,
+        "nodeName": "AUTOPILOT_Knob_Course_2_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2065,6 +4228,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 624,
+        "nodeName": "AUTOPILOT_Knob_Course_1_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2080,6 +4252,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 626,
+        "nodeName": "AUTOPILOT_Knob_Altitude_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2089,16 +4270,32 @@
     "channels": 2,
     "targetNodes": [
       {
-        "index": 662,
-        "name": "HANDLING_Yoke_2"
-      },
-      {
         "index": 651,
         "name": "HANDLING_Yoke_1"
+      },
+      {
+        "index": 662,
+        "name": "HANDLING_Yoke_2"
       }
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 662,
+        "nodeName": "HANDLING_Yoke_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 651,
+        "nodeName": "HANDLING_Yoke_1",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -2114,6 +4311,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 256,
+        "nodeName": "HANDLING_Lever_Spoilers",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2129,6 +4335,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 537,
+        "nodeName": "HANDLING_Switch_Secondary_ElevatorTrim_Available_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2144,6 +4359,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 521,
+        "nodeName": "HANDLING_Switch_Secondary_ElevatorTrim_Available",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2159,6 +4383,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 503,
+        "nodeName": "PRESSURIZATION_Push_Dump",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2174,6 +4407,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 671,
+        "nodeName": "AUTOPILOT_Knob_Course_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2189,6 +4431,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 351,
+        "nodeName": "AUTOPILOT_Knob_Speed_Mode",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2204,6 +4455,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 670,
+        "nodeName": "AUTOPILOT_Knob_Speed",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2219,6 +4479,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 674,
+        "nodeName": "AUTOPILOT_Knob_Heading",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2234,6 +4503,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 673,
+        "nodeName": "AUTOPILOT_Knob_Altitude",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2249,6 +4527,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 672,
+        "nodeName": "AUTOPILOT_Knob_Course_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2264,6 +4551,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 409,
+        "nodeName": "INSTRUMENT_Push_Microphone_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2279,6 +4575,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 412,
+        "nodeName": "INSTRUMENT_Push_DisplayReverse",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2294,6 +4599,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 415,
+        "nodeName": "NAVCOM_Push_COM_1_Tune",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2309,6 +4623,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 293,
+        "nodeName": "NAVCOM_Push_COM_2_Tune",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2324,6 +4647,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 296,
+        "nodeName": "INSTRUMENT_Push_Display_Reverse_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2339,6 +4671,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 275,
+        "nodeName": "INSTRUMENT_Push_Microphone_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2354,6 +4695,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 430,
+        "nodeName": "ELECTRICAL_Switch_Connection_MAIN_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2369,6 +4719,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 418,
+        "nodeName": "ELECTRICAL_Switch_Connection_MAIN_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2384,6 +4743,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 421,
+        "nodeName": "ELECTRICAL_Switch_Connection_ELEC_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2399,6 +4767,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 445,
+        "nodeName": "ELECTRICAL_Push_PowerReserve_Auto",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2414,6 +4791,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 311,
+        "nodeName": "ELECTRICAL_Push_PowerReserve_Manual",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2429,6 +4815,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 301,
+        "nodeName": "AS1000_Push_DirectTo_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2444,6 +4839,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 303,
+        "nodeName": "AS1000_Push_ComNav_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2459,6 +4863,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 307,
+        "nodeName": "AS1000_Push_Procedure_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2474,6 +4887,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 309,
+        "nodeName": "AS1000_Push_FlightPlan_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2489,6 +4911,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 299,
+        "nodeName": "AS1000_Push_Clear_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2504,6 +4935,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 305,
+        "nodeName": "AS1000_Push_Enter_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2519,6 +4959,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 676,
+        "nodeName": "AS1000_Knob_Baro_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2534,6 +4983,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 675,
+        "nodeName": "AS1000_Knob_PFD_Inner_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2549,6 +5007,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 461,
+        "nodeName": "AS1000_Knob_PFD_Outer_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2564,6 +5031,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 272,
+        "nodeName": "HANDLING_Wheel_Steering",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2581,6 +5057,29 @@
       "rotation",
       "scale",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 354,
+        "nodeName": "AUTOPILOT_Knob_VerticalSpeed_Visual",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 354,
+        "nodeName": "AUTOPILOT_Knob_VerticalSpeed_Visual",
+        "path": "rotation",
+        "samplerIndex": 1
+      },
+      {
+        "channelIndex": 2,
+        "nodeIndex": 354,
+        "nodeName": "AUTOPILOT_Knob_VerticalSpeed_Visual",
+        "path": "scale",
+        "samplerIndex": 2
+      }
     ]
   },
   {
@@ -2596,6 +5095,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 535,
+        "nodeName": "FUEL_Push_RunStop_1_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2611,6 +5119,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 536,
+        "nodeName": "FUEL_Push_RunStop_2_Cover",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2626,6 +5143,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 681,
+        "nodeName": "AUTOPILOT_Knob_Baro",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2641,6 +5167,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 631,
+        "nodeName": "AS1000_Knob_Baro_Push_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2656,6 +5191,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 630,
+        "nodeName": "AS1000_Knob_PFD_Inner_Push_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2671,6 +5215,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 632,
+        "nodeName": "AS1000_Joystick_Range_DN_UP_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2687,6 +5240,22 @@
     "paths": [
       "rotation",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 633,
+        "nodeName": "AS1000_Joystick_Range_L_R_1",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 633,
+        "nodeName": "AS1000_Joystick_Range_L_R_1",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -2702,6 +5271,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 677,
+        "nodeName": "AS1000_Joystick_Range_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2717,6 +5295,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 450,
+        "nodeName": "LIGHTING_Knob_PFD_GTC_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2732,6 +5319,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 453,
+        "nodeName": "LIGHTING_Knob_PFD_GTC_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2747,6 +5343,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 268,
+        "nodeName": "LIGHTING_Knob_MFD",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2762,6 +5367,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 447,
+        "nodeName": "LIGHTING_Knob_MFD_GTCs",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2777,6 +5391,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 634,
+        "nodeName": "AS1000_Joystick_Range_Push_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2792,6 +5415,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 645,
+        "nodeName": "AS1000_Knob_PFD_Inner_Push_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2807,6 +5439,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 644,
+        "nodeName": "AS1000_Knob_Baro_Push_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2822,6 +5463,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 643,
+        "nodeName": "AS1000_Joystick_Range_Push_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2838,6 +5488,22 @@
     "paths": [
       "rotation",
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 642,
+        "nodeName": "AS1000_Joystick_Range_L_R_2",
+        "path": "translation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 642,
+        "nodeName": "AS1000_Joystick_Range_L_R_2",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -2853,6 +5519,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 641,
+        "nodeName": "AS1000_Joystick_Range_DN_UP_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2868,6 +5543,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 678,
+        "nodeName": "AS1000_Joystick_Range_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2883,6 +5567,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 462,
+        "nodeName": "AS1000_Knob_PFD_Outer_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2898,6 +5591,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 680,
+        "nodeName": "AS1000_Knob_PFD_Inner_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2913,6 +5615,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 679,
+        "nodeName": "AS1000_Knob_Baro_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2928,6 +5639,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 314,
+        "nodeName": "AS1000_Push_Clear_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2943,6 +5663,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 324,
+        "nodeName": "AS1000_Push_DirectTo_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2958,6 +5687,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 318,
+        "nodeName": "AS1000_Push_ComNav_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2973,6 +5711,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 320,
+        "nodeName": "AS1000_Push_Procedure_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -2988,6 +5735,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 322,
+        "nodeName": "AS1000_Push_FlightPlan_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3003,6 +5759,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 316,
+        "nodeName": "AS1000_Push_Enter_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3018,6 +5783,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 376,
+        "nodeName": "PRESSURIZATION_Switch_CabinAlt",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3037,6 +5811,22 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 589,
+        "nodeName": "HANDLING_RudderPedals_2_1_Brake",
+        "path": "rotation",
+        "samplerIndex": 0
+      },
+      {
+        "channelIndex": 1,
+        "nodeIndex": 591,
+        "nodeName": "HANDLING_RudderPedals_2_2_Brake",
+        "path": "rotation",
+        "samplerIndex": 1
+      }
     ]
   },
   {
@@ -3052,6 +5842,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 646,
+        "nodeName": "AUTOPILOT_Knob_Baro_Push",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3067,6 +5866,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 470,
+        "nodeName": "PASSENGER_Knob_Cockpit_Heat_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3082,6 +5890,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 466,
+        "nodeName": "PASSENGER_Knob_Cockpit_Heat_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3097,6 +5914,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 365,
+        "nodeName": "SAFETY_Push_Warning_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3112,6 +5938,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 363,
+        "nodeName": "SAFETY_Push_Caution_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3127,6 +5962,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 361,
+        "nodeName": "SAFETY_Push_Caution_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3142,6 +5986,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 359,
+        "nodeName": "SAFETY_Push_Warning_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3157,6 +6010,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 259,
+        "nodeName": "ENGINE_Push_AT_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3172,6 +6034,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 571,
+        "nodeName": "ENGINE_Push_AT_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3187,6 +6058,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 260,
+        "nodeName": "ENGINE_Push_AT_Disc_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3202,6 +6082,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 572,
+        "nodeName": "ENGINE_Push_AT_Disc_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3217,6 +6106,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 261,
+        "nodeName": "ENGINE_Push_TOGA_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3232,6 +6130,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 573,
+        "nodeName": "ENGINE_Push_TOGA_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3247,6 +6154,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 262,
+        "nodeName": "ENGINE_Switch_Reverse_1",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3262,6 +6178,15 @@
     ],
     "paths": [
       "rotation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 574,
+        "nodeName": "ENGINE_Switch_Reverse_2",
+        "path": "rotation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3277,6 +6202,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 518,
+        "nodeName": "HANDLING_Push_AutoGroundSpoilers",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3292,6 +6226,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 688,
+        "nodeName": "AS580_Knob_01_Small_Push_1_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3307,6 +6250,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 695,
+        "nodeName": "AS580_Knob_01_Small_Push_2_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3322,6 +6274,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 702,
+        "nodeName": "AS580_Knob_01_Small_Push_3_3",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3337,6 +6298,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 709,
+        "nodeName": "AS580_Knob_01_Small_Push_4_4",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3352,6 +6322,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 688,
+        "nodeName": "AS580_Knob_01_Small_Push_1_1",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3367,6 +6346,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 695,
+        "nodeName": "AS580_Knob_01_Small_Push_2_2",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3382,6 +6370,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 702,
+        "nodeName": "AS580_Knob_01_Small_Push_3_3",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   },
   {
@@ -3397,6 +6394,15 @@
     ],
     "paths": [
       "translation"
+    ],
+    "targetChannels": [
+      {
+        "channelIndex": 0,
+        "nodeIndex": 709,
+        "nodeName": "AS580_Knob_01_Small_Push_4_4",
+        "path": "translation",
+        "samplerIndex": 0
+      }
     ]
   }
 ]

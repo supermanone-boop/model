@@ -369,5 +369,28 @@
       "camera cockpit position and mouse picking",
       "animation playback in Cesium 1.96"
     ]
-  }
+  },
+  "assetRouting": {
+    "javascriptAndJson": "https://raw.githubusercontent.com/supermanone-boop/model/main/",
+    "model": "https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb",
+    "separateHosts": true
+  },
+  "sourceGeometryValidation": {
+    "nodes": 721,
+    "meshes": 554,
+    "animations": 208,
+    "allAircraftPartNodeReferencesResolved": true,
+    "surfaceForcePoints": "Repositioned from pivot approximations to transformed GLB mesh-vertex centroids for four flap panels, six spoiler panels, two ailerons, two elevators, and rudder.",
+    "cockpitCameraNode": "PILOT_0",
+    "cockpitCameraGeoFSPosition": [
+      5.896657,
+      0.406875,
+      0.721995
+    ],
+    "axisMapping": "GLB Y-up/Z-forward transformed to GeoFS +X-forward/+Y-lateral/+Z-up using the model root orientation."
+  },
+  "estimatesNotCertified": [
+    "mass, centre of mass, moment of inertia, engine thrust curve, airfoil coefficients and flap/spoiler increments are simulation tuning values, not values measured from the GLB or certified flight-manual data.",
+    "GeoFS runtime flight-test and ground-contact validation remain required."
+  ]
 }
