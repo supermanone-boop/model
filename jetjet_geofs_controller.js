@@ -1,976 +1,997 @@
-/*
- * JetJet GLB -> GeoFS visual aircraft controller
- * Target: GeoFS 3.9 / Cesium 1.96
- *
- * Scope:
- * - Adds a user-selected GLB as a visual part through Aircraft.addParts.
- * - Parses the actual GLB animation/node names at runtime.
- * - Auto-links only the specifically requested physical groups: landing gear,
- *   flaps, spoilers/airbrakes, and throttle. Other clips stay disabled until
- *   the user explicitly maps them in the UI.
- * - Writes flaps/airbrakes into GeoFS native control targets so the sim's own
- *   control/flight model can process them. No made-up aerodynamic coefficients.
- * - Uses native GeoFS camera modes (cockpit/follow/chase); does not manipulate
- *   Cesium viewer.camera or FOV, so normal camera input remains GeoFS-owned.
- * - Intercepts clicks only when a configured JetJet node is picked.
- *
- * IMPORTANT: This controls the visual GLB + the currently selected GeoFS
- * aircraft's native physical controls. A GLB alone does not contain GeoFS
- * aerodynamic/weight/engine physics. If the selected GeoFS aircraft lacks a
- * flap/airbrake system, the UI reports that instead of inventing coefficients.
- */
-(function (root, factory) {
-  const api = factory();
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  if (root && root.document && root.window === root) api.boot(root);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+(() => {
   'use strict';
 
-  const VERSION = '2.1.0';
-  const DEFAULT_MODEL_URL = 'https://huggingface.co/supermanone-boop/osaka/resolve/main/jetjet.glb';
-  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, Number.isFinite(Number(v)) ? Number(v) : lo));
-  const num = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
-  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const KEY = '__JETJET_CITATION_LONGITUDE_V5__';
+  const MANIFEST_URL = 'jetjet_animations.json';
+  const DEF_URL = 'aircraft.json';
+  const MODEL_FILE = 'jetjet.glb';
+  const PHYSICS_URL = 'jetjet_physics.json';
+  const NODES_URL = 'jetjet_nodes.json';
+  const CONTROL_MAP_URL = 'jetjet_control_map.json';
+  const CONFIG = {
+    name: 'Citation Longitude — JetJet GLB (Model-derived)' ,
+    id: 'jetjet-citation-longitude-v5',
+    // Coefficient-only airfoil augmenters are real GeoFS physics parts (no 'area' field).
+    flapLiftFactorEach: 0.55,
+    flapDragFactorEach: 0.12,
+    spoilerNegativeLiftEach: 0.16,
+    spoilerDragFactorEach: 0.35,
+    aileronLiftFactorEach: 0.12,
+    elevatorLiftFactor: 0.22,
+    rudderSideForceFactor: 0.22,
+    maxAirspeedKias: 325,
+    maxMach: 0.84,
+    vfeKias: [250, 230, 180],
+    tireRadiusM: { nose: 0.2049, left: 0.3311, right: 0.3311 },
+    // Camera modes remain native GeoFS modes; no camera definition/FOV/zoom values are modified.
+    wheelNodes: ['CenterWheel', 'LeftWheel', 'RightWheel']
+  };
 
-  function parseGLB(buffer) {
-    if (!(buffer instanceof ArrayBuffer)) throw new TypeError('GLB data must be an ArrayBuffer');
-    if (buffer.byteLength < 20) throw new Error('GLB is too short');
-    const dv = new DataView(buffer);
-    if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('GLB magic is invalid');
-    const version = dv.getUint32(4, true);
-    const declaredLength = dv.getUint32(8, true);
-    if (version !== 2) throw new Error('Only GLB 2.0 is supported');
-    if (declaredLength > buffer.byteLength || declaredLength < 20) throw new Error('GLB declared length is invalid');
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, Number.isFinite(+v) ? +v : a));
+  const nval = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+  const as01 = v => clamp(v, 0, 0.9999);
+  const byName = (items, name) => items.find(x => String(x?.name || '').toLowerCase() === String(name).toLowerCase());
 
-    let offset = 12;
-    let json = null;
-    while (offset + 8 <= declaredLength) {
-      const length = dv.getUint32(offset, true);
-      const type = dv.getUint32(offset + 4, true);
-      offset += 8;
-      if (length < 0 || offset + length > declaredLength) throw new Error('GLB chunk exceeds file bounds');
-      if (type === 0x4e4f534a) {
-        const bytes = new Uint8Array(buffer, offset, length);
-        const text = new TextDecoder('utf-8').decode(bytes).replace(/[\u0000\u0020]+$/g, '');
-        json = JSON.parse(text);
-        break;
-      }
-      offset += length;
+  function stopPrevious() {
+    const old = window[KEY];
+    if (old && typeof old.stop === 'function') {
+      try { old.stop(); } catch (e) { console.warn('[JetJet] Previous instance cleanup:', e); }
     }
-    if (!json || !Array.isArray(json.nodes)) {
-      throw new Error('GLB JSON does not contain a node array');
-    }
+  }
 
-    const animations = (Array.isArray(json.animations) ? json.animations : []).map((a, index) => {
-      const targets = [];
-      let minTime = Infinity;
-      let maxTime = -Infinity;
-      (a.channels || []).forEach((channel) => {
-        const nodeIndex = channel?.target?.node;
-        const path = channel?.target?.path || 'unknown';
-        const node = Number.isInteger(nodeIndex) ? json.nodes[nodeIndex] : null;
-        targets.push({
-          nodeIndex: Number.isInteger(nodeIndex) ? nodeIndex : -1,
-          nodeName: node?.name || (Number.isInteger(nodeIndex) ? `node_${nodeIndex}` : '(no node)'),
-          path
-        });
-        const sampler = a.samplers?.[channel.sampler];
-        const accessor = json.accessors?.[sampler?.input];
-        if (Array.isArray(accessor?.min) && Number.isFinite(accessor.min[0])) minTime = Math.min(minTime, accessor.min[0]);
-        if (Array.isArray(accessor?.max) && Number.isFinite(accessor.max[0])) maxTime = Math.max(maxTime, accessor.max[0]);
-      });
-      const duration = Number.isFinite(minTime) && Number.isFinite(maxTime) ? Math.max(0.0001, maxTime - minTime) : 1;
-      const name = a.name || `Animation_${index}`;
-      return {
-        index,
-        name,
-        duration,
-        channels: (a.channels || []).length,
-        targets,
-        targetKeys: [...new Set(targets.filter(t => t.nodeIndex >= 0).map(t => `${t.nodeIndex}:${t.path}`))]
+  function waitForGeoFS(timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+      const started = Date.now();
+      const poll = () => {
+        const G = window.geofs;
+        if (G?.aircraft?.instance && G?.api && G?.camera && G?.animation) return resolve(G);
+        if (Date.now() - started > timeoutMs) return reject(new Error('GeoFS runtime did not become ready in 30 seconds.'));
+        setTimeout(poll, 250);
       };
+      poll();
     });
-
-    const nodes = json.nodes.map((n, index) => ({ index, name: n.name || `node_${index}` }));
-    return { version, json, animations, nodes, byteLength: declaredLength };
   }
 
-  function inferBinding(animation) {
-    const text = norm([animation?.name, ...(animation?.targets || []).map(t => t.nodeName)].join(' '));
-    // Priority order avoids mapping a gear-door/wheel clip to wheel spin.
-    if (/(spoiler|speedbrake|airbrake|groundspoiler)/.test(text)) return 'spoilers';
-    if (/(flap|slat)/.test(text)) return 'flaps';
-    if (/(landinggear|gearleg|geardoor|gearstrut|undercarriage|nosegear|maingear|gear)/.test(text)) return 'gear';
-    if (/(wheel|tire|tyre)/.test(text) && !/(spin|rolling|rotate|rotation)/.test(text)) return 'gear';
-    if (/(throttle|thrustlever|powerlever)/.test(text)) return 'throttle';
-    return 'none';
+  function normalizeBaseUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) throw new Error('Base URL is required. Host the ZIP contents in one folder and enter that folder URL.');
+    const u = new URL(s, location.href);
+    if (!/^https?:$/.test(u.protocol)) throw new Error('Use an http(s) folder URL.');
+    return u.href.endsWith('/') ? u.href : u.href + '/';
   }
 
-  function animationProgress(binding, snapshot, manual = 0, invert = false) {
-    let p = manual;
-    switch (binding) {
-      case 'gear': p = snapshot.gear; break;
-      case 'flaps': p = snapshot.flaps; break;
-      case 'spoilers': p = snapshot.spoilers; break;
-      case 'throttle': p = snapshot.throttle; break;
-      case 'pitch': p = (snapshot.pitch + 1) * 0.5; break;
-      case 'roll': p = (snapshot.roll + 1) * 0.5; break;
-      case 'yaw': p = (snapshot.yaw + 1) * 0.5; break;
-      case 'trim': p = snapshot.trim; break;
-      case 'brakes': p = snapshot.brakes; break;
-      case 'parkingBrake': p = snapshot.parkingBrake; break;
-      case 'reverse': p = snapshot.reverse; break;
-      case 'manual': default: p = manual; break;
+  function utf8B64(value) {
+    const bytes = new TextEncoder().encode(value);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binary);
+  }
+
+  async function fetchJson(url) {
+    const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+    if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`);
+    return response.json();
+  }
+
+  function getControls(G) { return window.controls || G.controls || G.aircraft?.instance?.controls || {}; }
+  function getAnimValues(G) { return G.animation?.values || window.geofs?.animation?.values || {}; }
+
+  function readFirst(obj, keys, fallback = 0) {
+    for (const key of keys) {
+      const v = obj?.[key];
+      if (Number.isFinite(Number(v))) return Number(v);
+      if (v && Number.isFinite(Number(v.value))) return Number(v.value);
+      if (v && Number.isFinite(Number(v.position))) return Number(v.position);
     }
-    p = clamp(p);
-    return invert ? 1 - p : p;
+    return fallback;
   }
 
-  function writeAirbrakeTarget(controls, value) {
+  function getPart(ac, name) {
+    return ac?.parts?.[name] || ac?.parts?.[name.toLowerCase()] || null;
+  }
+
+  function findCesiumModel(ac) {
+    const all = Object.values(ac?.parts || {});
+    for (const p of all) {
+      const candidates = [
+        p?.object3d?.model?._model,
+        p?.object3d?._model,
+        p?.model?._model,
+        p?.object3d?.model,
+        p?.model
+      ];
+      for (const m of candidates) if (m?.activeAnimations?.add && m?.readyPromise) return m;
+    }
+    return null;
+  }
+
+  function allTargets(animation) {
+    return (animation?.targetNodes || []).map(t => t.name);
+  }
+
+  function makeConflictIndex(manifest) {
+    const targetPath = new Map();
+    for (const a of manifest) {
+      for (const target of a.targetNodes || []) {
+        for (const path of a.paths || []) {
+          const key = `${target.index}:${path}`;
+          if (!targetPath.has(key)) targetPath.set(key, []);
+          targetPath.get(key).push(a.name);
+        }
+      }
+    }
+    const conflictGroups = [];
+    const seen = new Set();
+    for (const arr of targetPath.values()) {
+      const uniq = [...new Set(arr)];
+      if (uniq.length > 1) {
+        const key = uniq.slice().sort().join('|');
+        if (!seen.has(key)) { seen.add(key); conflictGroups.push(uniq); }
+      }
+    }
+    const conflictByName = new Map();
+    for (const group of conflictGroups) for (const name of group) conflictByName.set(name, group);
+    return { conflictGroups, conflictByName };
+  }
+
+  function getAircraftDefinitionRuntime(G) {
+    return G.aircraft?.instance?.definition || {};
+  }
+
+  function createRuntime(G, manifest, physics, nodes, controlMap) {
+    const state = {
+      G, ac: G.aircraft.instance, manifest, physics, nodes, controlMap,
+      model: null,
+      active: true,
+      frameCallbackId: null,
+      clickHandler: null,
+      pointerMoveHandler: null,
+      pointerUpHandler: null,
+      panel: null,
+      activeAnimations: new Map(),
+      pendingTimers: new Set(),
+      phase: new Map(),
+      manual: new Set(),
+      conflict: makeConflictIndex(manifest),
+      prevT: performance.now(),
+      wheelPhase: { nose: 0, left: 0, right: 0 },
+      turbinePhase: { left: 0, right: 0 },
+      throttleDrag: false,
+      selectedTab: 'flight',
+      search: '',
+      flapStep: 0,
+      spoiler: 0,
+      gear: 1,
+      parkingBrake: false,
+      reverser: 0,
+      autoGroundSpoilers: false,
+      throttlePointerId: null,
+      throttleStartY: null,
+      throttleStartValue: null,
+      uiElapsed: 0,
+      uiRefreshAccumulator: 0,
+      lastAero: { coefficients: null },
+      cameraIndices: {},
+      cameraAddedIndices: [],
+      cameraOriginalModes: null,
+      status: { modelReady: false, clipCount: 0, errors: [], cameraFovTouched: false, nodes: nodes?.length || 0 },
+      originals: {}
+    };
+    for (const a of manifest) state.phase.set(a.name, 0);
+    return state;
+  }
+
+  function addClip(state, clip) {
+    if (state.activeAnimations.has(clip.name)) return true;
+    const group = state.conflict.conflictByName.get(clip.name);
+    if (group) {
+      // Conflicting animation clips target the same glTF node/property. Only one may be active at a time.
+      for (const other of group) {
+        if (other === clip.name) continue;
+        const current = state.activeAnimations.get(other);
+        if (current) {
+          try { state.model.activeAnimations.remove(current); } catch (_) {}
+          state.activeAnimations.delete(other);
+        }
+      }
+    }
+    try {
+      const active = state.model.activeAnimations.add({
+        name: clip.name,
+        loop: state.G.Cesium?.ModelAnimationLoop?.REPEAT ?? window.Cesium?.ModelAnimationLoop?.REPEAT,
+        removeOnStop: false,
+        animationTime: (duration) => Math.max(0, Math.min(duration, duration * as01(state.phase.get(clip.name) ?? 0)))
+      });
+      state.activeAnimations.set(clip.name, active);
+      return true;
+    } catch (e) {
+      state.status.errors.push(`Animation ${clip.name}: ${e.message}`);
+      return false;
+    }
+  }
+
+  async function attachAnimations(state) {
+    const model = findCesiumModel(state.ac);
+    if (!model) throw new Error('GLB Cesium model was not found under ac.parts. Verify the root part and model URL.');
+    state.model = model;
+    await model.readyPromise;
+    if (!state.active) return;
+    for (const clip of state.manifest) {
+      // Keep one representative active for clips that conflict on the same node/property.
+      const group = state.conflict.conflictByName.get(clip.name);
+      if (group && group[0] !== clip.name) continue;
+      addClip(state, clip);
+    }
+    state.status.modelReady = true;
+    state.status.clipCount = state.activeAnimations.size;
+    bindAutomaticAnimations(state);
+    const live=findFlightValues(state.G); state.flapStep=live.flapStep; state.gear=live.gear; state.spoiler=live.spoiler;
+    buildCameraModes(state);
+  }
+
+  function getPhase(state, name) { return as01(state.phase.get(name) ?? 0); }
+  function setPhase(state, name, value, fromUser = false) {
+    if (!state.manifest.some(a => a.name === name)) return false;
+    if (fromUser) state.manual.add(name);
+    if (!state.activeAnimations.has(name)) {
+      const clip = byName(state.manifest, name);
+      if (clip) addClip(state, clip);
+    }
+    state.phase.set(name, as01(value));
+    return true;
+  }
+
+  function setClipGroup(state, names, phase) {
+    for (const name of names) setPhase(state, name, phase, false);
+  }
+
+  function autoPhase(state, name, phase) {
+    if (state.manual.has(name)) return;
+    if (!state.activeAnimations.has(name)) {
+      const clip = byName(state.manifest, name);
+      if (clip) addClip(state, clip);
+    }
+    state.phase.set(name, as01(phase));
+  }
+
+  function findFlightValues(G) {
+    const av = getAnimValues(G);
+    const ac = G.aircraft?.instance;
+    const ctr = getControls(G);
+    const throttle = clamp(readFirst(ctr, ['throttle'], readFirst(av, ['throttle','throttlePosition','throttleValue'], 0)));
+    const pitch = clamp(readFirst(ctr, ['pitch'], readFirst(av, ['pitch','pitchInput','elevator','elevatorPosition'], 0)), -1, 1);
+    const roll = clamp(readFirst(ctr, ['roll'], readFirst(av, ['roll','rollInput','aileron','aileronPosition'], 0)), -1, 1);
+    const yaw = clamp(readFirst(ctr, ['yaw'], readFirst(av, ['yaw','yawInput','rudder','rudderPosition'], 0)), -1, 1);
+    const trimRaw = readFirst(ctr, ['elevatorTrim'], readFirst(av, ['trim','elevatorTrim','trimPosition'], 0));
+    const trimMin = readFirst(ctr, ['elevatorTrimMin'], -1);
+    const trimMax = readFirst(ctr, ['elevatorTrimMax'], 1);
+    const trim = clamp((trimRaw - trimMin) / Math.max(0.0001, trimMax - trimMin));
+    const flapObj = ctr?.flaps;
+    const flapMax = Math.max(1, readFirst(flapObj, ['maxPosition'], 3));
+    const flap = clamp(readFirst(flapObj, ['position'], readFirst(av, ['flapsPosition','flaps'], 0)) / flapMax);
+    const spoiler = clamp(readFirst(ctr?.airbrakes, ['position'], readFirst(av, ['airbrakesPosition','airbrakes','spoilers'], 0)));
+    const gear = clamp(readFirst(ctr?.gear, ['position'], readFirst(av, ['gearPosition','gear'], 1)));
+    // GeoFS documents animation.values.rollingSpeed in metres/second; it is the primary tyre-speed source.
+    let groundSpeedMps = readFirst(av, ['rollingSpeed','groundSpeedMps','groundspeedMps'], NaN);
+    if (!Number.isFinite(groundSpeedMps)) {
+      const knots = readFirst(av, ['groundSpeedKnots','groundSpeedKts'], NaN);
+      const kmh = readFirst(av, ['groundSpeedKmh','groundSpeedKph'], NaN);
+      const raw = readFirst(av, ['groundSpeed','groundspeed','speed'], readFirst(ac, ['groundSpeed','speed'], 0));
+      groundSpeedMps = Number.isFinite(knots) ? knots * 0.514444 : Number.isFinite(kmh) ? kmh / 3.6 : raw * 0.514444;
+    }
+    groundSpeedMps = Math.max(0, Number.isFinite(groundSpeedMps) ? groundSpeedMps : 0);
+    const groundContact = !!(av.onGround ?? av.groundContact ?? ac?.onGround ?? G.flight?.onGround ?? false);
+    const engine1 = ac?.engines?.[0] || ac?.engine1 || ac;
+    const engine2 = ac?.engines?.[1] || ac?.engine2 || ac;
+    const rpm1 = readFirst(engine1, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine1N1','n1_1','rpm1'], throttle * 100));
+    const rpm2 = readFirst(engine2, ['n1','N1','rpm','rpmPercent'], readFirst(av, ['engine2N1','n1_2','rpm2'], throttle * 100));
+    const rpmRatio1 = clamp(rpm1 > 100 ? rpm1 / 10000 : rpm1 / 100);
+    const rpmRatio2 = clamp(rpm2 > 100 ? rpm2 / 10000 : rpm2 / 100);
+    const airspeedKias = readFirst(av, ['airspeedKias','kias','indicatedAirspeed','airspeed'], 0);
+    const mach = readFirst(av, ['mach','machNumber'], 0);
+    const brake = clamp(readFirst(ctr, ['brakes'], readFirst(av, ['brakes','brakePosition'], 0)));
+    return { throttle, pitch, roll, yaw, trim, flap, flapStep: Math.round(flap * 3), spoiler, gear,
+      groundSpeedMps, groundContact, rpm1: rpmRatio1, rpm2: rpmRatio2, airspeedKias, mach, brake,
+      engineOn: !!ctr?.engine?.on, autopilotOn: !!ctr?.autopilot?.on };
+  }
+
+  function writeThrottle(state, value) {
     const v = clamp(value);
-    const air = controls?.airbrakes;
-    if (!air || typeof air !== 'object') return false;
-    air.target = v;
-    if ('positionTarget' in air) air.positionTarget = v;
-    else air.positionTarget = v;
+    const c = getControls(state.G);
+    const av = getAnimValues(state.G);
+    if (typeof c.throttle === 'number') c.throttle = v;
+    if (typeof c.setThrottle === 'function') c.setThrottle(v);
+    if (typeof state.G.animation?.setValue === 'function') {
+      try { state.G.animation.setValue('throttle', v); } catch (_) {}
+    }
+    av.throttle = v;
+    setClipGroup(state, ['ENGINE_Lever_Throttle_1','ENGINE_Lever_Throttle_2'], v);
+    refreshUi(state);
+  }
+
+  function runSetter(c, name) {
+    const setter = c?.setters?.[name];
+    if (setter && typeof setter.set === 'function') { setter.set(); return true; }
+    return false;
+  }
+
+  function commandGear(state, extended) {
+    const c = getControls(state.G);
+    const target = extended ? 1 : 0;
+    const current = clamp(readFirst(c?.gear, ['positionTarget','position'], findFlightValues(state.G).gear));
+    state.gear = target;
+    if (Math.abs(current - target) > 0.45) {
+      if (!runSetter(c, 'setGear')) {
+        if (c.gear && typeof c.gear === 'object') {
+          c.gear.positionTarget = target;
+          c.gear.target = target;
+        }
+      }
+    }
+    // All three GLB gear clips follow the live GeoFS gear position in frameUpdate; do not snap them to the target.
+    refreshUi(state);
+  }
+
+  function commandFlaps(state, step) {
+    const c = getControls(state.G);
+    const n = Math.max(0, Math.min(3, Math.round(Number(step))));
+    const ctrl = c.flaps || {};
+    const maxPosition = Math.max(1, nval(ctrl.maxPosition, 3));
+    const currentRaw = nval(ctrl.positionTarget, nval(ctrl.position, 0));
+    const currentStep = Math.round(clamp(currentRaw / maxPosition) * 3);
+    state.flapStep = n;
+    const diff = n - currentStep;
+    const setterName = diff > 0 ? 'setFlapsDown' : 'setFlapsUp';
+    if (diff !== 0 && c.setters?.[setterName]?.set) {
+      for (let i = 0; i < Math.abs(diff); i++) runSetter(c, setterName);
+    } else if (ctrl && typeof ctrl === 'object') {
+      const target = maxPosition * n / 3;
+      ctrl.positionTarget = target;
+      ctrl.target = target;
+      // In builds without discrete flap setters, keep the official controls.flaps target populated.
+      if (typeof c.setPartAnimationDelta === 'function') {
+        try { c.setPartAnimationDelta(ctrl); } catch (_) { /* target fields remain the fallback */ }
+      }
+    }
+    if (typeof state.G.animation?.setValue === 'function') {
+      try { state.G.animation.setValue('flaps', n / 3); } catch (_) {}
+    }
+    refreshUi(state);
+  }
+
+  function commandSpoiler(state, value) {
+    const v = clamp(value);
+    state.spoiler = v;
+    const c = getControls(state.G);
+    if (c.airbrakes && typeof c.airbrakes === 'object') {
+      // GeoFS' airbrakes.position is the native flight-control state; do not call the flap animator for it.
+      c.airbrakes.position = v;
+      c.airbrakes.positionTarget = v;
+      c.airbrakes.target = v;
+    }
+    if (typeof state.G.animation?.setValue === 'function') {
+      try { state.G.animation.setValue('airbrakes', v); } catch (_) {}
+    }
+    refreshUi(state);
+  }
+
+  function commandReverse(state, value) {
+    const c = getControls(state.G);
+    const v = value ? 1 : 0;
+    state.reverser = v;
+    const done = runSetter(c, v ? 'setReverseFull' : 'setReverseNone');
+    if (!done && c.setters?.toggleReverse?.set) runSetter(c, 'toggleReverse');
+    getAnimValues(state.G).reverse = v;
+    autoPhase(state, 'l_reverse_key', v);
+    autoPhase(state, 'r_reverse_key', v);
+    autoPhase(state, 'ENGINE_Switch_Reverse_1', v);
+    autoPhase(state, 'ENGINE_Switch_Reverse_2', v);
+    refreshUi(state);
+  }
+
+  function commandParkingBrake(state, enabled) {
+    const c = getControls(state.G);
+    const next = !!enabled;
+    if (next !== state.parkingBrake) runSetter(c, 'toggleParkingBrake');
+    state.parkingBrake = next;
+    refreshUi(state);
+  }
+
+  function commandEngine(state, enabled) {
+    const c = getControls(state.G);
+    if (c.engine && typeof c.engine === 'object') c.engine.on = !!enabled;
+    state.engineOn = !!enabled;
+    refreshUi(state);
+  }
+
+  function commandAutopilot(state, enabled) {
+    const c = getControls(state.G);
+    const ap = c.autopilot;
+    if (!ap) return false;
+    if (enabled && typeof ap.turnOn === 'function') ap.turnOn();
+    else if (!enabled && typeof ap.turnOff === 'function') ap.turnOff();
+    else if (typeof ap.toggle === 'function' && !!ap.on !== !!enabled) ap.toggle();
+    state.autopilotOn = !!enabled;
+    refreshUi(state);
     return true;
   }
 
-  function writeFlapTarget(controls, value) {
-    const flap = controls?.flaps;
-    if (!flap || typeof flap !== 'object') return false;
-    const max = Math.max(0, num(flap.maxPosition, 0));
-    if (!(max > 0)) return false;
-    const target = clamp(value) * max;
-    flap.target = target;
-    if ('positionTarget' in flap) flap.positionTarget = target;
-    else flap.positionTarget = target;
+  function applyAeroModifiers(state, values) {
+    const ac = state.ac;
+    const f = clamp(values.flap);
+    const spoiler = clamp(values.spoiler);
+    const roll = clamp(values.roll, -1, 1);
+    const pitch = clamp(values.pitch, -1, 1);
+    const yaw = clamp(values.yaw, -1, 1);
+    const definitions = ac?.definition?.parts || [];
+    const getPair = name => ({ part:getPart(ac,name), def:definitions.find(p => p.name === name) });
+    const coeffs = {};
+    // These exact coefficient-only AirfoilParts are declared at the four measured flap pivots.
+    for (const name of ['FlapForce_L1','FlapForce_L2','FlapForce_R1','FlapForce_R2']) {
+      coeffs[name] = { lift:CONFIG.flapLiftFactorEach*f, drag:CONFIG.flapDragFactorEach*f };
+    }
+    // All six spoiler stations add negative lift (lift dump) and profile drag in the live GeoFS force model.
+    for (const name of ['SpoilerForce_L1','SpoilerForce_L2','SpoilerForce_L3','SpoilerForce_R1','SpoilerForce_R2','SpoilerForce_R3']) {
+      coeffs[name] = { lift:-CONFIG.spoilerNegativeLiftEach*spoiler, drag:CONFIG.spoilerDragFactorEach*spoiler };
+    }
+    // Differential roll force at the two GLB aileron hinges.
+    coeffs.AileronForce_L = { lift:CONFIG.aileronLiftFactorEach*roll, drag:Math.abs(roll)*0.025 };
+    coeffs.AileronForce_R = { lift:-CONFIG.aileronLiftFactorEach*roll, drag:Math.abs(roll)*0.025 };
+    // Elevator and rudder force stations are placed on their actual GLB hinge locations.
+    coeffs.ElevatorForce_L = { lift:-CONFIG.elevatorLiftFactor*pitch, drag:Math.abs(pitch)*0.025 };
+    coeffs.ElevatorForce_R = { lift:-CONFIG.elevatorLiftFactor*pitch, drag:Math.abs(pitch)*0.025 };
+    coeffs.RudderForce = { lift:CONFIG.rudderSideForceFactor*yaw, drag:Math.abs(yaw)*0.035 };
+
+    const report = {};
+    if (!state.originals.aero) state.originals.aero = {};
+    for (const [name, value] of Object.entries(coeffs)) {
+      const pair = getPair(name);
+      const objects = [pair.part, pair.def].filter(Boolean);
+      if (!objects.length) continue;
+      if (!state.originals.aero[name]) {
+        state.originals.aero[name] = {
+          lift:nval(pair.part?.liftFactor, nval(pair.def?.liftFactor, 0)),
+          drag:nval(pair.part?.dragFactor, nval(pair.def?.dragFactor, 0))
+        };
+      }
+      for (const obj of objects) {
+        obj.liftFactor = value.lift;
+        obj.dragFactor = value.drag;
+      }
+      report[name] = { liftFactor:value.lift, dragFactor:value.drag };
+    }
+    state.lastAero = {
+      physicalPartsUpdated:Object.keys(report),
+      physicalPartCount:Object.keys(report).length,
+      flapLiftPerStation:CONFIG.flapLiftFactorEach*f,
+      flapDragPerStation:CONFIG.flapDragFactorEach*f,
+      spoilerNegativeLiftPerStation:-CONFIG.spoilerNegativeLiftEach*spoiler,
+      spoilerDragPerStation:CONFIG.spoilerDragFactorEach*spoiler,
+      aileronDifferential:roll*CONFIG.aileronLiftFactorEach,
+      elevatorCommand:-pitch*CONFIG.elevatorLiftFactor,
+      rudderSideForce:yaw*CONFIG.rudderSideForceFactor
+    };
+  }
+
+  function bindAutomaticAnimations(state) {
+    const mapping = {
+      'HANDLING_Elevator': v => (v.pitch + 1) * 0.5,
+      'HANDLING_Aileron_L': v => (v.roll + 1) * 0.5,
+      'HANDLING_Aileron_R': v => (1 - v.roll) * 0.5,
+      'HANDLING_Rudder': v => (v.yaw + 1) * 0.5,
+      'HANDLING_ElevatorTrim': v => v.trim,
+      'HANDLING_Flaps_L': v => v.flap,
+      'HANDLING_Flaps_R': v => v.flap,
+      'HANDLING_Lever_Flaps': v => v.flap,
+      'HANDLING_Spoiler_L1': v => v.spoiler,
+      'HANDLING_Spoiler_L2': v => v.spoiler,
+      'HANDLING_Spoiler_L3': v => v.spoiler,
+      'HANDLING_Spoiler_R1': v => v.spoiler,
+      'HANDLING_Spoiler_R2': v => v.spoiler,
+      'HANDLING_Spoiler_R3': v => v.spoiler,
+      'HANDLING_Lever_Spoilers': v => v.spoiler,
+      'ENGINE_Lever_Throttle_1': v => v.throttle,
+      'ENGINE_Lever_Throttle_2': v => v.throttle,
+      'GEAR_Center': v => v.gear,
+      'GEAR_Left': v => v.gear,
+      'GEAR_Right': v => v.gear,
+      'GEAR_Steering': v => v.groundContact ? (v.yaw + 1) * 0.5 : 0.5,
+      'HANDLING_YOKE_Lever_StickForeAft': v => (v.pitch + 1) * 0.5,
+      'HANDLING_YOKE_Lever_StickLR': v => (v.roll + 1) * 0.5,
+      'HANDLING_Wheel_Steering': v => v.groundContact ? (v.yaw + 1) * 0.5 : 0.5,
+      'HANDLING_RudderPedals': v => (v.yaw + 1) * 0.5,
+      'HANDLING_Wheel_Steering': v => v.groundContact ? (v.yaw + 1) * 0.5 : 0.5,
+      'HANDLING_RudderPedals_Brake_l': v => v.brake,
+      'HANDLING_RudderPedals_Brake_r': v => v.brake,
+      'l_reverse_key': v => state.reverser,
+      'r_reverse_key': v => state.reverser
+    };
+    state.autoMap = mapping;
+  }
+
+  function updateAnimations(state, values, dt) {
+    const map = state.autoMap;
+    for (const [name, fn] of Object.entries(map)) {
+      if (!state.manual.has(name)) autoPhase(state, name, fn(values));
+    }
+    // Turbine rotation uses the two actual engine animation clips. RPM/N1 is preferred; throttle is a safe visual fallback only.
+    const e1 = Math.max(0.015, values.rpm1 || values.throttle * 0.94);
+    const e2 = Math.max(0.015, values.rpm2 || values.throttle * 0.94);
+    state.turbinePhase.left = (state.turbinePhase.left + dt * (0.2 + 34 * e1)) % 1;
+    state.turbinePhase.right = (state.turbinePhase.right + dt * (0.2 + 34 * e2)) % 1;
+    if (!state.manual.has('ENGINE_Turbine_1')) autoPhase(state, 'ENGINE_Turbine_1', state.turbinePhase.left);
+    if (!state.manual.has('ENGINE_Turbine_2')) autoPhase(state, 'ENGINE_Turbine_2', state.turbinePhase.right);
+    const rN = CONFIG.tireRadiusM.nose, rM = CONFIG.tireRadiusM.left;
+    const rolling = values.groundContact ? values.groundSpeedMps : 0;
+    const revsN = rolling / (2 * Math.PI * rN);
+    const revsM = rolling / (2 * Math.PI * rM);
+    for (const [key, clip, rps] of [['nose','GEAR_Center_Tire',revsN],['left','GEAR_Left_Tire',revsM],['right','GEAR_Right_Tire',revsM]]) {
+      state.wheelPhase[key] = (state.wheelPhase[key] + Math.max(0,rps) * dt) % 1;
+      if (!state.manual.has(clip)) autoPhase(state, clip, state.wheelPhase[key]);
+    }
+    // Brake animations are separate from rudder input; the two pedal clips are updated from the native brake value.
+    if (!state.manual.has('HANDLING_RudderPedals_Brake_l')) autoPhase(state, 'HANDLING_RudderPedals_Brake_l', values.brake);
+    if (!state.manual.has('HANDLING_RudderPedals_Brake_r')) autoPhase(state, 'HANDLING_RudderPedals_Brake_r', values.brake);
+  }
+
+  function frameUpdate(state) {
+    if (!state.active) return;
+    const now = performance.now();
+    const dt = clamp((now - state.prevT) / 1000, 0, 0.05);
+    state.prevT = now;
+    const values = findFlightValues(state.G);
+    state.flapStep = values.flapStep;
+    state.gear = values.gear;
+    state.spoiler = values.spoiler;
+    state.parkingBrake = !!(getControls(state.G).parkingBrake ?? state.parkingBrake);
+    if (state.autoGroundSpoilers) {
+      const shouldDeploy = values.groundContact && values.airspeedKias > 70 && values.throttle < 0.25;
+      const shouldRetract = !values.groundContact || values.throttle > 0.4;
+      if (shouldDeploy && values.spoiler < 0.95) commandSpoiler(state, 1);
+      else if (shouldRetract && values.spoiler > 0.05) commandSpoiler(state, 0);
+    }
+    updateAnimations(state, values, dt);
+    applyAeroModifiers(state, values);
+    values.status = values.airspeedKias > CONFIG.maxAirspeedKias || (values.mach > CONFIG.maxMach && values.mach > 0);
+    state.liveValues = values;
+    state.uiRefreshAccumulator += dt;
+    if (state.uiRefreshAccumulator >= 0.18) { state.uiRefreshAccumulator = 0; refreshUi(state); }
+  }
+
+  function getScene(state) {
+    return state.G.api?.viewer?.scene || state.G.api?.scene || null;
+  }
+
+  function getPickNodeName(pick) {
+    const candidates = [pick?.node?.name, pick?.id?.name, pick?.primitive?.name, pick?.primitive?._node?.name,
+      pick?.content?.getFeature?.(0)?.getProperty?.('name')];
+    return candidates.find(x => typeof x === 'string' && x.length) || '';
+  }
+
+  function findAnimationForNode(state, nodeName) {
+    const exact = state.manifest.filter(a => allTargets(a).includes(nodeName));
+    return exact.length ? exact : state.manifest.filter(a => a.name === nodeName || a.name.endsWith(nodeName));
+  }
+
+  function actionForCockpitNode(state, nodeName) {
+    const n = String(nodeName || '').toLowerCase();
+    if (n.includes('engine_lever_throttle')) { state.throttleDrag = true; state.throttlePointerId = state.lastPointerId ?? null; state.throttleStartY = state.lastClientY ?? null; state.throttleStartValue = findFlightValues(state.G).throttle; return 'throttle'; }
+    if (n.includes('lever_spoiler')) { commandSpoiler(state, findFlightValues(state.G).spoiler > 0.5 ? 0 : 1); return 'spoiler'; }
+    if (n.includes('lever_flap')) { commandFlaps(state, (findFlightValues(state.G).flapStep + 1) % 4); return 'flaps'; }
+    if (n.includes('gear') && (n.includes('lever') || n.includes('switch'))) { commandGear(state, findFlightValues(state.G).gear < 0.5); return 'gear'; }
+    if (n.includes('parking') && (n.includes('brake') || n.includes('switch'))) { commandParkingBrake(state, !state.parkingBrake); return 'parking-brake'; }
+    if (n.includes('reverse')) { commandReverse(state, state.reverser < 0.5); return 'reverser'; }
+    if (n.includes('autopilot_push_autopilot')) { commandAutopilot(state, !getControls(state.G)?.autopilot?.on); return 'autopilot'; }
+    if (n.includes('autopilot_push_disconnect')) { commandAutopilot(state, false); return 'autopilot-disconnect'; }
+    if (n.includes('engine_push_starter') || n.includes('fuel_push_runstop')) { commandEngine(state, !getControls(state.G)?.engine?.on); return 'engine'; }
+    if (n.includes('autogroundspoilers')) { state.autoGroundSpoilers = !state.autoGroundSpoilers; if (!state.autoGroundSpoilers) commandSpoiler(state,0); return 'auto-ground-spoilers'; }
+    if (n.includes('push_flapsreset')) { commandFlaps(state,0); return 'flaps-reset'; }
+    const clips = findAnimationForNode(state, nodeName);
+    if (clips.length) {
+      const clip = clips[0];
+      state.manual.add(clip.name);
+      if (n.includes('push') || n.includes('button')) {
+        setPhase(state, clip.name, 1, true);
+        const timer = setTimeout(() => { if (state.active) setPhase(state, clip.name, 0, true); }, Math.max(120, clip.durationSeconds * 1000));
+        state.pendingTimers.add(timer);
+      } else {
+        setPhase(state, clip.name, getPhase(state, clip.name) > 0.5 ? 0 : 1, true);
+      }
+      return 'animation';
+    }
+    return null;
+  }
+
+  function installCockpitPicking(state) {
+    const scene = getScene(state);
+    const canvas = scene?.canvas;
+    if (!canvas || typeof scene.pick !== 'function') throw new Error('Cesium scene canvas/picking API is unavailable.');
+    state.clickHandler = ev => {
+      if (!state.active || ev.button !== 0) return;
+      const cameraName = String(state.G.camera?.currentDefinition?.name || '').toLowerCase();
+      if (!cameraName.includes('cockpit') && !state.G.camera?.currentDefinition?.insideView) return;
+      const rect = canvas.getBoundingClientRect();
+      const C = window.Cesium;
+      const pos = C?.Cartesian2 ? new C.Cartesian2(ev.clientX - rect.left, ev.clientY - rect.top) : {x: ev.clientX - rect.left, y: ev.clientY - rect.top};
+      let pick;
+      try { pick = scene.pick(pos); } catch (_) { return; }
+      state.lastPointerId = ev.pointerId;
+      state.lastClientY = ev.clientY;
+      const pickedNames = [];
+      let pickedNode = pick?.node || pick?.primitive?._node || null;
+      for (let i = 0; pickedNode && i < 6; i++, pickedNode = pickedNode.parent || pickedNode._parent) {
+        const nm = pickedNode.name || pickedNode._name; if (typeof nm === 'string' && nm && !pickedNames.includes(nm)) pickedNames.push(nm);
+      }
+      const directName = getPickNodeName(pick); if (directName && !pickedNames.includes(directName)) pickedNames.unshift(directName);
+      let nodeName = ''; let action = null;
+      for (const candidate of pickedNames) { action = actionForCockpitNode(state, candidate); if (action) { nodeName = candidate; break; } }
+      if (!action) return;
+      // Capture only recognised throttle drags; other controls stop only the corresponding click event.
+      if (action === 'throttle') {
+        state.throttlePointerId = ev.pointerId;
+        state.throttleStartY = ev.clientY;
+        state.throttleStartValue = findFlightValues(state.G).throttle;
+        try { canvas.setPointerCapture?.(ev.pointerId); } catch (_) {}
+      }
+      // Stop propagation only for a recognised cockpit control hit. Do not install global wheel/FOV handlers.
+      ev.preventDefault(); ev.stopPropagation();
+      state.lastPicked = { nodeName, action, time: Date.now() };
+      refreshUi(state);
+    };
+    state.pointerMoveHandler = ev => {
+      if (!state.active || !state.throttleDrag) return;
+      if (state.throttlePointerId != null && ev.pointerId != null && state.throttlePointerId !== ev.pointerId) return;
+      const startY = Number.isFinite(state.throttleStartY) ? state.throttleStartY : ev.clientY;
+      const startValue = Number.isFinite(state.throttleStartValue) ? state.throttleStartValue : findFlightValues(state.G).throttle;
+      // Relative 140px lever travel; unrelated camera orbit and mouse-wheel zoom remain untouched.
+      writeThrottle(state, clamp(startValue + (startY - ev.clientY) / 140));
+      ev.preventDefault(); ev.stopPropagation();
+    };
+    state.pointerUpHandler = ev => {
+      if (state.throttlePointerId == null || ev.pointerId == null || state.throttlePointerId === ev.pointerId) {
+        state.throttleDrag = false; state.throttlePointerId = null; state.throttleStartY = null; state.throttleStartValue = null;
+      }
+    };
+    state.pointerCancelHandler = state.pointerUpHandler;
+    canvas.addEventListener('pointerdown', state.clickHandler, true);
+    canvas.addEventListener('pointermove', state.pointerMoveHandler, true);
+    window.addEventListener('pointerup', state.pointerUpHandler, true);
+    window.addEventListener('pointercancel', state.pointerCancelHandler, true);
+  }
+
+  function findCameraIndex(camera, terms) {
+    const modes = camera?.modes || [];
+    for (let i = 0; i < modes.length; i++) {
+      const n = String(modes[i]?.name || modes[i]?.view || '').toLowerCase();
+      if (terms.some(term => n.includes(term))) return i;
+    }
+    return -1;
+  }
+
+  function buildCameraModes(state) {
+    const camera = state.G.camera;
+    const modes = camera?.modes;
+    if (!Array.isArray(modes)) {
+      state.status.errors.push('GeoFS native camera modes are unavailable.');
+      return;
+    }
+    state.cameraOriginalModes = modes.slice();
+    state.cameraIndices = {
+      cockpit: findCameraIndex(camera, ['cockpit']),
+      follow: findCameraIndex(camera, ['follow']),
+      chase: findCameraIndex(camera, ['chase'])
+    };
+    for (const [key, index] of Object.entries(state.cameraIndices)) {
+      if (index < 0) state.status.errors.push(`Native ${key} camera mode not found; no custom camera definition was injected.`);
+    }
+  }
+
+  function selectCamera(state, which) {
+    const camera = state.G.camera;
+    let idx = state.cameraIndices[which];
+    if (which === 'cockpit') idx = state.cameraIndices.cockpit;
+    if (!Number.isInteger(idx) || idx < 0) return false;
+    if (typeof camera.set === 'function') camera.set(idx);
+    else if (typeof camera.setMode === 'function') camera.setMode(idx);
+    else if (typeof camera.change === 'function') camera.change(idx);
+    else return false;
     return true;
   }
 
-  function invokeSetter(controls, name) {
-    const setter = controls?.setters?.[name];
-    if (setter && typeof setter.set === 'function') {
-      setter.set();
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function buildPanel(state) {
+    if (state.panel) state.panel.remove();
+    const root = document.createElement('div');
+    root.id = 'jetjet-v3-panel';
+    root.innerHTML = `
+      <style>
+        #jetjet-v3-panel{position:fixed;z-index:999999;right:10px;top:84px;width:min(390px,calc(100vw - 20px));max-height:calc(100vh - 100px);color:#e9eef5;background:rgba(12,18,28,.96);border:1px solid #53657b;border-radius:12px;box-shadow:0 8px 30px #0008;font:13px/1.35 system-ui,sans-serif;overflow:hidden;}
+        #jetjet-v3-panel *{box-sizing:border-box}#jetjet-v3-panel header{padding:10px 12px;background:#1d2a3a;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+        #jetjet-v3-panel button,#jetjet-v3-panel input,#jetjet-v3-panel select{font:inherit}#jetjet-v3-panel button{background:#29394d;color:#f4f7fb;border:1px solid #60738b;border-radius:7px;padding:6px 9px;cursor:pointer}
+        #jetjet-v3-panel button.primary{background:#176c9a;border-color:#5aaad0}#jetjet-v3-panel button:active{transform:translateY(1px)}
+        #jetjet-v3-panel .tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid #39485a}#jetjet-v3-panel .tabs button{flex:1;padding:7px 3px}
+        #jetjet-v3-panel .content{padding:10px;overflow:auto;max-height:calc(100vh - 200px)}#jetjet-v3-panel .row{display:flex;align-items:center;gap:8px;margin:8px 0}#jetjet-v3-panel .row label{flex:1;min-width:0}
+        #jetjet-v3-panel input[type=range]{width:45%;accent-color:#45a9d6}#jetjet-v3-panel input[type=number],#jetjet-v3-panel input[type=text],#jetjet-v3-panel select{background:#0a111b;color:#eef;border:1px solid #596a80;border-radius:6px;padding:6px;min-width:0;width:100%}
+        #jetjet-v3-panel .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#jetjet-v3-panel .card{padding:8px;border:1px solid #394a5d;border-radius:8px;margin:7px 0}#jetjet-v3-panel .muted{color:#a9b7c8;font-size:11px}#jetjet-v3-panel .warn{color:#ffca74}#jetjet-v3-panel .good{color:#7de0a1}
+        #jetjet-v3-panel .animlist{max-height:52vh;overflow:auto}#jetjet-v3-panel .animrow{display:grid;grid-template-columns:minmax(0,1fr) 80px 34px;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #2e3b4d}
+        #jetjet-v3-panel .animrow small{display:block;color:#a9b7c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jetjet-v3-panel .animrow input[type=range]{width:100%}
+        #jetjet-v3-panel .switches{max-height:54vh;overflow:auto}.xbtn{font-weight:bold;padding:2px 8px!important}
+      </style>
+      <header><span>JETJET · CITATION LONGITUDE v4.1</span><button class="xbtn" data-act="close">×</button></header>
+      <div class="tabs"><button data-tab="flight">飛行</button><button data-tab="cameras">カメラ</button><button data-tab="cockpit">コックピット</button><button data-tab="animations">208 Anim</button></div>
+      <div class="content" id="jetjet-content"></div>`;
+    document.body.appendChild(root);
+    root.addEventListener('pointerdown', e => e.stopPropagation());
+    root.addEventListener('click', e => e.stopPropagation());
+    root.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    root.querySelector('[data-act=close]').addEventListener('click', () => root.remove());
+    root.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { state.selectedTab = b.dataset.tab; renderPanel(state); }));
+    state.panel = root;
+    renderPanel(state);
+  }
+
+  function renderFlight(state) {
+    const v = state.liveValues || findFlightValues(state.G);
+    return `
+      <div class="card"><b>Flight controls</b>
+        <div class="row"><label>Throttle</label><output data-readout="throttle">${Math.round(v.throttle*100)}%</output><input data-ctrl="throttle" type="range" min="0" max="1" step="0.01" value="${v.throttle}"></div>
+        <div class="row"><label>Flaps</label><output data-readout="flaps">${state.flapStep}/3 · ${[0,10,20,30][state.flapStep]}°</output><button data-act="flapDown">−</button><button data-act="flapUp">+</button><span class="muted">0 / 10 / 20 / 30°*</span></div>
+        <div class="row"><label>Spoilers</label><output data-readout="spoilers">${Math.round(v.spoiler*100)}%</output><input data-ctrl="spoiler" type="range" min="0" max="1" step="0.01" value="${v.spoiler}"></div>
+        <div class="grid"><button data-act="gearUp">GEAR UP</button><button data-act="gearDown">GEAR DOWN</button><button data-act="reverse">REVERSER</button></div>
+        <div class="row"><label>Wheel gear position</label><output data-readout="gear">${Math.round(v.gear*100)}%</output></div>
+        <div class="row"><label>Wheel brakes</label><input data-ctrl="brake" type="range" min="0" max="1" step="0.01" value="${v.brake}"></div>
+        <div class="row"><label>Parking brake</label><button data-act="parking">${state.parkingBrake?'ON':'OFF'}</button><button data-act="engine">${v.engineOn?'ENGINE OFF':'ENGINE START'}</button><button data-act="autopilot">${v.autopilotOn?'AP OFF':'AP ON'}</button></div>
+        <div class="row"><label>Auto ground spoilers</label><button data-act="autoground">${state.autoGroundSpoilers?'ARMED':'DISARMED'}</button></div>
+      </div>
+      <div class="card"><b>Flight envelope reference</b>
+        <div>VMO ${CONFIG.maxAirspeedKias} KIAS · MMO ${CONFIG.maxMach.toFixed(2)}</div>
+        <div class="muted">VFE: Flaps 1 ${CONFIG.vfeKias[0]} · Flaps 2 ${CONFIG.vfeKias[1]} · Full ${CONFIG.vfeKias[2]} KIAS</div>
+        <div class="muted">Airspeed ${Math.round(v.airspeedKias)} KIAS · Mach ${v.mach.toFixed(2)}</div>
+        <div class="${v.status?'warn':'good'}">${v.status?'OVERSPEED / MACH LIMIT WARNING':'Within configured speed envelope (data availability dependent)'}</div>
+        <div class="muted">*Flap detents are simulation tuning values, not certified AFM limits. VFE/stall values are estimates for the simulation.</div>
+      </div>
+      <div class="card"><b>Model-derived parts</b><div>3 independently defined wheel contacts · 6 spoiler force points · 4 flap force points · 2 engines · 5 fuselage contacts · 208 GLB clips</div><div class="muted">All 208 clips are in the animation tab. Manual overrides are saved for this session.</div></div>`;
+  }
+
+  function renderCameras(state) {
+    return `<div class="card"><b>JetJet camera modes</b>
+      <div class="grid"><button data-camera="cockpit">Cockpit</button><button data-camera="follow">FollowCam</button><button data-camera="chase">ChaseCam</button></div>
+      <p class="muted">GeoFS標準のCockpit / Follow / Chaseモードをそのまま使用します。独自の位置・姿勢・FOVは注入しません。</p>
+      <p class="muted">FOV・frustum・ズーム・マウスホイール・GeoFS標準カメラハンドラーには変更を加えません。</p>
+      <div class="muted">Current: ${esc(state.G.camera?.currentDefinition?.name || state.G.camera?.currentModeName || 'unknown')}</div>
+    </div>`;
+  }
+
+  function renderCockpit(state) {
+    const nodes = [...new Set(state.manifest.flatMap(a => allTargets(a)))].filter(n => /(PUSH|SWITCH|KNOB|LEVER|BRAKE|BUTTON|SELECT)/i.test(n));
+    const q = state.search.toLowerCase();
+    const filtered = nodes.filter(n => n.toLowerCase().includes(q));
+    return `<div class="card"><b>Cockpit controls · ${filtered.length}</b>
+      <input type="text" data-search placeholder="ノード名で検索" value="${esc(state.search)}">
+      <div class="switches">${filtered.map(name=>`<div class="row"><label title="${esc(name)}">${esc(name)}</label><button data-node="${esc(name)}">操作</button></div>`).join('')}</div>
+      <p class="muted">モデル内でヒットした実ノードだけ表示。物理連動のあるスロットル・フラップ・スポイラー・脚・リバースはGeoFSの入力へ接続。その他は専用クリップを切り替えます。外部システムを持たない表示スイッチは表示アニメーション操作です。</p>
+    </div>`;
+  }
+
+  function renderAnimations(state) {
+    const q = state.search.toLowerCase();
+    const list = state.manifest.filter(a => `${a.index} ${a.name} ${allTargets(a).join(' ')}`.toLowerCase().includes(q));
+    const rows = list.map(a => {
+      const manual = state.manual.has(a.name);
+      const phase = getPhase(state, a.name);
+      const conflict = state.conflict.conflictByName.has(a.name);
+      return `<div class="animrow"><div><b>${a.index}. ${esc(a.name)}</b><small>${a.channels} channels · ${a.durationSeconds.toFixed(3)}s · ${esc(allTargets(a).slice(0,3).join(', '))}${conflict?' · target conflict':''}</small><label class="muted"><input type="checkbox" data-manual="${esc(a.name)}" ${manual?'checked':''}> Manual override</label></div><input type="range" data-phase="${esc(a.name)}" min="0" max="1" step="0.001" value="${phase}"><button data-play="${esc(a.name)}">▶</button></div>`;
+    }).join('');
+    return `<div class="card"><b>All GLB animations · ${list.length}/${state.manifest.length}</b><input type="text" data-search placeholder="clip / node 検索" value="${esc(state.search)}"><div class="animlist">${rows}</div>
+    <p class="muted">Auto＝飛行状態に連動する既知の機体クリップ。Manual overrideをオンにすると、そのクリップだけ自動連動を止め、スライダー／▶で指示どおりに操作します。最初から任意のスイッチ動作を自動再生する設定にはしていません。</p></div>`;
+  }
+
+
+  function rootClose(state) {
+    if (!state?.panel) return;
+    state.panel.remove();
+    state.panel = null;
+  }
+
+  function renderPanel(state) {
+    if (!state.panel?.isConnected) return;
+    const content = state.panel.querySelector('#jetjet-content');
+    const fn = {flight:renderFlight,cameras:renderCameras,cockpit:renderCockpit,animations:renderAnimations}[state.selectedTab] || renderFlight;
+    content.innerHTML = fn(state);
+    content.querySelectorAll('[data-ctrl=throttle]').forEach(el => el.addEventListener('input', () => writeThrottle(state, +el.value)));
+    content.querySelectorAll('[data-ctrl=spoiler]').forEach(el => el.addEventListener('input', () => commandSpoiler(state, +el.value)));
+    content.querySelectorAll('[data-ctrl=brake]').forEach(el => el.addEventListener('input', () => { const c=getControls(state.G); c.brakes=clamp(+el.value); }));
+    content.querySelectorAll('[data-act]').forEach(el => el.addEventListener('click', () => {
+      switch (el.dataset.act) {
+        case 'flapDown': commandFlaps(state, state.flapStep - 1); break;
+        case 'flapUp': commandFlaps(state, state.flapStep + 1); break;
+        case 'gearUp': commandGear(state, false); break;
+        case 'gearDown': commandGear(state, true); break;
+        case 'reverse': commandReverse(state, state.reverser < 0.5); break;
+        case 'parking': commandParkingBrake(state, !state.parkingBrake); break;
+        case 'engine': commandEngine(state, !getControls(state.G)?.engine?.on); break;
+        case 'autopilot': commandAutopilot(state, !getControls(state.G)?.autopilot?.on); break;
+        case 'autoground': state.autoGroundSpoilers=!state.autoGroundSpoilers; if(!state.autoGroundSpoilers)commandSpoiler(state,0); refreshUi(state); break;
+        case 'close': rootClose(state); break;
+      }
+    }));
+    content.querySelectorAll('[data-camera]').forEach(el => el.addEventListener('click', () => {
+      const key = el.dataset.camera;
+      const ok = selectCamera(state, key);
+      if (!ok) console.warn(`[JetJet] Camera mode unavailable: ${key}`);
+    }));
+    content.querySelectorAll('[data-search]').forEach(el => el.addEventListener('input', () => { state.search = el.value; const p=el.selectionStart; renderPanel(state); const ni=state.panel.querySelector('[data-search]'); ni?.focus(); ni?.setSelectionRange(p,p); }));
+    content.querySelectorAll('[data-node]').forEach(el => el.addEventListener('click', () => actionForCockpitNode(state, el.dataset.node)));
+    content.querySelectorAll('[data-manual]').forEach(el => el.addEventListener('change', () => {
+      const name = el.dataset.manual;
+      if (el.checked) state.manual.add(name); else state.manual.delete(name);
+      if (!state.activeAnimations.has(name)) addClip(state, byName(state.manifest,name));
+      refreshUi(state);
+    }));
+    content.querySelectorAll('[data-phase]').forEach(el => el.addEventListener('input', () => setPhase(state, el.dataset.phase, +el.value, true)));
+    content.querySelectorAll('[data-play]').forEach(el => el.addEventListener('click', () => {
+      const name = el.dataset.play; state.manual.add(name);
+      const start = getPhase(state, name);
+      state.phase.set(name, start >= 0.5 ? 0 : 0.999);
+      refreshUi(state);
+    }));
+  }
+
+  function refreshUi(state) {
+    if (!state.panel?.isConnected || state.selectedTab !== 'flight') return;
+    const v = state.liveValues || findFlightValues(state.G);
+    const c = state.panel.querySelector('#jetjet-content');
+    const put = (selector, text) => { const el=c?.querySelector(selector); if(el) el.textContent=text; };
+    const putValue = (selector, value) => { const el=c?.querySelector(selector); if(el && document.activeElement!==el) el.value=String(value); };
+    put('[data-readout=throttle]', `${Math.round(v.throttle*100)}%`);
+    put('[data-readout=flaps]', `${state.flapStep}/3 · ${[0,10,20,30][state.flapStep]}°`);
+    put('[data-readout=spoilers]', `${Math.round(v.spoiler*100)}%`);
+    put('[data-readout=gear]', `${Math.round(v.gear*100)}%`);
+    putValue('[data-ctrl=throttle]',v.throttle);
+    putValue('[data-ctrl=spoiler]',v.spoiler);
+    putValue('[data-ctrl=brake]',v.brake);
+  }
+
+  function setFrameCallback(state) {
+    const api = state.G.api;
+    if (typeof api.addFrameCallback === 'function') {
+      state.frameCallbackId = api.addFrameCallback(() => frameUpdate(state));
       return true;
     }
     return false;
   }
 
-  function findCameraIndex(camera, wanted) {
-    const key = norm(wanted);
-    const modes = Array.isArray(camera?.modes) ? camera.modes : [];
-    let i = modes.findIndex(m => norm(m?.name) === key || norm(m?.view) === key || norm(m?.name).includes(key));
-    if (i >= 0) return i;
-    const def = camera?.definitions?.[wanted];
-    if (def && Number.isInteger(def.mode)) return def.mode;
-    return -1;
+  function removeFrameCallback(state) {
+    const api = state.G.api;
+    if (state.frameCallbackId != null && typeof api.removeFrameCallback === 'function') {
+      try { api.removeFrameCallback(state.frameCallbackId); } catch (_) {}
+    }
+    state.frameCallbackId = null;
   }
 
-  function clickActionGuess(nodeName) {
-    const s = norm(nodeName);
-    if (/throttle|thrustlever|powerlever|thrustcontrol/.test(s)) return 'throttle-drag';
-    if (/spoiler|speedbrake|airbrake/.test(s)) return 'spoilers-toggle';
-    if (/flap/.test(s)) return 'flaps-cycle';
-    if (/gear.*(switch|lever|handle|selector)|(switch|lever|handle|selector).*gear/.test(s)) return 'gear-toggle';
-    if (/parkingbrake/.test(s)) return 'parking-toggle';
-    if (/autopilot|apdisconnect/.test(s)) return 'autopilot-toggle';
-    if (/trim.*(up|increase)|elevatortrimup/.test(s)) return 'trim-up';
-    if (/trim.*(down|decrease)|elevatortrimdown/.test(s)) return 'trim-down';
-    if (/reverse|reverser/.test(s)) return 'reverse-toggle';
-    if (/(push|button|switch|knob)/.test(s)) return 'play-node-animation';
-    return 'none';
+  function restoreAero(state) {
+    const defs = state.ac?.definition?.parts || [];
+    for (const [name, saved] of Object.entries(state.originals.aero || {})) {
+      const part = getPart(state.ac,name);
+      const def = defs.find(p=>p.name===name);
+      for (const obj of [part,def].filter(Boolean)) {
+        obj.liftFactor = saved.lift; obj.dragFactor = saved.drag;
+      }
+    }
   }
 
-  function pulseProgress(elapsedSeconds, durationSeconds) {
-    const duration = Math.max(0.05, Number(durationSeconds) || 0.25);
-    return clamp(Number(elapsedSeconds) / duration);
+  function stop(state) {
+    if (!state || !state.active) return;
+    state.active = false;
+    removeFrameCallback(state);
+    for (const timer of state.pendingTimers) clearTimeout(timer);
+    state.pendingTimers.clear();
+    const scene = getScene(state), canvas = scene?.canvas;
+    if (canvas && state.clickHandler) canvas.removeEventListener('pointerdown', state.clickHandler, true);
+    if (canvas && state.pointerMoveHandler) canvas.removeEventListener('pointermove', state.pointerMoveHandler, true);
+    if (state.pointerUpHandler) window.removeEventListener('pointerup', state.pointerUpHandler, true);
+    if (state.pointerCancelHandler) window.removeEventListener('pointercancel', state.pointerCancelHandler, true);
+    restoreAero(state);
+    try { if (state.panel) state.panel.remove(); } catch (_) {}
+    // Native GeoFS camera mode array is never mutated by this controller.
+    try { for (const animation of state.activeAnimations.values()) state.model?.activeAnimations?.remove(animation); } catch (_) {}
+    state.activeAnimations.clear();
+    if (window[KEY] === state) delete window[KEY];
+    console.info('[JetJet v5.0] stopped and restored aerodynamic coefficient parts.');
   }
 
-  function createTestApi() {
-    return {
-      parseGLB,
-      inferBinding,
-      animationProgress,
-      writeAirbrakeTarget,
-      writeFlapTarget,
-      invokeSetter,
-      findCameraIndex,
-      clickActionGuess,
-      pulseProgress,
-      clamp,
-      VERSION,
-      DEFAULT_MODEL_URL
+  async function loadCustomAircraft(G, baseUrl, definition) {
+    const instance = G.aircraft.instance;
+    if (typeof instance.parseRecord !== 'function' || typeof instance.init !== 'function') {
+      throw new Error('GeoFS custom-aircraft parseRecord/init API is not available in this build.');
+    }
+    const modelUrl = new URL(MODEL_FILE, baseUrl).href;
+    const record = {
+      id: CONFIG.id,
+      name: CONFIG.name,
+      fullPath: baseUrl,
+      isPremium: false,
+      isCommunity: true,
+      definition: utf8B64(JSON.stringify(definition)),
+      multiplayerFiles: [modelUrl, modelUrl]
     };
+    const parsed = instance.parseRecord(JSON.stringify(record));
+    const coords = typeof instance.getCurrentCoordinates === 'function' ? instance.getCurrentCoordinates() : undefined;
+    if (typeof instance.unloadAircraft === 'function') instance.unloadAircraft();
+    instance.aircraftRecord = record;
+    instance.id = CONFIG.id;
+    instance.fullPath = baseUrl;
+    const result = instance.init(parsed, coords);
+    if (result && typeof result.then === 'function') await result;
+    return instance;
   }
 
-  const TestAPI = createTestApi();
-
-  function boot(win) {
-    if (win.__JETJET_GEOFS_CONTROLLER__?.destroy) {
-      try { win.__JETJET_GEOFS_CONTROLLER__.destroy(); } catch (_) {}
+  async function start(baseUrl) {
+    stopPrevious();
+    const G = await waitForGeoFS();
+    const base = normalizeBaseUrl(baseUrl || window.JETJET_BASE_URL || prompt('URL of the folder containing jetjet.glb and aircraft.json:'));
+    window.JETJET_BASE_URL = base;
+    const [manifest, def, physics, nodes, controlMap] = await Promise.all([
+      fetchJson(new URL(MANIFEST_URL, base)),
+      fetchJson(new URL(DEF_URL, base)),
+      fetchJson(new URL(PHYSICS_URL, base)),
+      fetchJson(new URL(NODES_URL, base)),
+      fetchJson(new URL(CONTROL_MAP_URL, base))
+    ]);
+    if (!Array.isArray(def) || def.length !== 1) throw new Error('aircraft.json must be a one-element DefinitionBase array.');
+    const state = createRuntime(G, manifest, physics, nodes, controlMap);
+    window[KEY] = state;
+    await loadCustomAircraft(G, base, def);
+    // Wait for addParts -> Cesium Model load and readyPromise.
+    const started = Date.now();
+    let model;
+    while (!(model = findCesiumModel(state.ac))) {
+      if (Date.now() - started > 45000) throw new Error('JetJet root GLB did not load. Check the hosted jetjet.glb URL and aircraft.json root part.');
+      await new Promise(resolve => setTimeout(resolve, 250));
     }
-    const doc = win.document;
-    const state = {
-      model: null,
-      modelUrl: null,
-      modelRootPart: null,
-      newParts: null,
-      oldParts: null,
-      oldDefinitionParts: null,
-      oldModels: [],
-      hiddenStates: [],
-      aircraft: null,
-      parentObject: null,
-      frameCallbackId: null,
-      frameCallback: null,
-      canvas: null,
-      canvasHandlers: null,
-      ui: null,
-      metadata: null,
-      entries: [],
-      nodes: [],
-      clickActions: new Map(),
-      clickNodes: [],
-      throttleDrag: null,
-      snapshot: null,
-      pulseClock: 0,
-      lastFrame: 0,
-      gearInvert: false,
-      flapInvert: false,
-      spoilerInvert: false,
-      manualMappings: {},
-      manualClickActions: {},
-      modelName: '',
-      destroyed: false
-    };
-
-    function geofs() { return win.geofs; }
-    function controls() { return win.controls || geofs()?.controls || {}; }
-    function currentAircraft() { return geofs()?.aircraft?.instance || null; }
-    function getAnimValue(key, fallback = 0) {
-      const g = geofs();
-      const apis = [g?.animation, g?.animations, win.geofs?.animation, win.geofs?.animations];
-      for (const api of apis) {
-        try {
-          const v = typeof api?.getValue === 'function' ? Number(api.getValue(key)) : Number(api?.values?.[key]);
-          if (Number.isFinite(v)) return v;
-        } catch (_) {}
-      }
-      return fallback;
-    }
-    function readSnapshot() {
-      const c = controls();
-      const ac = currentAircraft();
-      const flapsMax = Math.max(0, num(c.flaps?.maxPosition, 0));
-      const flapsPosition = num(c.flaps?.position, getAnimValue('flapsPosition', 0));
-      const flapsTarget = num(c.flaps?.positionTarget, num(c.flaps?.target, flapsPosition));
-      const gear = num(c.gear?.position, getAnimValue('gearPosition', 0));
-      const spoilers = num(c.airbrakes?.position, getAnimValue('airbrakesPosition', 0));
-      const throttle = num(c.throttle, getAnimValue('throttle', 0));
-      const trimMin = num(c.elevatorTrimMin, -1);
-      const trimMax = num(c.elevatorTrimMax, 1);
-      const trim = (num(c.elevatorTrim, 0) - trimMin) / Math.max(0.0001, trimMax - trimMin);
-      const engine = ac?.engine || c.engine || {};
-      const speed = Math.max(0, num(ac?.trueAirSpeed, getAnimValue('rollingSpeed', 0)));
-      return {
-        throttle: clamp(throttle),
-        pitch: clamp(num(c.pitch, getAnimValue('pitch', 0)), -1, 1),
-        roll: clamp(num(c.roll, getAnimValue('roll', 0)), -1, 1),
-        yaw: clamp(num(c.yaw, getAnimValue('yaw', 0)), -1, 1),
-        trim: clamp(trim),
-        gear: clamp(gear),
-        gearTarget: clamp(num(c.gear?.positionTarget, num(c.gear?.target, gear))),
-        flaps: flapsMax > 0 ? clamp(flapsPosition / flapsMax) : clamp(getAnimValue('flapsPosition', 0)),
-        flapsTarget: flapsMax > 0 ? clamp(flapsTarget / flapsMax) : clamp(getAnimValue('flapsTarget', 0)),
-        spoilers: clamp(spoilers),
-        spoilerTarget: clamp(num(c.airbrakes?.positionTarget, num(c.airbrakes?.target, spoilers))),
-        brakes: clamp(num(c.brakes, getAnimValue('brakes', 0))),
-        parkingBrake: clamp(getAnimValue('parkingBrake', 0)),
-        reverse: clamp(num(c.reverse, getAnimValue('reverse', 0))),
-        rpm: Math.max(0, num(engine.rpm, getAnimValue('rpm', 0))),
-        engineOn: !!engine.on,
-        ground: !!ac?.groundContact || getAnimValue('groundContact', 0) > 0.5,
-        speed
-      };
-    }
-
-    function status(message, error = false) {
-      if (!state.ui?.status) return;
-      state.ui.status.textContent = message;
-      state.ui.status.style.color = error ? '#ff9d9d' : '#a9e8bd';
-    }
-
-    function getEntryProgress(entry) {
-      const binding = entry.binding;
-      const s = state.snapshot || readSnapshot();
-      const inverted = binding === 'gear' ? state.gearInvert : binding === 'flaps' ? state.flapInvert : binding === 'spoilers' ? state.spoilerInvert : false;
-      return animationProgress(binding, s, entry.value, inverted);
-    }
-
-    function entryConflicts(entry, other) {
-      if (!entry.targetKeys?.length || !other.targetKeys?.length) return false;
-      const set = new Set(entry.targetKeys);
-      return other.targetKeys.some(k => set.has(k));
-    }
-
-    function ensureAnimation(entry) {
-      if (!state.model?.activeAnimations || entry.activeAnimation || entry.binding === 'none') return;
-      const blocker = state.entries.find(other => other !== entry && other.activeAnimation && entryConflicts(entry, other));
-      if (blocker) {
-        entry.conflictBlocked = blocker.name;
-        return;
-      }
-      try {
-        const Cesium = win.Cesium || win.C;
-        const loop = Cesium?.ModelAnimationLoop?.REPEAT ?? 1;
-        entry.activeAnimation = state.model.activeAnimations.add({
-          index: entry.index,
-          loop,
-          // Cesium expects normalized local time (0..1), not seconds.
-          // The 1.95 docs' own examples return seconds / duration.
-          animationTime: () => clamp(getEntryProgress(entry), 0, 0.999999)
-        });
-        entry.conflictBlocked = null;
-      } catch (err) {
-        entry.error = String(err?.message || err);
-        console.warn('[JetJet] Could not activate animation', entry.name, err);
-      }
-    }
-
-    function removeAnimation(entry) {
-      if (!entry.activeAnimation || !state.model?.activeAnimations) return;
-      try {
-        if (typeof state.model.activeAnimations.remove === 'function') state.model.activeAnimations.remove(entry.activeAnimation);
-        else if (typeof entry.activeAnimation.stop === 'function') entry.activeAnimation.stop();
-      } catch (_) {}
-      entry.activeAnimation = null;
-      // Retry any previously blocked clips now that a target may be free.
-      state.entries.filter(e => e.enabled && !e.activeAnimation && e.conflictBlocked).forEach(ensureAnimation);
-    }
-
-    function setAnimationBinding(entry, binding) {
-      entry.binding = binding;
-      entry.enabled = binding !== 'none';
-      if (!entry.enabled) removeAnimation(entry);
-      else ensureAnimation(entry);
-      renderAnimations();
-    }
-
-    function setTargetWithNativeControls(kind, value) {
-      const c = controls();
-      const v = clamp(value);
-      if (kind === 'spoilers') return writeAirbrakeTarget(c, v);
-      if (kind === 'flaps') return writeFlapTarget(c, v);
-      return false;
-    }
-
-    function toggleGear() {
-      const c = controls();
-      if (invokeSetter(c, 'setGear')) return true;
-      const gear = c.gear;
-      if (gear && typeof gear === 'object') {
-        const target = num(gear.positionTarget, num(gear.target, num(gear.position, 0)));
-        gear.target = target > 0.5 ? 0 : 1;
-        if ('positionTarget' in gear) gear.positionTarget = gear.target;
-        return true;
-      }
-      return false;
-    }
-
-    function stepFlaps(direction) {
-      const c = controls();
-      const name = direction < 0 ? 'setFlapsUp' : 'setFlapsDown';
-      if (invokeSetter(c, name)) return true;
-      if (invokeSetter(c, 'cycleFlaps')) return true;
-      const f = c.flaps;
-      if (f && Number(f.maxPosition) > 0) {
-        const current = num(f.positionTarget, num(f.target, num(f.position, 0)));
-        const step = num(f.delta, 1);
-        const next = clamp((current + (direction < 0 ? -step : step)) / f.maxPosition) * f.maxPosition;
-        f.target = next;
-        f.positionTarget = next;
-        return true;
-      }
-      return false;
-    }
-
-    function toggleSpoilers() {
-      const c = controls();
-      if (invokeSetter(c, 'setAirbrakes')) return true;
-      if (!c.airbrakes) return false;
-      const target = num(c.airbrakes.positionTarget, num(c.airbrakes.target, num(c.airbrakes.position, 0)));
-      return writeAirbrakeTarget(c, target > 0.5 ? 0 : 1);
-    }
-
-    function toggleParkingBrake() { return invokeSetter(controls(), 'toggleParkingBrake'); }
-    function toggleAutopilot() {
-      const c = controls();
-      if (invokeSetter(c, 'toggleAutoPilot')) return true;
-      if (typeof c.autopilot?.toggle === 'function') { c.autopilot.toggle(); return true; }
-      return false;
-    }
-    function setThrottle(value) {
-      const c = controls();
-      if (!Number.isFinite(Number(c.throttle))) return false;
-      c.throttle = clamp(value);
-      return true;
-    }
-
-    function runClickAction(action, nodeName) {
-      switch (action) {
-        case 'gear-toggle': return toggleGear();
-        case 'flaps-cycle': return invokeSetter(controls(), 'cycleFlaps') || (stepFlaps(1));
-        case 'flaps-up': return stepFlaps(-1);
-        case 'flaps-down': return stepFlaps(1);
-        case 'spoilers-toggle': return toggleSpoilers();
-        case 'parking-toggle': return toggleParkingBrake();
-        case 'autopilot-toggle': return toggleAutopilot();
-        case 'trim-up': return invokeSetter(controls(), 'setElevatorTrimUp');
-        case 'trim-down': return invokeSetter(controls(), 'setElevatorTrimDown');
-        case 'trim-neutral': return invokeSetter(controls(), 'setElevatorTrimNeutral');
-        case 'reverse-toggle': return invokeSetter(controls(), 'toggleReverse');
-        case 'throttle-cut': return setThrottle(0);
-        case 'throttle-full': return setThrottle(1);
-        case 'play-node-animation': return playNodeAnimation(nodeName);
-        default: return false;
-      }
-    }
-
-    function playNodeAnimation(nodeName) {
-      const affected = state.entries.filter(e => e.targets.some(t => t.nodeName === nodeName));
-      if (!affected.length) return false;
-      const now = win.performance?.now?.() || Date.now();
-      affected.forEach(e => {
-        e.binding = 'manual';
-        e.enabled = true;
-        e.value = 0;
-        e.pulse = { startedAt: now, duration: Math.max(0.18, Math.min(2.5, e.duration || 0.35)) };
-        ensureAnimation(e);
-      });
-      renderAnimations();
-      return true;
-    }
-
-    function selectCamera(name) {
-      const camera = geofs()?.camera;
-      if (!camera || typeof camera.set !== 'function') { status('GeoFS camera APIが見つかりません。', true); return false; }
-      const index = findCameraIndex(camera, name);
-      if (index < 0) { status(`カメラモード「${name}」がGeoFS側にありません。`, true); return false; }
-      try {
-        camera.set(index);
-        status(`カメラ: ${camera.modes?.[index]?.name || name}`);
-        return true;
-      } catch (err) {
-        status(`カメラ切替失敗: ${err.message}`, true);
-        return false;
-      }
-    }
-
-    function attachModel(buffer, filename) {
-      const g = geofs();
-      const ac = currentAircraft();
-      if (!g || !ac) throw new Error('GeoFSで機体を読み込んでから実行してください。');
-      if (typeof ac.addParts !== 'function') throw new Error('現在のGeoFS環境にAircraft.addPartsがありません。');
-      const metadata = parseGLB(buffer);
-      detachModel(false);
-      state.aircraft = ac;
-      state.oldParts = ac.parts;
-      state.oldDefinitionParts = ac.definition?.parts;
-      state.oldModels = [];
-      state.hiddenStates = [];
-      Object.values(state.oldParts || {}).forEach(part => {
-        const model = part?.['3dmodel']?._model;
-        if (model && !state.oldModels.includes(model)) state.oldModels.push(model);
-      });
-      const oldRoot = state.oldParts?.root || Object.values(state.oldParts || {}).find(p => p?.object3d && !p.parent);
-      state.parentObject = oldRoot?.object3d;
-      if (!state.parentObject || typeof state.parentObject.addChild !== 'function') {
-        throw new Error('現在のGeoFS機体rootを取得できません。機体変更後に再実行してください。');
-      }
-
-      const blob = new Blob([buffer], { type: 'model/gltf-binary' });
-      state.modelUrl = URL.createObjectURL(blob);
-      const rootDef = {
-        name: 'root',
-        model: state.modelUrl,
-        position: [0, 0, 0],
-        rotation: [0, 0, 0],
-        scale: [1, 1, 1],
-        animations: []
-      };
-
-      try {
-        ac.addParts([rootDef], '', 1);
-        state.newParts = ac.parts;
-        state.modelRootPart = state.newParts?.root;
-        if (!state.modelRootPart?.object3d) throw new Error('addParts後にroot Object3Dが作られませんでした。');
-        state.parentObject.addChild(state.modelRootPart.object3d);
-        ac.parts = state.oldParts;
-        if (state.oldDefinitionParts !== undefined && ac.definition) ac.definition.parts = state.oldDefinitionParts;
-        state.model = state.modelRootPart?.['3dmodel']?._model;
-        if (!state.model) throw new Error('addPartsからCesium Modelを取得できませんでした。');
-
-        const ready = state.model.readyPromise;
-        if (ready && typeof ready.then === 'function') {
-          ready.then(onModelReady).catch(err => status(`GLB内部ロード失敗: ${err.message}`, true));
-        } else {
-          let attempts = 0;
-          const wait = () => {
-            if (state.model?.activeAnimations) onModelReady();
-            else if (++attempts < 200) win.setTimeout(wait, 50);
-            else status('Cesium ModelAnimationCollectionの準備待ちがタイムアウトしました。', true);
-          };
-          wait();
-        }
-      } catch (err) {
-        try { detachModel(false); } catch (_) {}
-        throw err;
-      }
-
-      state.metadata = metadata;
-      state.modelName = filename || 'jetjet.glb';
-      state.entries = metadata.animations.map(a => {
-        const inferred = inferBinding(a);
-        const binding = state.manualMappings[a.name] || inferred;
-        return { ...a, binding, enabled: binding !== 'none', value: 0, activeAnimation: null, conflictBlocked: null, error: null };
-      });
-      state.nodes = metadata.nodes;
-      buildClickNodeList();
-      renderAnimations();
-      renderCockpitNodes();
-      status(`GLB登録: ${filename} / ${metadata.nodes.length} nodes / ${metadata.animations.length} animations`);
-      return true;
-    }
-
-    function onModelReady() {
-      if (!state.model || state.destroyed) return;
-      if (!state.model.activeAnimations) { status('モデルにAnimationCollectionがありません。', true); return; }
-      state.oldModels.forEach(m => {
-        state.hiddenStates.push([m, m.show]);
-        m.show = false;
-      });
-      state.entries.filter(e => e.enabled).forEach(ensureAnimation);
-      installCanvasPicking();
-      startFrameCallback();
-      updatePhysicsSupport();
-      status(`JetJet読み込み完了: ${state.metadata?.nodes?.length || 0} nodes / ${state.entries.length} clips / 自動物理連動 ${state.entries.filter(e => ['gear','flaps','spoilers','throttle'].includes(e.binding)).length} clips`);
-    }
-
-    function buildClickNodeList() {
-      const names = new Set();
-      const nodes = state.metadata?.json?.nodes || [];
-      const parents = new Array(nodes.length).fill(-1);
-      nodes.forEach((node, parent) => (node.children || []).forEach(child => { if (Number.isInteger(child)) parents[child] = parent; }));
-      const isCockpitBranch = (index) => {
-        let current = index;
-        let depth = 0;
-        while (current >= 0 && depth++ < 64) {
-          if (/(cockpit|interior|flightdeck|dashboard|instrumentpanel)/i.test(nodes[current]?.name || '')) return true;
-          current = parents[current];
-        }
-        return false;
-      };
-      (state.nodes || []).forEach(n => {
-        if (/(cockpit|switch|button|push|knob|lever|throttle|gear|flap|spoiler|brake|autopilot|reverse|light|trim|starter|battery|avionics)/i.test(n.name) || isCockpitBranch(n.index)) names.add(n.name);
-      });
-      state.entries.forEach(e => e.targets.forEach(t => {
-        if (/(cockpit|switch|button|push|knob|lever|throttle|gear|flap|spoiler|brake|autopilot|reverse|light|trim|starter|battery|avionics)/i.test(t.nodeName)) names.add(t.nodeName);
-      }));
-      state.clickNodes = [...names].slice(0, 500).sort((a,b) => a.localeCompare(b));
-      state.clickNodes.forEach(name => {
-        if (!state.clickActions.has(name)) state.clickActions.set(name, state.manualClickActions[name] || clickActionGuess(name));
-      });
-    }
-
-    function updatePhysicsSupport() {
-      const c = controls();
-      const flapOK = !!(c.flaps && Number(c.flaps.maxPosition) > 0);
-      const spoilerOK = !!c.airbrakes;
-      const gearOK = !!c.setters?.setGear?.set || !!c.gear;
-      const throttleOK = Number.isFinite(Number(c.throttle));
-      if (state.ui?.physics) {
-        state.ui.physics.textContent = `物理API: ギア ${gearOK ? '対応' : '未対応'} / フラップ ${flapOK ? '対応' : '未対応'} / スポイラー ${spoilerOK ? '対応' : '未対応'} / スロットル ${throttleOK ? '対応' : '未対応'}`;
-        state.ui.physics.style.color = flapOK && spoilerOK ? '#a9e8bd' : '#ffd38a';
-      }
-    }
-
-    function startFrameCallback() {
-      const g = geofs();
-      if (state.frameCallbackId !== null && state.frameCallbackId !== undefined) return;
-      state.lastFrame = win.performance?.now?.() || Date.now();
-      const callback = () => {
-        if (state.destroyed || !state.model) return;
-        if (currentAircraft() !== state.aircraft) {
-          status('機体が変更されました。表示モデルは取り外し待ちです。', true);
-          detachModel();
-          return;
-        }
-        state.snapshot = readSnapshot();
-        const now = win.performance?.now?.() || Date.now();
-        state.entries.forEach(e => {
-          if (e.pulse) {
-            const elapsed = Math.max(0, (now - e.pulse.startedAt) / 1000);
-            e.value = pulseProgress(elapsed, e.pulse.duration);
-            if (elapsed >= e.pulse.duration) {
-              e.value = 0;
-              e.pulse = null;
-            }
-          }
-          if (e.binding !== 'none' && e.binding !== 'manual') e.value = animationProgress(e.binding, state.snapshot, e.value,
-            e.binding === 'gear' ? state.gearInvert : e.binding === 'flaps' ? state.flapInvert : e.binding === 'spoilers' ? state.spoilerInvert : false);
-          if (e.enabled && !e.activeAnimation && !e.conflictBlocked) ensureAnimation(e);
-        });
-        refreshFlightUI();
-      };
-      state.frameCallback = callback;
-      if (typeof g?.api?.addFrameCallback !== 'function') throw new Error('geofs.api.addFrameCallbackがありません。');
-      state.frameCallbackId = g.api.addFrameCallback(callback);
-    }
-
-    function installCanvasPicking() {
-      const canvas = geofs()?.api?.viewer?.canvas || doc.querySelector('canvas');
-      if (!canvas || !state.model) { status('モデルクリック用canvasが見つかりません。', true); return; }
-      if (state.canvas && state.canvasHandlers) removeCanvasPicking();
-      const pointerDown = (event) => {
-        if (!state.model || state.ui?.panel?.contains(event.target)) return;
-        const picked = pickModelNode(event);
-        if (!picked) return; // Never consume camera input for non-JetJet surfaces.
-        const action = state.clickActions.get(picked.name) || 'none';
-        if (action === 'none') return;
-        if (action === 'throttle-drag') {
-          const currentThrottle = num(controls().throttle, 0);
-          state.throttleDrag = { pointerId: event.pointerId, startY: event.clientY, startThrottle: currentThrottle };
-          consumePointer(event);
-          try { canvas.setPointerCapture?.(event.pointerId); } catch (_) {}
-          return;
-        }
-        const ok = runClickAction(action, picked.name);
-        if (ok) {
-          consumePointer(event);
-          status(`Cockpit click: ${picked.name} → ${action}`);
-        }
-      };
-      const pointerMove = (event) => {
-        const drag = state.throttleDrag;
-        if (!drag || drag.pointerId !== event.pointerId) return;
-        const next = clamp(drag.startThrottle + (drag.startY - event.clientY) * 0.004);
-        setThrottle(next);
-        const slider = state.ui?.throttle;
-        if (slider) slider.value = String(Math.round(next * 100));
-        consumePointer(event);
-      };
-      const pointerUp = (event) => {
-        if (state.throttleDrag && state.throttleDrag.pointerId === event.pointerId) {
-          consumePointer(event);
-          state.throttleDrag = null;
-        }
-      };
-      const contextMenu = (event) => {
-        if (state.throttleDrag) consumePointer(event);
-      };
-      state.canvas = canvas;
-      state.canvasHandlers = { pointerDown, pointerMove, pointerUp, contextMenu };
-      canvas.addEventListener('pointerdown', pointerDown, true);
-      canvas.addEventListener('pointermove', pointerMove, true);
-      canvas.addEventListener('pointerup', pointerUp, true);
-      canvas.addEventListener('pointercancel', pointerUp, true);
-      canvas.addEventListener('contextmenu', contextMenu, true);
-    }
-
-    function consumePointer(event) {
-      event.preventDefault?.();
-      event.stopPropagation?.();
-      event.stopImmediatePropagation?.();
-    }
-
-    function pickModelNode(event) {
-      const viewer = geofs()?.api?.viewer;
-      const scene = viewer?.scene;
-      if (!scene?.pick || !state.model) return null;
-      const rect = (viewer.canvas || state.canvas)?.getBoundingClientRect?.();
-      if (!rect) return null;
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      let picked = null;
-      try {
-        const Cesium = win.Cesium || win.C;
-        picked = scene.pick(new Cesium.Cartesian2(x, y));
-      } catch (_) {}
-      if (!picked) return null;
-      const primitive = picked.primitive || picked.id?.primitive || picked.id;
-      if (primitive !== state.model && primitive !== state.modelRootPart?.['3dmodel']?._model) return null;
-      const node = picked.node || picked.primitive?.node;
-      if (!node) return null;
-      return { name: node.name || '', node };
-    }
-
-    function removeCanvasPicking() {
-      if (!state.canvas || !state.canvasHandlers) return;
-      const h = state.canvasHandlers;
-      state.canvas.removeEventListener('pointerdown', h.pointerDown, true);
-      state.canvas.removeEventListener('pointermove', h.pointerMove, true);
-      state.canvas.removeEventListener('pointerup', h.pointerUp, true);
-      state.canvas.removeEventListener('pointercancel', h.pointerUp, true);
-      state.canvas.removeEventListener('contextmenu', h.contextMenu, true);
-      state.canvas = null;
-      state.canvasHandlers = null;
-      state.throttleDrag = null;
-    }
-
-    function detachModel(updateStatus = true) {
-      const g = geofs();
-      if (state.frameCallbackId !== null && state.frameCallbackId !== undefined) {
-        try { g?.api?.removeFrameCallback?.(state.frameCallbackId); } catch (_) {}
-      }
-      state.frameCallbackId = null;
-      state.frameCallback = null;
-      removeCanvasPicking();
-      try { if (state.modelRootPart?.object3d && state.parentObject?.removeChild) state.parentObject.removeChild(state.modelRootPart.object3d); } catch (_) {}
-      try {
-        if (state.aircraft && state.oldParts) state.aircraft.parts = state.oldParts;
-        if (state.aircraft?.definition && state.oldDefinitionParts !== undefined) state.aircraft.definition.parts = state.oldDefinitionParts;
-      } catch (_) {}
-      state.hiddenStates.forEach(([m, show]) => { try { m.show = show; } catch (_) {} });
-      try { if (state.model?.destroy && !state.model.isDestroyed?.()) state.model.destroy(); } catch (_) {}
-      if (state.modelUrl) { try { URL.revokeObjectURL(state.modelUrl); } catch (_) {} }
-      state.model = null;
-      state.modelUrl = null;
-      state.modelRootPart = null;
-      state.newParts = null;
-      state.oldParts = null;
-      state.oldDefinitionParts = null;
-      state.hiddenStates = [];
-      state.oldModels = [];
-      state.aircraft = null;
-      state.parentObject = null;
-      state.entries.forEach(e => { e.activeAnimation = null; e.conflictBlocked = null; e.pulse = null; });
-      if (updateStatus) status('JetJetモデルを取り外しました。');
-    }
-
-    function refreshFlightUI() {
-      if (!state.ui) return;
-      const s = state.snapshot || readSnapshot();
-      const values = {
-        throttle: `${Math.round(s.throttle * 100)}%`, pitch: s.pitch.toFixed(2), roll: s.roll.toFixed(2), yaw: s.yaw.toFixed(2),
-        gear: `${Math.round(s.gear * 100)}%`, flaps: `${Math.round(s.flaps * 100)}%`, spoilers: `${Math.round(s.spoilers * 100)}%`,
-        rpm: `${Math.round(s.rpm)}`
-      };
-      Object.entries(values).forEach(([key, value]) => {
-        const el = state.ui.values?.[key];
-        if (el) el.textContent = value;
-      });
-      if (state.ui.throttle && doc.activeElement !== state.ui.throttle) state.ui.throttle.value = String(Math.round(s.throttle * 100));
-      if (state.ui.spoiler && doc.activeElement !== state.ui.spoiler) state.ui.spoiler.value = String(Math.round(s.spoilers * 100));
-      if (state.ui.flapsReadout) state.ui.flapsReadout.textContent = `${Math.round(s.flaps * 100)}% / ${Math.round(s.flapsTarget * 100)}% target`;
-    }
-
-    function renderAnimations() {
-      const container = state.ui?.animationList;
-      if (!container) return;
-      container.textContent = '';
-      const frag = doc.createDocumentFragment();
-      state.entries.forEach(entry => {
-        const row = doc.createElement('div');
-        row.className = 'jj-row';
-        const heading = doc.createElement('div'); heading.className = 'jj-rowhead';
-        const name = doc.createElement('strong'); name.textContent = `${String(entry.index + 1).padStart(3, '0')} · ${entry.name}`;
-        const meta = doc.createElement('small'); meta.textContent = `${entry.channels} channels · ${entry.duration.toFixed(3)} s · ${entry.targets.slice(0, 4).map(t => t.nodeName).join(', ')}${entry.targets.length > 4 ? ' …' : ''}`;
-        heading.append(name, meta); row.append(heading);
-        const select = doc.createElement('select'); select.className = 'jj-binding';
-        const options = [
-          ['none', '未指定（停止）'], ['manual', '手動スライダー'], ['gear', '脚 UP/DOWN'], ['flaps', 'フラップ（物理連動）'],
-          ['spoilers', 'スポイラー（物理連動）'], ['throttle', 'スロットル'], ['pitch', 'ピッチ'], ['roll', 'ロール'],
-          ['yaw', 'ラダー'], ['trim', 'トリム'], ['brakes', 'ブレーキ'], ['parkingBrake', '駐機ブレーキ'], ['reverse', 'リバース']
-        ];
-        options.forEach(([value, label]) => { const opt = doc.createElement('option'); opt.value = value; opt.textContent = label; select.append(opt); });
-        select.value = entry.binding;
-        select.onchange = () => {
-          state.manualMappings[entry.name] = select.value;
-          try { win.localStorage.setItem('jetjet-geofs-mappings', JSON.stringify(state.manualMappings)); } catch (_) {}
-          setAnimationBinding(entry, select.value);
-        };
-        row.append(select);
-        const slider = doc.createElement('input'); slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.step = '1'; slider.value = String(Math.round(entry.value * 100)); slider.disabled = entry.binding !== 'manual';
-        slider.oninput = () => { entry.value = Number(slider.value) / 100; };
-        row.append(slider);
-        if (entry.conflictBlocked) { const warning = doc.createElement('small'); warning.className = 'jj-warn'; warning.textContent = `競合: ${entry.conflictBlocked} と同じノードを操作するため待機中`; row.append(warning); }
-        if (entry.error) { const error = doc.createElement('small'); error.className = 'jj-warn'; error.textContent = entry.error; row.append(error); }
-        frag.append(row);
-      });
-      container.append(frag);
-      if (state.ui.animationCount) state.ui.animationCount.textContent = `${state.entries.length} animations / enabled ${state.entries.filter(e => e.enabled).length}`;
-    }
-
-    function renderCockpitNodes() {
-      const container = state.ui?.cockpitList;
-      if (!container) return;
-      container.textContent = '';
-      const frag = doc.createDocumentFragment();
-      state.clickNodes.forEach(nodeName => {
-        const row = doc.createElement('div'); row.className = 'jj-clickrow';
-        const label = doc.createElement('span'); label.textContent = nodeName;
-        const select = doc.createElement('select');
-        const actions = [
-          ['none', '何もしない'], ['gear-toggle', '脚 UP/DOWN'], ['flaps-cycle', 'フラップ段階切替'], ['flaps-up', 'フラップUP'],
-          ['flaps-down', 'フラップDOWN'], ['spoilers-toggle', 'スポイラー切替'], ['parking-toggle', '駐機ブレーキ'],
-          ['autopilot-toggle', 'オートパイロット'], ['trim-up', 'エレベータートリムUP'], ['trim-down', 'エレベータートリムDOWN'],
-          ['trim-neutral', 'トリム中立'], ['reverse-toggle', 'リバース切替'], ['throttle-drag', 'スロットルをドラッグ'], ['throttle-cut', 'スロットル0%'],
-          ['throttle-full', 'スロットル100%'], ['play-node-animation', '対応アニメーションを押す']
-        ];
-        actions.forEach(([value, text]) => { const opt = doc.createElement('option'); opt.value = value; opt.textContent = text; select.append(opt); });
-        select.value = state.clickActions.get(nodeName) || 'none';
-        select.onchange = () => {
-          state.clickActions.set(nodeName, select.value);
-          state.manualClickActions[nodeName] = select.value;
-          try { win.localStorage.setItem('jetjet-geofs-click-actions', JSON.stringify(state.manualClickActions)); } catch (_) {}
-        };
-        row.append(label, select); frag.append(row);
-      });
-      container.append(frag);
-      if (state.ui.cockpitCount) state.ui.cockpitCount.textContent = `${state.clickNodes.length} clickable nodes detected`;
-    }
-
-    function renderUI() {
-      doc.getElementById('jetjet-geofs-style')?.remove();
-      doc.getElementById('jetjet-geofs-panel')?.remove();
-      const style = doc.createElement('style');
-      style.id = 'jetjet-geofs-style';
-      style.textContent = `
-        #jetjet-geofs-panel{position:fixed;z-index:999998;top:58px;right:8px;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;background:rgba(11,18,28,.97);color:#edf4fc;border:1px solid #4d627a;border-radius:11px;box-shadow:0 8px 24px #000b;font:12px/1.4 Arial,sans-serif;overflow:hidden}
-        #jetjet-geofs-panel *{box-sizing:border-box}#jetjet-geofs-panel .jj-head{display:flex;justify-content:space-between;align-items:center;background:#1b2d42;padding:10px 12px;font-size:14px;font-weight:700}
-        #jetjet-geofs-panel button,#jetjet-geofs-panel select,#jetjet-geofs-panel input{font:inherit}#jetjet-geofs-panel button{border:1px solid #607993;background:#28415d;color:#fff;border-radius:6px;padding:6px 9px;cursor:pointer}#jetjet-geofs-panel button:active{background:#3e6287}
-        #jetjet-geofs-panel .jj-status{padding:7px 10px;font-size:11px;color:#a9e8bd;border-bottom:1px solid #31465a;overflow-wrap:anywhere}#jetjet-geofs-panel .jj-tools{display:flex;gap:5px;padding:7px;flex-wrap:wrap;border-bottom:1px solid #31465a}
-        #jetjet-geofs-panel .jj-url{width:100%;min-width:0;background:#0d1621;border:1px solid #50657b;border-radius:6px;color:#fff;padding:6px}#jetjet-geofs-panel .jj-tabs{display:flex;gap:4px;padding:7px;border-bottom:1px solid #31465a}#jetjet-geofs-panel .jj-tabs button{flex:1;padding:6px 3px}
-        #jetjet-geofs-panel .jj-body{padding:8px;overflow:auto;overscroll-behavior:contain}#jetjet-geofs-panel .jj-hidden{display:none!important}#jetjet-geofs-panel .jj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-        #jetjet-geofs-panel .jj-card{border:1px solid #3b5066;background:#162638;border-radius:7px;padding:7px;min-width:0}#jetjet-geofs-panel .jj-card strong{display:block;color:#b7cce1;font-size:11px}#jetjet-geofs-panel .jj-value{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
-        #jetjet-geofs-panel .jj-row{border:1px solid #374d63;background:#162536;border-radius:7px;padding:7px;margin:0 0 6px}#jetjet-geofs-panel .jj-rowhead{display:flex;flex-direction:column;gap:2px;margin-bottom:5px}#jetjet-geofs-panel .jj-rowhead small{font-size:10px;color:#a7bbcf;overflow-wrap:anywhere}#jetjet-geofs-panel .jj-row select,#jetjet-geofs-panel .jj-clickrow select{width:100%;background:#101c29;color:#fff;border:1px solid #536b83;border-radius:5px;padding:5px;margin:3px 0}
-        #jetjet-geofs-panel input[type=range]{width:100%;accent-color:#57a6ee}#jetjet-geofs-panel .jj-clickrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,1.1fr);gap:6px;align-items:center;border-bottom:1px solid #2f4358;padding:4px 0}#jetjet-geofs-panel .jj-clickrow span{overflow-wrap:anywhere;font-size:11px}
-        #jetjet-geofs-panel .jj-actions{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}#jetjet-geofs-panel .jj-note{font-size:10px;color:#a5b8ca;margin:7px 1px}#jetjet-geofs-panel .jj-warn{display:block;color:#ffcb80;font-size:10px}#jetjet-geofs-panel .jj-physics{font-size:10px;margin:7px 0;color:#a9e8bd}
-        @media(max-width:520px){#jetjet-geofs-panel{top:42px;right:4px;width:calc(100vw - 8px);max-height:calc(100vh - 48px)}}
-      `;
-      doc.head.append(style);
-      const panel = doc.createElement('section'); panel.id = 'jetjet-geofs-panel';
-      panel.innerHTML = `
-        <div class="jj-head"><span>JetJet · GeoFS Controller v${VERSION}</span><button id="jj-hide">×</button></div>
-        <div class="jj-tools"><input id="jj-file" type="file" accept=".glb,model/gltf-binary" hidden><button id="jj-pick">GLBファイル</button><button id="jj-load-url">URLから読み込み</button><button id="jj-detach">取り外す</button></div>
-        <div style="padding:0 8px 7px"><input id="jj-url" class="jj-url" value="${DEFAULT_MODEL_URL}" aria-label="GLB URL"></div>
-        <div class="jj-status" id="jj-status">GeoFSの機体読み込み待ちです。model URLはHFのjetjet.glbを初期値にしています。</div>
-        <div class="jj-tabs"><button data-tab="flight">飛行・物理</button><button data-tab="animations">アニメーション</button><button data-tab="cockpit">コックピット</button><button data-tab="camera">カメラ</button></div>
-        <div class="jj-body" id="jj-flight">
-          <div class="jj-grid">
-            <div class="jj-card"><strong>Throttle</strong><span class="jj-value" id="jj-v-throttle">--</span><input id="jj-throttle" type="range" min="0" max="100" value="0"></div>
-            <div class="jj-card"><strong>Gear</strong><span class="jj-value" id="jj-v-gear">--</span><button id="jj-gear">GEAR UP / DOWN</button></div>
-            <div class="jj-card"><strong>Flaps</strong><span class="jj-value" id="jj-v-flaps">--</span><div class="jj-actions"><button id="jj-flap-up">UP</button><button id="jj-flap-down">DOWN</button><button id="jj-flap-cycle">CYCLE</button></div><small id="jj-flaps-readout"></small></div>
-            <div class="jj-card"><strong>Spoilers / Airbrakes</strong><span class="jj-value" id="jj-v-spoilers">--</span><input id="jj-spoilers" type="range" min="0" max="100" value="0"><button id="jj-spoiler-toggle">TOGGLE</button></div>
-            <div class="jj-card"><strong>Pitch / Roll</strong><span class="jj-value" id="jj-v-pitch">--</span> / <span class="jj-value" id="jj-v-roll">--</span></div>
-            <div class="jj-card"><strong>Yaw / Rudder</strong><span class="jj-value" id="jj-v-yaw">--</span></div>
-            <div class="jj-card"><strong>Engine RPM</strong><span class="jj-value" id="jj-v-rpm">--</span></div>
-          </div>
-          <div class="jj-actions"><button id="jj-parking">駐機ブレーキ切替</button><button id="jj-autopilot">AP切替</button></div>
-          <div class="jj-physics" id="jj-physics">物理API: GeoFS接続待ち</div>
-          <div class="jj-note">スポイラーはGeoFSのsetAirbrakes / airbrakes.target、フラップはsetFlapsUp/Down / flaps.targetへ接続します。実際の揚力・抗力変化は選択中のGeoFS機体に定義された空力部品が担当します。このGLBをaddPartsで重ねるだけではJetJet専用の空力係数は生成されません。</div>
-        </div>
-        <div class="jj-body jj-hidden" id="jj-animations"><div class="jj-note">Gear / Flaps / Spoilers / Throttleは名前から候補を推測して自動連動します。それ以外のアニメーションは「未指定」で停止し、操作を割り当てたものだけ動きます。</div><div id="jj-animation-count" class="jj-note"></div><div id="jj-animation-list"></div></div>
-        <div class="jj-body jj-hidden" id="jj-cockpit"><div class="jj-note">モデル上をクリックすると、ここで割り当てたボタンだけ反応します。割り当てのない面はクリックを奪わないため、カメラのドラッグ操作はそのままです。スロットルノードはドラッグで操作できます。</div><div id="jj-cockpit-count" class="jj-note"></div><div id="jj-cockpit-list"></div></div>
-        <div class="jj-body jj-hidden" id="jj-camera"><div class="jj-actions"><button data-camera="cockpit">COCKPIT</button><button data-camera="follow">FOLLOW CAM</button><button data-camera="chase">CHASE CAM</button></div><div class="jj-note">GeoFS標準カメラモードを選択します。Cesium viewer.camera / FOV / canvas input は直接変更しません。コックピット視点の位置はGeoFS側の選択機体のcockpit定義に依存します。</div></div>
-      `;
-      doc.body.append(panel);
-      state.ui = {
-        panel,
-        status: panel.querySelector('#jj-status'),
-        physics: panel.querySelector('#jj-physics'),
-        throttle: panel.querySelector('#jj-throttle'),
-        spoiler: panel.querySelector('#jj-spoilers'),
-        flapsReadout: panel.querySelector('#jj-flaps-readout'),
-        animationList: panel.querySelector('#jj-animation-list'),
-        animationCount: panel.querySelector('#jj-animation-count'),
-        cockpitList: panel.querySelector('#jj-cockpit-list'),
-        cockpitCount: panel.querySelector('#jj-cockpit-count'),
-        values: {
-          throttle: panel.querySelector('#jj-v-throttle'), pitch: panel.querySelector('#jj-v-pitch'), roll: panel.querySelector('#jj-v-roll'), yaw: panel.querySelector('#jj-v-yaw'),
-          gear: panel.querySelector('#jj-v-gear'), flaps: panel.querySelector('#jj-v-flaps'), spoilers: panel.querySelector('#jj-v-spoilers'), rpm: panel.querySelector('#jj-v-rpm')
-        }
-      };
-
-      panel.querySelector('#jj-hide').onclick = () => panel.classList.add('jj-hidden');
-      panel.querySelector('#jj-pick').onclick = () => panel.querySelector('#jj-file').click();
-      panel.querySelector('#jj-file').onchange = async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try { const data = await file.arrayBuffer(); attachModel(data, file.name); }
-        catch (err) { console.error(err); status(`GLB読み込み失敗: ${err.message}`, true); }
-      };
-      panel.querySelector('#jj-load-url').onclick = async () => {
-        const url = panel.querySelector('#jj-url').value.trim();
-        if (!/^https:\/\//i.test(url)) { status('HTTPSのGLB URLを入力してください。', true); return; }
-        status('GLB URLから取得中…');
-        try {
-          const response = await win.fetch(url, { mode: 'cors', cache: 'no-store' });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const data = await response.arrayBuffer();
-          attachModel(data, url.split('/').pop().split('?')[0] || 'jetjet.glb');
-        } catch (err) {
-          status(`URL取得失敗: ${err.message}。Hugging FaceのCORS/URL制限の可能性があります。GLBファイルを端末へ保存して「GLBファイル」から選択してください。`, true);
-        }
-      };
-      panel.querySelector('#jj-detach').onclick = () => detachModel();
-      panel.querySelector('#jj-throttle').oninput = e => setThrottle(Number(e.target.value) / 100);
-      panel.querySelector('#jj-spoilers').oninput = e => {
-        const ok = setTargetWithNativeControls('spoilers', Number(e.target.value) / 100);
-        if (!ok) status('このGeoFS機体にはairbrakesの物理controlがありません。', true);
-      };
-      panel.querySelector('#jj-gear').onclick = () => { if (!toggleGear()) status('Gear setter/controlがありません。', true); };
-      panel.querySelector('#jj-flap-up').onclick = () => { if (!stepFlaps(-1)) status('このGeoFS機体にはflapsの物理controlがありません。', true); };
-      panel.querySelector('#jj-flap-down').onclick = () => { if (!stepFlaps(1)) status('このGeoFS機体にはflapsの物理controlがありません。', true); };
-      panel.querySelector('#jj-flap-cycle').onclick = () => { if (!invokeSetter(controls(), 'cycleFlaps') && !stepFlaps(1)) status('Flap controlがありません。', true); };
-      panel.querySelector('#jj-spoiler-toggle').onclick = () => { if (!toggleSpoilers()) status('Airbrake controlがありません。', true); };
-      panel.querySelector('#jj-parking').onclick = () => { if (!toggleParkingBrake()) status('Parking brake setterがありません。', true); };
-      panel.querySelector('#jj-autopilot').onclick = () => { if (!toggleAutopilot()) status('Autopilot setterがありません。', true); };
-      panel.querySelectorAll('[data-camera]').forEach(btn => btn.onclick = () => selectCamera(btn.dataset.camera));
-      panel.querySelectorAll('[data-tab]').forEach(btn => btn.onclick = () => {
-        ['flight','animations','cockpit','camera'].forEach(tab => panel.querySelector(`#jj-${tab}`).classList.toggle('jj-hidden', tab !== btn.dataset.tab));
-      });
-
-      try {
-        const saved = JSON.parse(win.localStorage.getItem('jetjet-geofs-mappings') || '{}');
-        if (saved && typeof saved === 'object') state.manualMappings = saved;
-      } catch (_) {}
-      try {
-        const saved = JSON.parse(win.localStorage.getItem('jetjet-geofs-click-actions') || '{}');
-        if (saved && typeof saved === 'object') state.manualClickActions = saved;
-      } catch (_) {}
-      refreshFlightUI();
-    }
-
-    function destroy() {
-      state.destroyed = true;
-      detachModel(false);
-      state.ui?.panel?.remove();
-      doc.getElementById('jetjet-geofs-style')?.remove();
-      const reopen = doc.getElementById('jetjet-geofs-reopen');
-      reopen?.remove();
-    }
-
-    renderUI();
-    status(`起動しました。既定URL: ${DEFAULT_MODEL_URL} / GeoFS機体を読み込んでからGLBをロードしてください。`);
-    win.__JETJET_GEOFS_CONTROLLER__ = {
-      version: VERSION,
-      destroy,
-      detach: detachModel,
-      loadBuffer: attachModel,
-      getStatus: () => ({ modelLoaded: !!state.model, animations: state.entries.length, enabled: state.entries.filter(e => e.enabled).length, clickableNodes: state.clickNodes.length, model: state.modelName }),
-      state
-    };
-    // Small reopen handle is kept outside the collapsible panel.
-    const reopen = doc.createElement('button');
-    reopen.id = 'jetjet-geofs-reopen';
-    reopen.textContent = 'JetJet';
-    reopen.style.cssText = 'position:fixed;z-index:999997;right:8px;top:25px;background:#203d5b;color:#fff;border:1px solid #6886a4;border-radius:6px;padding:5px 9px;font:12px Arial;';
-    reopen.onclick = () => state.ui?.panel?.classList.remove('jj-hidden');
-    doc.body.append(reopen);
-    console.log(`[JetJet GeoFS] Controller ${VERSION} ready`);
+    await attachAnimations(state);
+    installCockpitPicking(state);
+    if (!setFrameCallback(state)) throw new Error('geofs.api.addFrameCallback is not available.');
+    buildPanel(state);
+    state.status.errors = state.status.errors.slice(0, 20);
+    console.info('[JetJet v5.0] loaded GLB-derived aircraft definition', state.status, physics);
+    return state;
   }
 
-  return { ...TestAPI, boot };
-});
+  window.JETJET_CITATION_LONGITUDE = {
+    version: '5.0.0',
+    start,
+    stop: () => stop(window[KEY]),
+    status: () => {
+      const s = window[KEY];
+      return s ? { active:s.active, modelReady:s.status.modelReady, clips:s.status.clipCount,
+        manual:[...s.manual], animations:s.manifest.length, modelNodes:s.status.nodes, collisionPoints:s.ac?.definition?.parts?.find(p=>p.name==='FuselageFrame')?.collisionPoints,
+        wheelParts:s.ac?.definition?.parts?.filter(p=>p.name?.startsWith('GearWheel_')).map(p=>p.node), aero:s.lastAero, currentCamera:s.G.camera?.currentDefinition?.name, errors:s.status.errors } : {active:false};
+    },
+    setAnimation: (name, phase) => { const s=window[KEY]; return s ? setPhase(s,name,phase,true) : false; },
+    setManual: (name, enabled=true) => { const s=window[KEY]; if(!s)return false; enabled?s.manual.add(name):s.manual.delete(name); return true; },
+    setThrottle: value => { const s=window[KEY]; if(s)writeThrottle(s,value); },
+    setFlaps: step => { const s=window[KEY]; if(s)commandFlaps(s,step); },
+    setSpoiler: value => { const s=window[KEY]; if(s)commandSpoiler(s,value); },
+    setGear: down => { const s=window[KEY]; if(s)commandGear(s,!!down); },
+    setEngine: on => { const s=window[KEY]; if(s)commandEngine(s,!!on); },
+    setAutopilot: on => { const s=window[KEY]; if(s)commandAutopilot(s,!!on); },
+    setAutoGroundSpoilers: on => { const s=window[KEY]; if(s)s.autoGroundSpoilers=!!on; },
+    setCamera: mode => { const s=window[KEY]; return s?selectCamera(s,mode):false; }
+  };
+
+  // Install a lightweight starter panel; start() performs the actual custom aircraft load.
+  waitForGeoFS().then(() => {
+    const button = document.createElement('button');
+    button.textContent = 'JETJET v5';
+    button.style.cssText = 'position:fixed;z-index:999998;right:12px;top:42px;background:#145d84;color:white;border:1px solid #85c8e8;border-radius:7px;padding:7px 10px;font:700 12px system-ui;';
+    button.onclick = async () => {
+      button.disabled = true;
+      try { await start(); }
+      catch (e) { console.error('[JetJet v5.0] load failed', e); alert('JetJet load failed: ' + e.message); }
+      finally { button.disabled = false; }
+    };
+    document.body.appendChild(button);
+  }).catch(e => console.warn('[JetJet v5.0] waiting for GeoFS:', e.message));
+})();
