@@ -1,0 +1,1 @@
+javascript:(()=>{fetch("https://raw.githubusercontent.com/supermanone-boop/model/main/jetjet_addparts.js",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.text()}).then(s=>(0,eval)(s)).catch(e=>console.error("[JetJet]",e))})();

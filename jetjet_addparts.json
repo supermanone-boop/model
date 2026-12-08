@@ -1245,5 +1245,5 @@
     "No camera, FOV, aircraft physics, engine, mass, COM, or base control definitions are changed.",
     "Control surfaces and cockpit controls use GeoFS-native animation values. Mapping remains subject to in-simulator tuning."
   ],
-  "version": "6.1.0"
+  "version": "6.3.0"
 }
