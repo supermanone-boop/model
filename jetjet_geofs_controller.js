@@ -2,6 +2,8 @@
   'use strict';
 
   const KEY = '__JETJET_CITATION_LONGITUDE_V5__';
+  // All JS/JSON/GLB assets are uploaded directly to the repository root.
+  const DEFAULT_ASSET_BASE = 'https://raw.githubusercontent.com/supermanone-boop/geofs-more-aircraft-/main/';
   const MANIFEST_URL = 'jetjet_animations.json';
   const DEF_URL = 'aircraft.json';
   const MODEL_FILE = 'jetjet.glb';
@@ -54,9 +56,9 @@
 
   function normalizeBaseUrl(raw) {
     const s = String(raw || '').trim();
-    if (!s) throw new Error('Base URL is required. Host the ZIP contents in one folder and enter that folder URL.');
+    if (!s) throw new Error('Asset root URL is missing.');
     const u = new URL(s, location.href);
-    if (!/^https?:$/.test(u.protocol)) throw new Error('Use an http(s) folder URL.');
+    if (!/^https?:$/.test(u.protocol)) throw new Error('Use an http(s) asset root URL.');
     return u.href.endsWith('/') ? u.href : u.href + '/';
   }
 
@@ -898,19 +900,19 @@
     try { for (const animation of state.activeAnimations.values()) state.model?.activeAnimations?.remove(animation); } catch (_) {}
     state.activeAnimations.clear();
     if (window[KEY] === state) delete window[KEY];
-    console.info('[JetJet v5.0] stopped and restored aerodynamic coefficient parts.');
+    console.info('[JetJet v5.1] stopped and restored aerodynamic coefficient parts.');
   }
 
-  async function loadCustomAircraft(G, baseUrl, definition) {
+  async function loadCustomAircraft(G, assetBase, modelBase, definition) {
     const instance = G.aircraft.instance;
     if (typeof instance.parseRecord !== 'function' || typeof instance.init !== 'function') {
       throw new Error('GeoFS custom-aircraft parseRecord/init API is not available in this build.');
     }
-    const modelUrl = new URL(MODEL_FILE, baseUrl).href;
+    const modelUrl = new URL(MODEL_FILE, modelBase).href;
     const record = {
       id: CONFIG.id,
       name: CONFIG.name,
-      fullPath: baseUrl,
+      fullPath: modelBase,
       isPremium: false,
       isCommunity: true,
       definition: utf8B64(JSON.stringify(definition)),
@@ -921,17 +923,17 @@
     if (typeof instance.unloadAircraft === 'function') instance.unloadAircraft();
     instance.aircraftRecord = record;
     instance.id = CONFIG.id;
-    instance.fullPath = baseUrl;
+    instance.fullPath = modelBase;
     const result = instance.init(parsed, coords);
     if (result && typeof result.then === 'function') await result;
     return instance;
   }
 
-  async function start(baseUrl) {
+  async function start(assetBaseUrl, modelBaseUrl) {
     stopPrevious();
     const G = await waitForGeoFS();
-    const base = normalizeBaseUrl(baseUrl || window.JETJET_BASE_URL || prompt('URL of the folder containing jetjet.glb and aircraft.json:'));
-    window.JETJET_BASE_URL = base;
+    const base = normalizeBaseUrl(assetBaseUrl || window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE);
+    const modelBase = normalizeBaseUrl(modelBaseUrl || window.__JETJET_MODEL_BASE__ || base);
     const [manifest, def, physics, nodes, controlMap] = await Promise.all([
       fetchJson(new URL(MANIFEST_URL, base)),
       fetchJson(new URL(DEF_URL, base)),
@@ -942,7 +944,7 @@
     if (!Array.isArray(def) || def.length !== 1) throw new Error('aircraft.json must be a one-element DefinitionBase array.');
     const state = createRuntime(G, manifest, physics, nodes, controlMap);
     window[KEY] = state;
-    await loadCustomAircraft(G, base, def);
+    await loadCustomAircraft(G, base, modelBase, def);
     // Wait for addParts -> Cesium Model load and readyPromise.
     const started = Date.now();
     let model;
@@ -955,12 +957,12 @@
     if (!setFrameCallback(state)) throw new Error('geofs.api.addFrameCallback is not available.');
     buildPanel(state);
     state.status.errors = state.status.errors.slice(0, 20);
-    console.info('[JetJet v5.0] loaded GLB-derived aircraft definition', state.status, physics);
+    console.info('[JetJet v5.1] loaded GLB-derived aircraft definition', state.status, physics);
     return state;
   }
 
   window.JETJET_CITATION_LONGITUDE = {
-    version: '5.0.0',
+    version: '5.1.0',
     start,
     stop: () => stop(window[KEY]),
     status: () => {
@@ -981,17 +983,39 @@
     setCamera: mode => { const s=window[KEY]; return s?selectCamera(s,mode):false; }
   };
 
-  // Install a lightweight starter panel; start() performs the actual custom aircraft load.
-  waitForGeoFS().then(() => {
-    const button = document.createElement('button');
-    button.textContent = 'JETJET v5';
-    button.style.cssText = 'position:fixed;z-index:999998;right:12px;top:42px;background:#145d84;color:white;border:1px solid #85c8e8;border-radius:7px;padding:7px 10px;font:700 12px system-ui;';
-    button.onclick = async () => {
-      button.disabled = true;
-      try { await start(); }
-      catch (e) { console.error('[JetJet v5.0] load failed', e); alert('JetJet load failed: ' + e.message); }
-      finally { button.disabled = false; }
-    };
-    document.body.appendChild(button);
-  }).catch(e => console.warn('[JetJet v5.0] waiting for GeoFS:', e.message));
+  // Quiet auto-start with non-modal status reporting.
+  function setLoaderStatus(message, isError = false) {
+    let el = document.getElementById('jetjet-loader-status-v51');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'jetjet-loader-status-v51';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;z-index:999999;right:12px;top:42px;max-width:76vw;padding:6px 9px;border-radius:6px;background:rgba(18,28,38,.88);color:#eaf4fb;border:1px solid rgba(150,190,220,.42);font:600 11px system-ui;pointer-events:none;';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.style.borderColor = isError ? 'rgba(220,110,110,.85)' : 'rgba(150,190,220,.42)';
+    el.style.color = isError ? '#ffd8d8' : '#eaf4fb';
+    return el;
+  }
+
+  async function bootJetJet() {
+    setLoaderStatus('JETJET · GeoFS待機中');
+    try {
+      await waitForGeoFS();
+      setLoaderStatus('JETJET · 読み込み中');
+      const state = await start(window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE,
+        window.__JETJET_MODEL_BASE__ || window.__JETJET_ASSET_BASE__ || DEFAULT_ASSET_BASE);
+      const badge = document.getElementById('jetjet-loader-status-v51');
+      if (badge) badge.remove();
+      console.info('[JetJet v5.1] loaded', state.status);
+    } catch (error) {
+      console.error('[JetJet v5.1] load failed:', error);
+      setLoaderStatus('JETJET · 読み込み失敗（詳細はConsole）', true);
+      const state = window[KEY];
+      if (state) stop(state);
+    }
+  }
+
+  bootJetJet();
 })();
