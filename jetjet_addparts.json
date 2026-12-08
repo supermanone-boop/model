@@ -1,0 +1,1249 @@
+{
+  "baseAircraftId": 5073,
+  "modelRepository": "https://huggingface.co/supermanone-boop/osaka/resolve/main/",
+  "modelFile": "jetjet.glb",
+  "modelRotation": [
+    0,
+    0,
+    270
+  ],
+  "scale": 1,
+  "parts": [
+    {
+      "name": "JetJet_MountRoot",
+      "type": "frame",
+      "parent": "root",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JetJet_ModelRoot",
+      "type": "frame",
+      "node": "Citation_Longitude_COMPLETE_ROOT",
+      "model": "jetjet.glb",
+      "parent": "JetJet_MountRoot",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        270
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux2",
+      "node": "CenterLeg_Aux2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -70.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux1",
+      "node": "CenterLeg_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 70.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux3_1",
+      "node": "CenterLeg_Aux3.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 16.9169,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterUpLeg",
+      "node": "CenterUpLeg",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 98.9437,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux3_2",
+      "node": "CenterLeg_Aux3.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -82.0825,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux4_1",
+      "node": "CenterLeg_Aux4.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 46.3469,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterBaseWheel",
+      "node": "CenterBaseWheel",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "translate",
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "ratio": 0.221087,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux4_2",
+      "node": "CenterLeg_Aux4.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -50.5994,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux1_3",
+      "node": "CenterLeg_Aux1.3",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Z",
+          "ratio": -70.112,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux1_1",
+      "node": "CenterLeg_Aux1.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "translate",
+          "axis": [
+            -0.000949,
+            -0.99707,
+            0.076495
+          ],
+          "ratio": 0.148172,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux1_2",
+      "node": "CenterLeg_Aux1.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 1.1282,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux2_3",
+      "node": "CenterLeg_Aux2.3",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 70.1002,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux2_1",
+      "node": "CenterLeg_Aux2.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "translate",
+          "axis": [
+            0.000949,
+            -0.997069,
+            0.076495
+          ],
+          "ratio": 0.148172,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterLeg_Aux2_2",
+      "node": "CenterLeg_Aux2.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 1.1041,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftUpLeg",
+      "node": "LeftUpLeg",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 80.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg",
+      "node": "LeftLeg",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 35.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux1_2",
+      "node": "LeftLeg_Aux1.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 36.225,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux1_1",
+      "node": "LeftLeg_Aux1.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -3.3233,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux2_1",
+      "node": "LeftLeg_Aux2.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -85.1548,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux3_1",
+      "node": "LeftLeg_Aux3.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -74.9684,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftUpLeg_Aux1",
+      "node": "LeftUpLeg_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -140.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux3_2",
+      "node": "LeftLeg_Aux3.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "translate",
+          "axis": [
+            0.162333,
+            -0.83202,
+            0.530463
+          ],
+          "ratio": 0.019147,
+          "value": "gearPosition"
+        },
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 134.9522,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftLeg_Aux2_2",
+      "node": "LeftLeg_Aux2.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -5.1583,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux2_2",
+      "node": "RightLeg_Aux2.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 5.0745,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightUpLeg",
+      "node": "RightUpLeg",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -80.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg",
+      "node": "RightLeg",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 35.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux1_2",
+      "node": "RightLeg_Aux1.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 44.736,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux1_1",
+      "node": "RightLeg_Aux1.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -26.8799,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux3_1",
+      "node": "RightLeg_Aux3.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "translate",
+          "axis": [
+            0.191376,
+            0.693759,
+            0.694315
+          ],
+          "ratio": 0.005257,
+          "value": "gearPosition"
+        },
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 82.5695,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux2_1",
+      "node": "RightLeg_Aux2.1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -85.0707,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightUpLeg_Aux1",
+      "node": "RightUpLeg_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -140.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightLeg_Aux3_2",
+      "node": "RightLeg_Aux3.2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -132.0957,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftElevator",
+      "node": "LeftElevator",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "preoffset": -0.5,
+          "value": "pitch"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightElevator",
+      "node": "RightElevator",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "preoffset": -0.5,
+          "value": "pitch"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftAileron",
+      "node": "LeftAileron",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -35.0,
+          "preoffset": -0.5,
+          "value": "roll"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightAileron",
+      "node": "RightAileron",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 35.0,
+          "preoffset": -0.5,
+          "value": "roll"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightFlaps1",
+      "node": "RightFlaps1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 40.0,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightFlaps_Aux1",
+      "node": "RightFlaps_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -30.2069,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightFlaps_Aux2",
+      "node": "RightFlaps_Aux2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": -23.1058,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightFlaps2",
+      "node": "RightFlaps2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -40.0,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RighFlaps2_Aux2",
+      "node": "RighFlaps2_Aux2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 24.7944,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightFlaps2_Aux1",
+      "node": "RightFlaps2_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 19.4566,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftSpoiler3",
+      "node": "LeftSpoiler3",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightSpoiler1",
+      "node": "RightSpoiler1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_Rudder",
+      "node": "Rudder",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -70.0,
+          "preoffset": -0.5,
+          "value": "yaw"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftTrimElevator",
+      "node": "LeftTrimElevator",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -60.0,
+          "value": "trim"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightTrimElevator",
+      "node": "RightTrimElevator",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 60.0,
+          "value": "trim"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps1",
+      "node": "LeftFlaps1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -40.0,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps_Aux1",
+      "node": "LeftFlaps_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 22.9653,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps_Aux2",
+      "node": "LeftFlaps_Aux2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Y",
+          "ratio": 23.0391,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps2",
+      "node": "LeftFlaps2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -40.0,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps2_Aux1",
+      "node": "LeftFlaps2_Aux1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 22.6049,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftFlaps2_Aux2",
+      "node": "LeftFlaps2_Aux2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 22.9367,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftSpoiler1",
+      "node": "LeftSpoiler1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightSpoiler2",
+      "node": "RightSpoiler2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftSpoiler2",
+      "node": "LeftSpoiler2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightSpoiler3",
+      "node": "RightSpoiler3",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 50.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LANDING_GEAR_Lever_Gear",
+      "node": "LANDING_GEAR_Lever_Gear",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -35.0,
+          "value": "gearPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Yoke_1_Rod_helper",
+      "node": "HANDLING_Yoke_1_Rod_helper",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -30.0,
+          "preoffset": -0.5,
+          "value": "pitch"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Yoke_2_Rod_helper",
+      "node": "HANDLING_Yoke_2_Rod_helper",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -30.0,
+          "preoffset": -0.5,
+          "value": "pitch"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_1_2_Brake",
+      "node": "HANDLING_RudderPedals_1_2_Brake",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 20.0,
+          "value": "brakes",
+          "preoffset": 0
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_1_1_Brake",
+      "node": "HANDLING_RudderPedals_1_1_Brake",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 20.0,
+          "value": "brakes",
+          "preoffset": 0
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_1",
+      "node": "HANDLING_RudderPedals_1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 35.0,
+          "preoffset": -0.5,
+          "value": "yaw"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_2",
+      "node": "HANDLING_RudderPedals_2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -30.0,
+          "preoffset": -0.5,
+          "value": "yaw"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Lever_Flaps",
+      "node": "HANDLING_Lever_Flaps",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 46.5,
+          "value": "flapsValue"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_ENGINE_Lever_Throttle_2",
+      "node": "ENGINE_Lever_Throttle_2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -75.0,
+          "value": "throttle"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_ENGINE_Lever_Throttle_1",
+      "node": "ENGINE_Lever_Throttle_1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -75.0,
+          "value": "throttle"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Yoke_2",
+      "node": "HANDLING_Yoke_2",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -180.0,
+          "preoffset": -0.5,
+          "value": "roll"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Yoke_1",
+      "node": "HANDLING_Yoke_1",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Z",
+          "ratio": -180.0,
+          "preoffset": -0.5,
+          "value": "roll"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_Lever_Spoilers",
+      "node": "HANDLING_Lever_Spoilers",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": -55.0,
+          "value": "airbrakesPosition"
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_2_1_Brake",
+      "node": "HANDLING_RudderPedals_2_1_Brake",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 20.0,
+          "value": "brakes",
+          "preoffset": 0
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_HANDLING_RudderPedals_2_2_Brake",
+      "node": "HANDLING_RudderPedals_2_2_Brake",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "ratio": 20.0,
+          "value": "brakes",
+          "preoffset": 0
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_CenterWheel",
+      "node": "CenterWheel",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "maxAngularVRatio",
+          "ratio": 360
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_LeftWheel",
+      "node": "LeftWheel",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "maxAngularVRatio",
+          "ratio": 360
+        }
+      ]
+    },
+    {
+      "name": "JetJetNode_RightWheel",
+      "node": "RightWheel",
+      "parent": "JetJet_ModelRoot",
+      "type": "frame",
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "maxAngularVRatio",
+          "ratio": 360
+        }
+      ]
+    }
+  ],
+  "controlBindings": {
+    "throttle": [
+      "ENGINE_Lever_Throttle_1",
+      "ENGINE_Lever_Throttle_2"
+    ],
+    "pitch": [
+      "LeftElevator",
+      "RightElevator",
+      "HANDLING_Yoke_1_Rod_helper",
+      "HANDLING_Yoke_2_Rod_helper"
+    ],
+    "roll": [
+      "LeftAileron",
+      "RightAileron",
+      "HANDLING_Yoke_1",
+      "HANDLING_Yoke_2"
+    ],
+    "yaw": [
+      "Rudder",
+      "HANDLING_RudderPedals_1",
+      "HANDLING_RudderPedals_2",
+      "CenterLeg",
+      "HANDLING_Wheel_Steering"
+    ],
+    "flaps": [
+      "LeftFlaps1",
+      "LeftFlaps2",
+      "RightFlaps1",
+      "RightFlaps2",
+      "HANDLING_Lever_Flaps"
+    ],
+    "spoilers": [
+      "LeftSpoiler1",
+      "LeftSpoiler2",
+      "LeftSpoiler3",
+      "RightSpoiler1",
+      "RightSpoiler2",
+      "RightSpoiler3",
+      "HANDLING_Lever_Spoilers"
+    ],
+    "gear": [
+      "CenterUpLeg",
+      "LeftUpLeg",
+      "RightUpLeg",
+      "LANDING_GEAR_Lever_Gear"
+    ],
+    "brakes": [
+      "HANDLING_RudderPedals_1_1_Brake",
+      "HANDLING_RudderPedals_1_2_Brake",
+      "HANDLING_RudderPedals_2_1_Brake",
+      "HANDLING_RudderPedals_2_2_Brake"
+    ],
+    "wheels": [
+      "CenterWheel",
+      "LeftWheel",
+      "RightWheel"
+    ]
+  },
+  "clipMappings": {
+    "GEAR_Center": 14,
+    "GEAR_Left": 10,
+    "GEAR_Right": 10,
+    "HANDLING_Elevator": 2,
+    "HANDLING_Aileron_L": 1,
+    "HANDLING_Aileron_R": 1,
+    "HANDLING_Flaps_R": 6,
+    "HANDLING_Spoiler_L3": 1,
+    "HANDLING_Spoiler_R1": 1,
+    "GEAR_Steering": 0,
+    "HANDLING_Rudder": 1,
+    "HANDLING_ElevatorTrim": 2,
+    "HANDLING_Flaps_L": 6,
+    "HANDLING_Spoiler_L1": 1,
+    "HANDLING_Spoiler_R2": 1,
+    "HANDLING_Spoiler_L2": 1,
+    "HANDLING_Spoiler_R3": 1,
+    "LANDING_GEAR_Lever_Gear": 1,
+    "HANDLING_YOKE_Lever_StickForeAft": 2,
+    "HANDLING_RudderPedals_Brake_l": 2,
+    "HANDLING_RudderPedals": 2,
+    "HANDLING_Lever_Flaps": 1,
+    "ENGINE_Lever_Throttle_2": 1,
+    "ENGINE_Lever_Throttle_1": 1,
+    "HANDLING_YOKE_Lever_StickLR": 2,
+    "HANDLING_Lever_Spoilers": 1,
+    "HANDLING_Wheel_Steering": 0,
+    "HANDLING_RudderPedals_Brake_r": 2
+  },
+  "notes": [
+    "Base aircraft 5073 is kept active. Native addParts is called once for the JetJet visual tree.",
+    "A temporary construction root is supplied because GeoFS addParts clears instance.parts at entry.",
+    "After native part construction, the JetJet mount frame is attached to the original aircraft root and the original part map is restored/extended.",
+    "The root GLB is loaded from Hugging Face osaka/jetjet.glb, not GitHub.",
+    "No camera, FOV, aircraft physics, engine, mass, COM, or base control definitions are changed.",
+    "Control surfaces and cockpit controls use GeoFS-native animation values. Mapping remains subject to in-simulator tuning."
+  ],
+  "version": "6.1.0"
+}
