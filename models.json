@@ -1,0 +1,181 @@
+{
+  "baseUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/",
+  "maxModelBytes": 80000,
+  "models": [
+    {
+      "name": "indigo_bus_black",
+      "file": "indigo_bus_black.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_black.glb",
+      "bytes": 78676,
+      "category": "bus",
+      "color": "black"
+    },
+    {
+      "name": "indigo_bus_blue",
+      "file": "indigo_bus_blue.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_blue.glb",
+      "bytes": 77884,
+      "category": "bus",
+      "color": "blue"
+    },
+    {
+      "name": "indigo_bus_green",
+      "file": "indigo_bus_green.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_green.glb",
+      "bytes": 78060,
+      "category": "bus",
+      "color": "green"
+    },
+    {
+      "name": "indigo_bus_orange",
+      "file": "indigo_bus_orange.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_orange.glb",
+      "bytes": 78672,
+      "category": "bus",
+      "color": "orange"
+    },
+    {
+      "name": "indigo_bus_purple",
+      "file": "indigo_bus_purple.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_purple.glb",
+      "bytes": 78196,
+      "category": "bus",
+      "color": "purple"
+    },
+    {
+      "name": "indigo_bus_red",
+      "file": "indigo_bus_red.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_red.glb",
+      "bytes": 78444,
+      "category": "bus",
+      "color": "red"
+    },
+    {
+      "name": "indigo_bus_silver",
+      "file": "indigo_bus_silver.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_silver.glb",
+      "bytes": 78420,
+      "category": "bus",
+      "color": "silver"
+    },
+    {
+      "name": "indigo_bus_white",
+      "file": "indigo_bus_white.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_white.glb",
+      "bytes": 77416,
+      "category": "bus",
+      "color": "white"
+    },
+    {
+      "name": "indigo_bus_yellow",
+      "file": "indigo_bus_yellow.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/indigo_bus_yellow.glb",
+      "bytes": 78468,
+      "category": "bus",
+      "color": "yellow"
+    },
+    {
+      "name": "multiplayer_6",
+      "file": "multiplayer_6.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/multiplayer_6.glb",
+      "bytes": 70532,
+      "category": "vehicle"
+    },
+    {
+      "name": "sag1_black",
+      "file": "sag1_black.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_black.glb",
+      "bytes": 73476,
+      "category": "sag1",
+      "variant": "black"
+    },
+    {
+      "name": "sag1_blue",
+      "file": "sag1_blue.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_blue.glb",
+      "bytes": 73472,
+      "category": "sag1",
+      "variant": "blue"
+    },
+    {
+      "name": "sag1_factory",
+      "file": "sag1_factory.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_factory.glb",
+      "bytes": 73452,
+      "category": "sag1",
+      "variant": "factory"
+    },
+    {
+      "name": "sag1_red",
+      "file": "sag1_red.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_red.glb",
+      "bytes": 73472,
+      "category": "sag1",
+      "variant": "red"
+    },
+    {
+      "name": "sag1_silver",
+      "file": "sag1_silver.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_silver.glb",
+      "bytes": 73468,
+      "category": "sag1",
+      "variant": "silver"
+    },
+    {
+      "name": "sag1_white",
+      "file": "sag1_white.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/sag1_white.glb",
+      "bytes": 73468,
+      "category": "sag1",
+      "variant": "white"
+    },
+    {
+      "name": "xterra2_black",
+      "file": "xterra2_black.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_black.glb",
+      "bytes": 74976,
+      "category": "xterra2",
+      "variant": "black"
+    },
+    {
+      "name": "xterra2_blue",
+      "file": "xterra2_blue.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_blue.glb",
+      "bytes": 74972,
+      "category": "xterra2",
+      "variant": "blue"
+    },
+    {
+      "name": "xterra2_factory",
+      "file": "xterra2_factory.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_factory.glb",
+      "bytes": 74964,
+      "category": "xterra2",
+      "variant": "factory"
+    },
+    {
+      "name": "xterra2_red",
+      "file": "xterra2_red.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_red.glb",
+      "bytes": 74976,
+      "category": "xterra2",
+      "variant": "red"
+    },
+    {
+      "name": "xterra2_silver",
+      "file": "xterra2_silver.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_silver.glb",
+      "bytes": 74972,
+      "category": "xterra2",
+      "variant": "silver"
+    },
+    {
+      "name": "xterra2_white",
+      "file": "xterra2_white.glb",
+      "url": "https://raw.githubusercontent.com/supermanone-boop/model/main/xterra2_white.glb",
+      "bytes": 74968,
+      "category": "xterra2",
+      "variant": "white"
+    }
+  ]
+}
