@@ -139,7 +139,7 @@ function makeWaterAppearance(){
   float rough=0.035,a=rough*rough,a2=a*a,den=NoH*NoH*(a2-1.0)+1.0,D=a2/max(3.14159265*den*den,0.00001),k=pow(rough+1.0,2.0)/8.0;
   float Gv=NoV/(NoV*(1.0-k)+k),Gl=NoL/(NoL*(1.0-k)+k),F=0.0204+0.9796*pow(1.0-VoH,5.0),spec=D*Gv*Gl*F/max(4.0*NoV*max(NoL,0.001),0.001);
   float sky=pow(max(dot(N,normalize(vec3(-0.22,0.42,0.88))),0.0),20.0),rim=pow(1.0-NoV,3.2),sunGlint=pow(max(dot(reflect(-L,N),V),0.0),180.0);
-  m.diffuse=vec3(0.66,0.82,0.91);m.specular=vec3(1.0,1.0,1.0);m.shininess=240.0;
+  m.diffuse=vec3(0.66,0.82,0.91);m.specular=1.0;m.shininess=240.0;
   m.emission=vec3(spec*2.5+sunGlint*1.2)+vec3(0.30,0.52,0.70)*sky*0.22+vec3(0.34,0.49,0.59)*rim*0.26;
   m.alpha=clamp(0.28+F*0.34+spec*0.52+sunGlint*0.24+rim*0.10,0.24,0.94);return m;
  }`;
