@@ -7,7 +7,7 @@ const OPT={maxSurfaceDrops:520,maxIncoming:56,spawnBase:3.2,spawnPerSpeed:.055,p
 const state={model:null,triangles:[],totalArea:0,surfaceDrops:[],incoming:[],impactPool:[],impactTotal:0,surfaceCenter:v3(),surfaceExtent:1,primitive:null,appearance:null,lastFrame:0,physicsAcc:0,lastGeometry:0,lastScan:0,lastRainRead:0,lastImpactPool:0,lastMerge:0,lastPose:null,manualRain:null,rain:0,spawnAcc:0,running:true,error:"",meshCount:0,skipped:0,panel:null,panelInfo:null,framePhysics:null,frameSync:null,pickHandler:null,statsAt:0,env:{speed:0,air:v3(),gravity:v3(0,0,-9.81)}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
-const v3=(x=0,y=0,z=0)=>new C.Cartesian3(x,y,z);
+function v3(x=0,y=0,z=0){return new C.Cartesian3(x,y,z);}
 const add=(a,b)=>C.Cartesian3.add(a,b,new C.Cartesian3());
 const sub=(a,b)=>C.Cartesian3.subtract(a,b,new C.Cartesian3());
 const mul=(a,s)=>C.Cartesian3.multiplyByScalar(a,s,new C.Cartesian3());
