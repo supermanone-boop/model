@@ -26,19 +26,69 @@ function getRootModel(entries){const root=ac.parts?.root||ac.definition?.parts?.
 function componentCount(t){if(typeof t==="number"&&C.AttributeType?.getNumberOfComponents)return C.AttributeType.getNumberOfComponents(t);return ({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT2:4,MAT3:9,MAT4:16})[String(t||"")]||0}
 function dtypeBytes(t){if(t===C.ComponentDatatype.DOUBLE)return 8;if(t===C.ComponentDatatype.FLOAT||t===C.ComponentDatatype.UNSIGNED_INT||t===C.ComponentDatatype.INT)return 4;if(t===C.ComponentDatatype.UNSIGNED_SHORT||t===C.ComponentDatatype.SHORT)return 2;if(t===C.ComponentDatatype.UNSIGNED_BYTE||t===C.ComponentDatatype.BYTE)return 1;return 0}
 function typedFor(t,n){if(t===C.ComponentDatatype.DOUBLE)return new Float64Array(n);if(t===C.ComponentDatatype.FLOAT)return new Float32Array(n);if(t===C.ComponentDatatype.UNSIGNED_SHORT)return new Uint16Array(n);if(t===C.ComponentDatatype.SHORT)return new Int16Array(n);if(t===C.ComponentDatatype.UNSIGNED_BYTE)return new Uint8Array(n);if(t===C.ComponentDatatype.BYTE)return new Int8Array(n);if(t===C.ComponentDatatype.UNSIGNED_INT)return new Uint32Array(n);if(t===C.ComponentDatatype.INT)return new Int32Array(n);return null}
-function rawBuffer(buffer){if(!buffer)return null;const n=buffer.sizeInBytes||buffer._sizeInBytes;if(!(n>0))return null;const out=new Uint8Array(n);if(typeof buffer.getBufferData==="function"){try{const r=buffer.getBufferData(out,0,0,n);if(ArrayBuffer.isView(r))return new Uint8Array(r.buffer,r.byteOffset,r.byteLength);return out}catch(e){}}return null}
+const rawBufferCache=new WeakMap();
+function rawBuffer(buffer){
+ if(!buffer||(typeof buffer!=="object"&&typeof buffer!=="function"))return null;
+ const cached=rawBufferCache.get(buffer);if(cached)return cached;
+ const n=Number(buffer.sizeInBytes??buffer._sizeInBytes);if(!Number.isSafeInteger(n)||n<=0||n>0x7fffffff)return null;
+ if(typeof buffer.getBufferData!=="function")return null;
+ const out=new Uint8Array(n);let bytes;
+ try{const result=buffer.getBufferData(out,0,0,n);if(ArrayBuffer.isView(result))bytes=new Uint8Array(result.buffer,result.byteOffset,result.byteLength);else if(result instanceof ArrayBuffer)bytes=new Uint8Array(result);else bytes=out}catch(e){return null}
+ if(!bytes.byteLength)return null;rawBufferCache.set(buffer,bytes);return bytes;
+}
 function readAttribute(a){
- const components=componentCount(a.type)||3,typed=a.typedArray||a.values||a._typedArray;
- if(typed&&ArrayBuffer.isView(typed)){const count=a.count||Math.floor(typed.length/components),q=a.quantization;if(q&&!q.octEncoded&&components>=3){const range=Number(q.normalizationRange)||65535,qo=q.quantizedVolumeOffset||{},qd=q.quantizedVolumeDimensions||{},decoded=new Float32Array(count*components);for(let i=0;i<count;i++)for(let k=0;k<components;k++){const offset=k===0?Number(qo.x)||0:k===1?Number(qo.y)||0:Number(qo.z)||0,dim=k===0?Number(qd.x)||1:k===1?Number(qd.y)||1:Number(qd.z)||1;decoded[i*components+k]=offset+Number(typed[i*components+k])/range*dim}return {values:decoded,components,count}}return {values:typed,components,count};}
- const ct=a.componentDatatype||a.quantization?.componentDatatype,bpe=dtypeBytes(ct),count=a.count||0;if(!count||!bpe)return null;
- const bytes=rawBuffer(a.buffer);if(!bytes)return null;const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=typedFor(ct,count*components);if(!out)return null;
- for(let i=0;i<count;i++)for(let k=0;k<components;k++){const o=(a.byteOffset||0)+i*(a.byteStride||components*bpe)+k*bpe;let x;
-  if(ct===C.ComponentDatatype.FLOAT)x=dv.getFloat32(o,true);else if(ct===C.ComponentDatatype.DOUBLE)x=dv.getFloat64(o,true);else if(ct===C.ComponentDatatype.UNSIGNED_SHORT)x=dv.getUint16(o,true);else if(ct===C.ComponentDatatype.SHORT)x=dv.getInt16(o,true);else if(ct===C.ComponentDatatype.UNSIGNED_BYTE)x=dv.getUint8(o);else if(ct===C.ComponentDatatype.BYTE)x=dv.getInt8(o);else if(ct===C.ComponentDatatype.UNSIGNED_INT)x=dv.getUint32(o,true);else x=dv.getInt32(o,true);out[i*components+k]=x;
+ const components=componentCount(a.type)||3,typed=a.typedArray||a.values||a._typedArray,q=a.quantization;
+ if(typed&&ArrayBuffer.isView(typed)){
+  if(!Number.isSafeInteger(typed.length)||components<1)return null;
+  const available=Math.floor(typed.length/components),requested=Number(a.count),count=Math.min(available,Number.isSafeInteger(requested)&&requested>0?requested:available);
+  if(!count)return null;
+  const source=typed.length===count*components?typed:typed.subarray(0,count*components);
+  if(q&&!q.octEncoded&&components>=3){
+   const range=Number(q.normalizationRange)||65535,qo=q.quantizedVolumeOffset||{},qd=q.quantizedVolumeDimensions||{},decoded=new Float32Array(count*components);
+   for(let i=0;i<count;i++)for(let k=0;k<components;k++){
+    if(k>=3){decoded[i*components+k]=source[i*components+k];continue}
+    const offset=k===0?Number(qo.x)||0:k===1?Number(qo.y)||0:Number(qo.z)||0,dim=k===0?Number(qd.x)||1:k===1?Number(qd.y)||1:Number(qd.z)||1;
+    decoded[i*components+k]=offset+Number(source[i*components+k])/range*dim;
+   }
+   return {values:decoded,components,count};
+  }
+  return {values:source,components,count};
+ }
+ const ct=a.componentDatatype||q?.componentDatatype,bpe=dtypeBytes(ct),requested=Number(a.count);
+ if(!bpe)return null;
+ const bytes=rawBuffer(a.buffer);if(!bytes)return null;
+ const elementBytes=components*bpe,strideValue=Number(a.byteStride),stride=Number.isFinite(strideValue)&&strideValue>0?Math.floor(strideValue):elementBytes,offsetValue=Number(a.byteOffset),start=Number.isFinite(offsetValue)?Math.floor(offsetValue):0;
+ if(!Number.isSafeInteger(start)||start<0||!Number.isSafeInteger(stride)||stride<elementBytes||start>bytes.byteLength-elementBytes)return null;
+ const available=1+Math.floor((bytes.byteLength-start-elementBytes)/stride),count=Math.min(available,Number.isSafeInteger(requested)&&requested>0?requested:available);
+ if(count<1)return null;
+ const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=typedFor(ct,count*components);if(!out)return null;
+ for(let i=0;i<count;i++)for(let k=0;k<components;k++){
+  const o=start+i*stride+k*bpe;if(o<0||o+bpe>bytes.byteLength)return null;let x;
+  if(ct===C.ComponentDatatype.FLOAT)x=dv.getFloat32(o,true);else if(ct===C.ComponentDatatype.DOUBLE)x=dv.getFloat64(o,true);else if(ct===C.ComponentDatatype.UNSIGNED_SHORT)x=dv.getUint16(o,true);else if(ct===C.ComponentDatatype.SHORT)x=dv.getInt16(o,true);else if(ct===C.ComponentDatatype.UNSIGNED_BYTE)x=dv.getUint8(o);else if(ct===C.ComponentDatatype.BYTE)x=dv.getInt8(o);else if(ct===C.ComponentDatatype.UNSIGNED_INT)x=dv.getUint32(o,true);else if(ct===C.ComponentDatatype.INT)x=dv.getInt32(o,true);else return null;
+  out[i*components+k]=x;
  }
  return {values:out,components,count};
 }
 function attrBySemantic(attrs,key){if(Array.isArray(attrs))return attrs.find(a=>String(a.semantic||a.name||"").toUpperCase()===key);for(const [k,v] of Object.entries(attrs||{}))if(k.toUpperCase()===key||String(v?.semantic||v?.name||"").toUpperCase()===key)return v;return null}
-function readIndices(idx,count){if(!idx)return null;const t=idx.typedArray||idx.values;if(ArrayBuffer.isView(t))return t;const ct=idx.indexDatatype,bpe=ct===C.IndexDatatype.UNSIGNED_BYTE?1:ct===C.IndexDatatype.UNSIGNED_SHORT?2:ct===C.IndexDatatype.UNSIGNED_INT?4:0;if(!bpe)return null;const n=idx.count||Math.floor((idx.buffer?.sizeInBytes||idx.buffer?._sizeInBytes||0)/bpe),bytes=rawBuffer(idx.buffer);if(!bytes||!n)return null;const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=typedFor(ct,n);for(let i=0;i<n;i++)out[i]=bpe===1?dv.getUint8(i):bpe===2?dv.getUint16(i*2,true):dv.getUint32(i*4,true);return out}
+function readIndices(idx,count){
+ if(!idx)return null;
+ const typed=idx.typedArray||idx.values;
+ if(ArrayBuffer.isView(typed)){
+  if(!Number.isSafeInteger(typed.length))return null;
+  const requested=Number(idx.count),n=Math.min(typed.length,Number.isSafeInteger(requested)&&requested>0?requested:typed.length);
+  return n?typed.subarray(0,n):null;
+ }
+ const ct=idx.indexDatatype??idx.componentDatatype,bpe=ct===C.IndexDatatype.UNSIGNED_BYTE?1:ct===C.IndexDatatype.UNSIGNED_SHORT?2:ct===C.IndexDatatype.UNSIGNED_INT?4:0;
+ if(!bpe)return null;
+ const bytes=rawBuffer(idx.buffer);if(!bytes)return null;
+ const offsetValue=Number(idx.byteOffset),start=Number.isFinite(offsetValue)?Math.floor(offsetValue):0,strideValue=Number(idx.byteStride),stride=Number.isFinite(strideValue)&&strideValue>0?Math.floor(strideValue):bpe;
+ if(!Number.isSafeInteger(start)||start<0||!Number.isSafeInteger(stride)||stride<bpe||start>bytes.byteLength-bpe)return null;
+ const available=1+Math.floor((bytes.byteLength-start-bpe)/stride),requested=Number(idx.count),n=Math.min(available,Number.isSafeInteger(requested)&&requested>0?requested:available);
+ if(!n)return null;
+ const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=typedFor(ct,n);if(!out)return null;
+ for(let i=0;i<n;i++){const o=start+i*stride;if(o<0||o+bpe>bytes.byteLength)return null;out[i]=bpe===1?dv.getUint8(o):bpe===2?dv.getUint16(o,true):dv.getUint32(o,true)}
+ return out;
+}
 function trianglesForMode(src,mode){if(mode===C.PrimitiveType.TRIANGLES)return src;if(mode===C.PrimitiveType.TRIANGLE_STRIP){const a=[];for(let i=2;i<src.length;i++)(i&1)?a.push(src[i-1],src[i-2],src[i]):a.push(src[i-2],src[i-1],src[i]);return a}if(mode===C.PrimitiveType.TRIANGLE_FAN){const a=[];for(let i=2;i<src.length;i++)a.push(src[0],src[i-1],src[i]);return a}return []}
 function vecAt(values,components,i){return V3(Number(values[i*components]),Number(values[i*components+1]),Number(values[i*components+2]))}
 function labelGlass(partName,node,p){const m=p?.material||{},text=[partName,node?._name,node?.name,node?._nodeName,m?.name,m?.alphaMode,m?.translucent].filter(Boolean).join(" ").toLowerCase();const factor=m.baseColorFactor||m.pbrMetallicRoughness?.baseColorFactor||m._baseColorFactor;const alpha=Array.isArray(factor)?Number(factor[3]??1):Number(factor?.w??1);return /(glass|window|windshield|windscreen|canopy|cockpit.?glass|glazing|visor)/.test(text)||String(m.alphaMode||"").toUpperCase()==="BLEND"||m.translucent===true||alpha<.99||Number(m.transmissionFactor)>0}
@@ -52,8 +102,8 @@ function buildSurface(){
  for(const [partName,part] of entries){if(isInternalPart(partName))continue;const model=partModel(part);if(!model||seenModels.has(model)||model.isDestroyed?.()||!model._sceneGraph?._runtimeNodes)continue;seenModels.add(model);partId++;
   const modelMatrix=matOf(model.modelMatrix)||C.Matrix4.clone(C.Matrix4.IDENTITY,new C.Matrix4()),partToRoot=C.Matrix4.multiply(rootInv,modelMatrix,new C.Matrix4());
   for(const node of model._sceneGraph._runtimeNodes||[]){if(!node||node.show===false||isInternalPart(node._name||node.name||node._nodeName||""))continue;const nodeTransform=matOf(node.transformToRoot)||matOf(node.computedTransform)||matOf(node.computedMatrix)||C.Matrix4.clone(C.Matrix4.IDENTITY,new C.Matrix4()),nodeToRoot=C.Matrix4.multiply(partToRoot,nodeTransform,new C.Matrix4());
-   for(const rp of node.runtimePrimitives||[]){if(tris.length>=OPT.maxSurfaceTriangles)break;const p=rp.primitive||rp;if(![C.PrimitiveType.TRIANGLES,C.PrimitiveType.TRIANGLE_STRIP,C.PrimitiveType.TRIANGLE_FAN].includes(p.primitiveType))continue;const attr=attrBySemantic(p.attributes,"POSITION");if(!attr){skipped++;continue}const data=readAttribute(attr);if(!data){skipped++;continue}const idata=readIndices(p.indices,data.count),raw=idata||Array.from({length:data.count},(_,i)=>i),idx=trianglesForMode(raw,p.primitiveType);if(!idx.length){skipped++;continue}const glass=labelGlass(partName,node,p),pid=++primId,faceCount=Math.floor(idx.length/3),remaining=Math.max(1,Math.min(OPT.maxSurfacePerPrimitive,OPT.maxSurfaceTriangles-tris.length)),step=Math.max(1,Math.ceil(faceCount/remaining));
-    for(let f=0;f<faceCount;f+=step){const q=f*3,ia=idx[q],ib=idx[q+1],ic=idx[q+2];if(ia>=data.count||ib>=data.count||ic>=data.count)continue;const a=vecAt(data.values,data.components,ia),b=vecAt(data.values,data.components,ib),c=vecAt(data.values,data.components,ic),wa=transPoint(nodeToRoot,a),wb=transPoint(nodeToRoot,b),wc=transPoint(nodeToRoot,c),area=triangleArea(wa,wb,wc);if(!(area>1e-9&&Number.isFinite(area)))continue;const t={partName,model,node,nodeToRoot,partToRoot,primitive:p,ia,ib,ic,pid,glass,area,cum:0,neighbors:[null,null,null],localA:a,localB:b,localC:c};tris.push(t);connectEdge(edgeMap,t,pid,ib,ic,0);connectEdge(edgeMap,t,pid,ic,ia,1);connectEdge(edgeMap,t,pid,ia,ib,2);}
+   for(const rp of node.runtimePrimitives||[]){if(tris.length>=OPT.maxSurfaceTriangles)break;const p=rp.primitive||rp;if(![C.PrimitiveType.TRIANGLES,C.PrimitiveType.TRIANGLE_STRIP,C.PrimitiveType.TRIANGLE_FAN].includes(p.primitiveType))continue;const attr=attrBySemantic(p.attributes,"POSITION");if(!attr){skipped++;continue}let data,idata;try{data=readAttribute(attr);if(data)idata=readIndices(p.indices,data.count)}catch(e){skipped++;continue}if(!data){skipped++;continue}const raw=idata||Array.from({length:data.count},(_,i)=>i),idx=trianglesForMode(raw,p.primitiveType);if(!idx.length){skipped++;continue}const glass=labelGlass(partName,node,p),pid=++primId,faceCount=Math.floor(idx.length/3),remaining=Math.max(1,Math.min(OPT.maxSurfacePerPrimitive,OPT.maxSurfaceTriangles-tris.length)),step=Math.max(1,Math.ceil(faceCount/remaining));
+    for(let f=0;f<faceCount;f+=step){const q=f*3,ia=Number(idx[q]),ib=Number(idx[q+1]),ic=Number(idx[q+2]);if(!Number.isSafeInteger(ia)||!Number.isSafeInteger(ib)||!Number.isSafeInteger(ic)||ia<0||ib<0||ic<0||ia>=data.count||ib>=data.count||ic>=data.count){skipped++;continue}const a=vecAt(data.values,data.components,ia),b=vecAt(data.values,data.components,ib),c=vecAt(data.values,data.components,ic);if(!validVec(a)||!validVec(b)||!validVec(c)){skipped++;continue}const wa=transPoint(nodeToRoot,a),wb=transPoint(nodeToRoot,b),wc=transPoint(nodeToRoot,c),area=triangleArea(wa,wb,wc);if(!(area>1e-9&&Number.isFinite(area))){skipped++;continue}const t={partName,model,node,nodeToRoot,partToRoot,primitive:p,ia,ib,ic,pid,glass,area,cum:0,neighbors:[null,null,null],localA:a,localB:b,localC:c};tris.push(t);connectEdge(edgeMap,t,pid,ib,ic,0);connectEdge(edgeMap,t,pid,ic,ia,1);connectEdge(edgeMap,t,pid,ia,ib,2);}
    }
   }
  }
@@ -141,7 +191,7 @@ function stepPhysics(dt,now){const raining=readNativeWeather();readEnvironment(n
  for(let i=0;i<state.drops.length;i++){const d=state.drops[i];if(!d?.active)continue;if(!stepDrop(d,dt,frame,env)){d.active=false;state.active--;state.freeSlots.push(i)}}
  if(now-state.lastMerge>OPT.mergeInterval*1000){mergeDrops();state.lastMerge=now}updateDropParts(frame,env);if(S.requestRender)S.requestRender()}
 function tick(scene,time){if(!state.running||!state.rootModel)return;if(G.aircraft?.instance!==ac){state.error="機体が変更されました。新しい機体で再起動してください";api.destroy();return;}const now=performance.now(),dt=state.lastFrameTime?clamp((now-state.lastFrameTime)/1000,.001,OPT.physicsMaxDt):1/60;state.lastFrameTime=now;try{stepPhysics(dt,now);if(now-state.lastStats>700){state.status="GeoFS雨="+(state.rain?"ON":"OFF")+" / drops="+state.active+" / glass="+state.glassTriangles.length+" / models="+state.loadedParts+"/"+state.dropParts.length+" / ready="+state.readyModels;state.lastStats=now}}catch(e){state.error=e.message;console.error("[GeoFS Aircraft Water] frame",e)}}
-function status(){return {version:C.VERSION,target:"GeoFS 4.0 Beta",rainSource:"GeoFS native weather.definition only",rain:!!state.rain,rainType:state.nativeRainType||window.weather?.definition?.precipitationType||"none",rainAmount:state.rainAmount,nativeDefinitionAvailable:!!window.weather?.definition,aircraftSpeed:state.aircraftSpeed,windSpeed:state.windSpeed,airDensity:state.airDensity,triangles:state.meshCount,glassTriangles:state.glassTriangles.length,partsAttached:state.partsAttached,partsAttachFailed:state.partsAttachFailed,displayEnabled:state.displayEnabled,independentDropModels:state.dropParts.length,loadedDropParts:state.loadedParts,readyModels:state.readyModels,activeDrops:state.active,maxDrops:OPT.slots,perFramePartUpdates:state.object3dTransformCount,status:state.status,error:state.error,transformError:state.lastTransformError}}
+function status(){return {scriptVersion:"4.1.0-buffer-safe",cesiumVersion:C.VERSION,target:"GeoFS 4.0 Beta",rainSource:"GeoFS native weather.definition only",rain:!!state.rain,rainType:state.nativeRainType||window.weather?.definition?.precipitationType||"none",rainAmount:state.rainAmount,nativeDefinitionAvailable:!!window.weather?.definition,aircraftSpeed:state.aircraftSpeed,windSpeed:state.windSpeed,airDensity:state.airDensity,triangles:state.meshCount,glassTriangles:state.glassTriangles.length,partsAttached:state.partsAttached,partsAttachFailed:state.partsAttachFailed,displayEnabled:state.displayEnabled,independentDropModels:state.dropParts.length,loadedDropParts:state.loadedParts,readyModels:state.readyModels,activeDrops:state.active,maxDrops:OPT.slots,perFramePartUpdates:state.object3dTransformCount,status:state.status,error:state.error,transformError:state.lastTransformError}}
 const api={status,retryParts(){state.partsAttachFailed=false;state.error="";attachDropParts()},show(){state.displayEnabled=true},hide(){state.displayEnabled=false;for(const slot of state.dropParts)if(slot.object3d){slot.object3d.setVisibility?.(false);slot.object3d.visible=false;slot.visible=false}},destroy(){state.running=false;if(state.removeFrame){try{state.removeFrame()}catch(e){}state.removeFrame=null}if(state.loadTimer){clearInterval(state.loadTimer);state.loadTimer=0}for(const slot of state.dropParts){try{slot.object3d?.destroy?.()}catch(e){}try{delete ac.parts?.[slot.name]}catch(e){}}if(state.definitionParts){for(const def of state.partDefinitions){const i=state.definitionParts.indexOf(def);if(i>=0)state.definitionParts.splice(i,1)}}for(const url of state.blobUrls)try{URL.revokeObjectURL(url)}catch(e){}state.blobUrls.length=0;if(window.__geofsAircraftWater===api)delete window.__geofsAircraftWater;console.info("[GeoFS Aircraft Water] individual droplet models removed")}};
 window.__geofsAircraftWater=api;
 try{const surface=buildSurface();state.drops=new Array(OPT.slots);state.freeSlots=Array.from({length:OPT.slots},(_,i)=>OPT.slots-1-i);state.status=`機体表面 ${surface.triangles}面取得 / GeoFS標準雨待ち`;console.info("[GeoFS Aircraft Water] aircraft surface",surface);state.rain=readNativeWeather()?1:0;if(state.rain){readEnvironment(performance.now());updateTriangleTransforms(0);rebuildImpactDistributions(0);attachDropParts();seedDrops(state.rainAmount)}state.removeFrame=S.preUpdate.addEventListener(tick)}catch(e){state.error=e.message;state.status="初期化失敗";console.error("[GeoFS Aircraft Water]",e);throw e}
