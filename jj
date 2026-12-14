@@ -5,10 +5,10 @@ const C=window.Cesium,g=window.geofs;
 function wait(){return new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(g?.api?.viewer&&C){clearInterval(t);resolve();}else if(++n>=120){clearInterval(t);reject(Error("GeoFS initialization timeout"));}},500);});}
 await wait();
 const viewer=g.api.viewer,scene=viewer.scene;
-const HF="https://huggingface.co/supermanone-boop/ITAMI/resolve/main/";
+const HF="https://huggingface.co/atmosphereatmosphere/ITAMI/resolve/main/";
 const GH="https://raw.githubusercontent.com/supermanone-boop/model/main/";
-const KH="https://huggingface.co/supermanone-boop/kobe/resolve/main/";
-const OH="https://huggingface.co/supermanone-boop/osaka/resolve/main/";
+const KH="https://huggingface.co/atmosphereatmosphere/kobe/resolve/main/";
+const OH="https://huggingface.co/atmosphereatmosphere/oo/resolve/main/";
 const RADIUS=10000,REFLECTION=.15,HIGHLIGHT=.08;
 const configs=[
 {name:"KADO1",url:HF+"kado_01.glb",lon:135.442825,lat:34.788936,height:8.888973662526322,scale:9.9,rx:0,ry:0,rz:-135,light:1.565},
