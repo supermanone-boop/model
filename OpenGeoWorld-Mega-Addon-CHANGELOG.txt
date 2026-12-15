@@ -1,0 +1,5 @@
+OpenGeoWorld Mega Add-on 1.3.1
+- GitHub modelリポジトリ直下へ全ファイルを直接置くフラット構成に変更。
+- Userscriptのランタイム参照先をリポジトリrootに変更。
+- ランタイムファイル名にOGW-Mega-接頭辞を付け、既存ファイルとの名前衝突を回避。
+- Tampermonkeyの更新URLをroot配置に変更。

@@ -1,0 +1,10 @@
+OpenGeoWorld Mega Add-on 1.3.1 — インストール
+
+1. このZIPを展開します。
+2. 展開した全ファイルを supermanone-boop/model リポジトリのトップ（root）へ直接アップロードします。フォルダは作りません。
+3. Tampermonkeyをブラウザへインストールします。
+4. 次のURLを開き、Userscriptを登録します。
+https://raw.githubusercontent.com/supermanone-boop/model/main/OpenGeoWorld-Mega-Addon.user.js
+5. OpenGeoWorldを開き直します。
+
+ランタイムのJSファイルもすべてmodelのrootに配置してください。Userscriptは同じ階層のOGW-Mega-*.jsを直接取得します。
