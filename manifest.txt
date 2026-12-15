@@ -1,0 +1,4 @@
+OpenGeoWorld Mega Add-on v1.0.0
+Modified replacement modules: app.js, data.js, facades.js, mesh.js, export.js
+Unmodified reference copy: maplibre-gl.js
+Original project companion modules not included in user uploads: vectortiles.js, nature.js, roads.js, roofs.js, geo.js, basemap.js, place-store.js, version.js, HTML/CSS, assets/facades, world app.
