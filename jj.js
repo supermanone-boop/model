@@ -1,4 +1,3 @@
-
 "use strict";
 (async()=>{
 const C=window.Cesium,g=window.geofs;
@@ -36,7 +35,10 @@ const configs=[
 {name:"matyy",url:OH+"matyy.glb",lon:137.92438038968027,lat:36.157946766019656,east:268,north:1236,height:2,scale:64.05,rz:85,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
 {name:"matt",url:OH+"matt.glb",lon:137.92438038968027,lat:36.157946766019656,east:141,north:715,height:0,scale:5.5,rz:-100,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
 {name:"tokj",url:OH+"tokj.glb",lon:134.6224291157218,lat:34.12982436368025,east:-2320,north:210,height:0,scale:10,rz:12,rx:0,ry:0,light:1,diffuse:2,specular:2,sampleTerrain:true},
-{name:"tokt",url:OH+"tokt.glb",lon:134.6224291157218,lat:34.12982436368025,east:-412,north:514,height:0,scale:5,rz:12,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true}
+{name:"tokt",url:OH+"tokt.glb",lon:134.6224291157218,lat:34.12982436368025,east:-412,north:514,height:0,scale:5,rz:12,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
+{name:"shiav",url:OH+"shiav.glb",lon:135.3577703953082,lat:33.66923922122424,east:147,north:-428,height:0,scale:1,rz:145,rx:0,ry:0,light:0.8,diffuse:2,specular:2,sampleTerrain:true},
+{name:"shi",url:OH+"shi.glb",lon:135.3577703953082,lat:33.66923922122424,east:260,north:-782,height:0,scale:1,rz:141,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
+{name:"shia",url:OH+"shia.glb",lon:135.3577703953082,lat:33.66923922122424,east:-185,north:300,height:2,scale:1,rz:50.5,rx:0,ry:0,light:0.8,diffuse:2,specular:2,sampleTerrain:true}
 ];
 
 window.__airportModels?.destroy?.();
