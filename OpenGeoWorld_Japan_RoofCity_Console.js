@@ -30,7 +30,6 @@
   const originalJson = Response.prototype.json;
   const originalRadius = { min: radiusInput.min, max: radiusInput.max, step: radiusInput.step, value: radiusInput.value };
   const originalModelDescriptor = Object.getOwnPropertyDescriptor(state, 'model');
-  const originalExportSrc = state.exportSrc;
   const osmRecords = [];
   const osmRecordIds = new Set();
   const markers = [];
@@ -38,9 +37,10 @@
   const polygonRedo = [];
   const generatedMeshes = [];
   const generatedTextures = [];
+  const generatedMaterials = [];
   const modelMutations = [];
   const hiddenMutations = [];
-  const counters = { roofMeshes: 0, roofBuildings: 0, sampledBuildings: 0, dirtyRoofs: 0, polygonClippedMeshes: 0, osmPolygonRequests: 0 };
+  const counters = { roofMeshes: 0, roofBuildings: 0, sampledBuildings: 0, dirtyRoofs: 0, wallMeshes: 0, wallBuildings: 0, wallTriangles: 0, polygonClippedMeshes: 0, osmPolygonRequests: 0 };
   let active = true;
   let panel = null;
   let polygonMode = false;
@@ -52,9 +52,11 @@
   let modelHooked = false;
   let processing = false;
   let brightness = 0.075;
-  let dirtChance = 0.18;
   let patternStrength = 0.72;
+  let wallResolution = 256;
   let lastRoofInfo = null;
+  let lastWallInfo = null;
+  let launcher = null;
   let lastCityMatches = [];
 
   const WALL_PALETTE = [
@@ -557,42 +559,13 @@
         ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(x+2,y+2,cw-4,Math.max(1,rh*.08));
       }
     }else{
-      // Flat roof: waterproofing membrane, expansion joints, gravel, drains and patched areas.
+      // Flat roof: clean waterproofing membrane with restrained expansion joints; no stain or speckle layer.
       for(let x=0;x<=S;x+=clamp(S/(Math.max(2,Math.round(extentW/8))),35,120)){
         ctx.strokeStyle='rgba(25,31,34,.20)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,S);ctx.stroke();
       }
       for(let y=0;y<=S;y+=clamp(S/(Math.max(2,Math.round(extentH/8))),35,120)){
         ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(S,y);ctx.stroke();
       }
-      for(let i=0;i<24;i++){
-        const x=rand()*S,y=rand()*S,w=Math.min(S*.18,12+rand()*45),h=Math.min(S*.12,8+rand()*30);
-        ctx.fillStyle=i%3?'rgba(45,49,48,.10)':'rgba(235,235,226,.16)';ctx.fillRect(x,y,w,h);
-      }
-      for(let i=0;i<4;i++){
-        const x=rand()*Math.max(1,S-32)+16,y=rand()*Math.max(1,S-32)+16;
-        ctx.fillStyle='rgba(55,64,67,.30)';ctx.beginPath();ctx.arc(x,y,4+rand()*3,0,Math.PI*2);ctx.fill();
-        ctx.strokeStyle='rgba(245,245,238,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,7+rand()*2,0,Math.PI*2);ctx.stroke();
-      }
-    }
-    // Occasional real-world weathering: dust, faint algae, runoff streaks and patch repairs.
-    if(rand()<dirtChance){
-      counters.dirtyRoofs++;
-      const stains=2+Math.floor(rand()*7);
-      for(let i=0;i<stains;i++){
-        const x=rand()*S,y=rand()*S,rx=8+rand()*42,ry=4+rand()*24;
-        ctx.save();ctx.translate(x,y);ctx.rotate(rand()*Math.PI);
-        ctx.fillStyle=`rgba(${Math.round(b[0]*.36)},${Math.round(b[1]*.34)},${Math.round(b[2]*.30)},${.035+rand()*.10})`;
-        ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();
-      }
-      for(let i=0;i<2+Math.floor(rand()*3);i++){
-        const x=rand()*S,y=rand()*S;ctx.strokeStyle=`rgba(35,38,37,${.04+rand()*.08})`;ctx.lineWidth=1+rand()*2;
-        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rand()-.5)*10,y+18+rand()*60);ctx.stroke();
-      }
-    }
-    // Fine grain keeps large low-slope roofs from looking like a single flat swatch.
-    for(let i=0;i<700;i++){
-      const v=rand()>.5?255:20;ctx.fillStyle=`rgba(${v},${v},${v},${(.008+rand()*.022)*(0.35+patternStrength)})`;
-      ctx.fillRect(rand()*S,rand()*S,1+rand()*2,1+rand()*2);
     }
     return canvas;
   }
@@ -660,7 +633,7 @@
     }
 
     const MAX_RETEXTURED_BUILDINGS=6000;
-    const MAX_ATLAS_SIZE=2048,CELL_SIZE=64,PAD=2,INNER=CELL_SIZE-PAD*2,PAGE_CAPACITY=(MAX_ATLAS_SIZE/CELL_SIZE)**2;
+    const MAX_ATLAS_SIZE=2048,CELL_SIZE=(effectiveSourceRes<=.25&&buckets.size<=64)?256:(effectiveSourceRes<=.45&&buckets.size<=600)?128:64,PAD=2,INNER=CELL_SIZE-PAD*2,PAGE_CAPACITY=(MAX_ATLAS_SIZE/CELL_SIZE)**2;
     const nextPow2=n=>2**Math.ceil(Math.log2(Math.max(1,n)));
     const atlasDimensions=count=>{const columns=Math.min(MAX_ATLAS_SIZE/CELL_SIZE,nextPow2(Math.ceil(Math.sqrt(count))));const rows=nextPow2(Math.ceil(count/columns));return {columns,rows,width:columns*CELL_SIZE,height:rows*CELL_SIZE};};
     const pageGroups=new Map(),roofTypesByBuilding={},roofBuildingDetails=[],fallbackCountBefore=Array.from(fallbackByObject.values()).reduce((n,a)=>n+a.length,0);
@@ -682,7 +655,7 @@
       let minX=Infinity,maxX=-Infinity,minN=Infinity,maxN=-Infinity;
       for(const tri of entry.triangles)for(const v of tri){minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minN=Math.min(minN,v.n);maxN=Math.max(maxN,v.n);}
       const w=Math.max(1,maxX-minX),h=Math.max(1,maxN-minN),seed=hash(`${id}|${meta.style}|${meta.roofShape}|${center.join(',')}`);
-      const dirtBefore=counters.dirtyRoofs,canvas=createRoofCanvas(brighter,roofType,seed,w,h,CELL_SIZE),isDirty=counters.dirtyRoofs>dirtBefore;
+      const canvas=createRoofCanvas(brighter,roofType,seed,w,h,CELL_SIZE),isDirty=false;
       if(!pageGroups.has(roofType))pageGroups.set(roofType,[]);
       const pageList=pageGroups.get(roofType);
       let page=pageList[pageList.length-1];
@@ -729,7 +702,7 @@
         if(!tex)continue;tex.wrapS=MATERIAL_CONST.clamp;tex.wrapT=MATERIAL_CONST.clamp;
         const Material=roofObjects[0].material.constructor;
         const material=new Material({map:tex,color:0xffffff,roughness:roofType==='metal'?.58:roofType==='kawara'?.88:.94,metalness:roofType==='metal'?.22:0});
-        material.name=`ogw-japan-roof-atlas-${roofType}-${pageIndex}`;
+        material.name=`ogw-japan-roof-atlas-${roofType}-${pageIndex}`;generatedMaterials.push(material);
         material.userData={...(material.userData||{}),ogwJapanRoofAtlas:{roofType,buildings:page.entries.length,atlasSize:[ATLAS_W,ATLAS_H],tileSize:CELL_SIZE}};
         const mesh=new roofObjects[0].constructor(geometry,material);mesh.name='roofs';
         mesh.userData={ogwJapanRoofAtlas:{roofType,buildings:page.entries.length,atlasSize:[ATLAS_W,ATLAS_H],atlasColumns:dims.columns,atlasRows:dims.rows,tileSize:CELL_SIZE,buildingIds:page.entries.map(e=>e.id)}};
@@ -753,8 +726,294 @@
     for(const m of replacementMeshes)model.add(m);
     counters.roofMeshes=roofObjects.length;counters.roofBuildings=converted;counters.sampledBuildings=sampled;
     lastRoofInfo={converted,sampled,fallbackFaces:Array.from(fallbackByObject.values()).reduce((n,a)=>n+a.length,0),initialFallbackFaces:fallbackCountBefore,skippedForBudget,atlasMeshes:replacementMeshes.length,atlasTileSize:CELL_SIZE,atlasPages:atlasPageInfo,meanSource:'terrain orthophoto; footprint interior pixels',imagery:ortho.image.label||ortho.texture?.image?.label||'selected aerial imagery',imageSize:`${sampleW}x${sampleH}`,sourceResolution_m_per_px:nativeSourceRes||null,effectiveRasterResolution_m_per_px:effectiveSourceRes,textureResolution_m_per_px:textureResolution,zoom:ortho.image.zoom??null};
-    model.userData.ogwJapanRoofs={...lastRoofInfo,dirtChance,brightness,patternStrength,wallSurveyPeople:WALL_SAMPLE_SIZE,roofMaterials:roofTypesByBuilding,roofBuildingDetails};
+    model.userData.ogwJapanRoofs={...lastRoofInfo,weathering:0,brightness,patternStrength,wallSurveyPeople:WALL_SAMPLE_SIZE,roofMaterials:roofTypesByBuilding,roofBuildingDetails};
     status(`屋根生成 ${converted}棟・${replacementMeshes.length}アトラス/残置Mesh・実効 ${effectiveSourceRes.toFixed(2)} m/px${skippedForBudget?`・上限により${skippedForBudget}棟は元画像`:''}`);
+  }
+
+  // --- Japanese exterior walls: exact 485-sample quotas, neutral siding/plaster/concrete and PBR maps ---
+  const wallPaletteQuotas=(total)=>{
+    const exact=WALL_PALETTE.map(x=>total*x.count/WALL_SAMPLE_SIZE),q=exact.map(Math.floor);
+    let rest=total-q.reduce((a,b)=>a+b,0);
+    const order=exact.map((v,i)=>({i,r:v-q[i]})).sort((a,b)=>b.r-a.r||a.i-b.i);
+    for(let i=0;i<rest;i++)q[order[i%order.length].i]++;
+    return q;
+  };
+  function clipWallUV(poly,axis,bound,keepGreater){
+    if(!poly.length)return [];
+    const out=[],eps=1e-8;
+    const dist=p=>keepGreater?p[axis]-bound:bound-p[axis];
+    const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,n:a.n+(b.n-a.n)*t,u:a.u+(b.u-a.u)*t,v:a.v+(b.v-a.v)*t});
+    let prev=poly[poly.length-1],dp=dist(prev),pin=dp>=-eps;
+    for(const cur of poly){
+      const dc=dist(cur),cin=dc>=-eps;
+      if(cin!==pin){const t=dp/(dp-dc||1);out.push(mix(prev,cur,clamp(t,0,1)));}
+      if(cin)out.push(cur);
+      prev=cur;dp=dc;pin=cin;
+    }
+    return out;
+  }
+  function forEachWallTileTriangle(verts,callback){
+    const us=verts.map(v=>v.u),vs=verts.map(v=>v.v),eps=1e-7;
+    const u0=Math.floor(Math.min(...us)+eps),u1=Math.floor(Math.max(...us)-eps);
+    const v0=Math.floor(Math.min(...vs)+eps),v1=Math.floor(Math.max(...vs)-eps);
+    if(u1<u0||v1<v0)return true;
+    const cells=(u1-u0+1)*(v1-v0+1);
+    if(cells>4096)return false;
+    for(let cu=u0;cu<=u1;cu++)for(let cv=v0;cv<=v1;cv++){
+      let poly=clipWallUV(verts,'u',cu,true);poly=clipWallUV(poly,'u',cu+1,false);
+      poly=clipWallUV(poly,'v',cv,true);poly=clipWallUV(poly,'v',cv+1,false);
+      if(poly.length<3)continue;
+      for(let i=1;i<poly.length-1;i++)callback(poly[0],poly[i],poly[i+1],cu,cv);
+    }
+    return true;
+  }
+  function wallRingDistance(x,y,pts){
+    let best=Infinity;
+    for(let i=0;i<pts.length;i++){
+      const a=pts[i],b=pts[(i+1)%pts.length],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1;
+      const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/l,0,1);
+      best=Math.min(best,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t));
+    }
+    return best;
+  }
+  function buildWallBuildingIndex(records,cell=160){
+    const grid=new Map();
+    for(const b of records){
+      for(let x=Math.floor((b.box[0]-5)/cell);x<=Math.floor((b.box[2]+5)/cell);x++)
+        for(let y=Math.floor((b.box[1]-5)/cell);y<=Math.floor((b.box[3]+5)/cell);y++){
+          const k=`${x},${y}`;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(b);
+        }
+    }
+    return {grid,cell};
+  }
+  function findWallBuilding(x,n,yWorld,index){
+    const c=index.cell,bucket=index.grid.get(`${Math.floor(x/c)},${Math.floor(n/c)}`)||[];
+    let best=null,bestScore=Infinity;
+    for(const b of bucket){
+      if(x<b.box[0]-5||x>b.box[2]+5||n<b.box[1]-5||n>b.box[3]+5)continue;
+      const dOuter=wallRingDistance(x,n,b.ring);
+      let d=dOuter;
+      for(const h of b.holes||[])d=Math.min(d,wallRingDistance(x,n,h));
+      if(d>3.5)continue;
+      const ground=Number(b.source.ground)||0,minH=Number(b.source.minHeight)||0,height=Number(b.source.height)||8,rise=Number(b.source.roofRise)||0;
+      const low=ground+minH-(minH?0:1)-1.0,high=ground+minH+height+rise+2.0;
+      if(yWorld<low||yWorld>high)continue;
+      const middle=ground+minH+height*.5;
+      const score=d*3+Math.abs(yWorld-middle)*.055+b.area*1e-8;
+      if(score<bestScore){bestScore=score;best=b;}
+    }
+    return best;
+  }
+  function wallCanUseSurveyColour(record,tags){
+    const src=record.source||{},style=String(src.style|| (src.house?'house':'render')).toLowerCase();
+    if(src.heritage||style==='modern'||style==='industrial'||style==='brick'||style==='stone')return false;
+    const usage=String(src.usage||'').toLowerCase();
+    if(/warehouse|hangar|industrial|factory|greenhouse|silo|farm building/.test(usage))return false;
+    const mat=`${tags['building:material']||''} ${tags['building:facade:material']||''} ${tags['facade:material']||''} ${tags['wall:material']||''} ${tags.material||''}`.toLowerCase();
+    if(/brick|stone|granite|marble|limestone|sandstone|wood|timber|glass|metal|steel|aluminium|aluminum|copper|zinc/.test(mat))return false;
+    if(tags['building:colour']||tags['building:color']||tags['building:facade:colour']||tags['building:facade:color']||tags['facade:colour']||tags['wall:colour']||tags['wall:color']||tags['colour'])return false;
+    return ['house','render','concrete','stone','brick',''].includes(style);
+  }
+  function wallPatternFor(record,seed){
+    const style=String(record.source?.style||'').toLowerCase(),r=rng(seed)();
+    if(style==='house')return r<.78?'siding':'stucco';
+    if(style==='concrete')return 'panel';
+    if(style==='stone')return r<.72?'stucco':'panel';
+    return r<.42?'stucco':r<.78?'siding':'apartment';
+  }
+  function wallHexRgb(hex){const h=String(hex||'#ffffff').replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0);}
+  function wallRgbHex(rgb){return '#'+rgb.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');}
+  function wallShade(hex,amount){return wallRgbHex(wallHexRgb(hex).map(v=>v+(amount>=0?(255-v)*amount:v*amount)));}
+  function makeWallCanvas(size){const c=document.createElement('canvas');c.width=c.height=size;return c;}
+  function paintWallWindow(ctx,roughCtx,metalCtx,normalCtx,x,y,w,h,variant){
+    const frame=variant?'#c4c9ca':'#d0d3d2';
+    ctx.fillStyle='rgba(25,31,34,.18)';ctx.fillRect(x-7,y-6,w+14,h+14);
+    ctx.fillStyle='#777f83';ctx.fillRect(x-4,y-4,w+8,h+8);
+    ctx.fillStyle=frame;ctx.fillRect(x-3,y-3,w+6,h+6);
+    const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#9baeb6');g.addColorStop(.48,variant?'#718994':'#7e949d');g.addColorStop(1,'#536c77');
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    ctx.fillStyle='rgba(236,244,245,.34)';ctx.beginPath();ctx.moveTo(x+w*.12,y+h*.08);ctx.lineTo(x+w*.42,y+h*.08);ctx.lineTo(x+w*.26,y+h*.88);ctx.lineTo(x+w*.08,y+h*.88);ctx.closePath();ctx.fill();
+    ctx.fillStyle=frame;ctx.fillRect(x+w*.49-2,y,4,h);ctx.fillRect(x,y+h*.52-2,w,4);
+    ctx.fillStyle='#aeb7ba';ctx.fillRect(x-5,y+h+2,w+10,4);
+    ctx.strokeStyle='rgba(45,53,57,.65)';ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,h);
+    roughCtx.fillStyle='#a5a5a5';roughCtx.fillRect(x-4,y-4,w+8,h+8);roughCtx.fillStyle='#333';roughCtx.fillRect(x,y,w,h);
+    metalCtx.fillStyle='#e4e4e4';metalCtx.fillRect(x-4,y-4,w+8,h+8);metalCtx.fillStyle='#000';metalCtx.fillRect(x,y,w,h);metalCtx.fillStyle='#e4e4e4';metalCtx.fillRect(x+w*.49-2,y,4,h);metalCtx.fillRect(x,y+h*.52-2,w,4);
+    normalCtx.fillStyle='rgb(150,128,255)';normalCtx.fillRect(x-4,y-4,w+8,h+8);normalCtx.fillStyle='rgb(118,128,248)';normalCtx.fillRect(x,y,w,h);
+    normalCtx.fillStyle='rgb(105,128,246)';normalCtx.fillRect(x+w*.49-2,y,4,h);normalCtx.fillRect(x,y+h*.52-2,w,4);
+  }
+  function makeJapaneseFacadeTile(palette,pattern,variant,size,strength){
+    const color=makeWallCanvas(size),normal=makeWallCanvas(size),rough=makeWallCanvas(size),metal=makeWallCanvas(size);
+    const c=color.getContext('2d'),n=normal.getContext('2d'),r=rough.getContext('2d'),m=metal.getContext('2d');
+    n.fillStyle='rgb(128,128,255)';n.fillRect(0,0,size,size);
+    const accent=palette.secondary||wallShade(palette.hex,-.10);
+    const grad=c.createLinearGradient(0,0,0,size);grad.addColorStop(0,wallShade(palette.hex,.035));grad.addColorStop(.55,palette.hex);grad.addColorStop(1,wallShade(palette.hex,-.035));
+    c.fillStyle=grad;c.fillRect(0,0,size,size);
+    if(palette.key==='two-tone'){c.fillStyle=accent;c.fillRect(0,size*.77,size,size*.23);c.fillStyle='rgba(45,48,49,.16)';c.fillRect(0,size*.765,size,2);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,size*.77,size,1);}
+    if(pattern==='siding'){
+      const step=size/8;
+      for(let y=0;y<=size;y+=step){c.fillStyle=`rgba(35,42,44,${.07*strength})`;c.fillRect(0,y,size,1.5);c.fillStyle=`rgba(255,255,255,${.19*strength})`;c.fillRect(0,y+2,size,1);}
+      const seam=variant?size*.72:size*.30;c.fillStyle='rgba(75,78,78,.045)';c.fillRect(seam,0,1.5,size);
+      n.fillStyle='rgb(105,128,246)';for(let y=0;y<=size;y+=step)n.fillRect(0,y,size,2);
+      r.fillStyle='#d8d8d8';for(let y=0;y<=size;y+=step)r.fillRect(0,y,size,1);
+    }else if(pattern==='panel'){
+      const x=variant?size*.62:size*.42,y=size*.52;
+      c.strokeStyle='rgba(65,71,73,.17)';c.lineWidth=1.5;c.strokeRect(0,0,size-1,size-1);c.beginPath();c.moveTo(x,0);c.lineTo(x,size);c.moveTo(0,y);c.lineTo(size,y);c.stroke();
+      c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;c.beginPath();c.moveTo(x+2,0);c.lineTo(x+2,size);c.moveTo(0,y+2);c.lineTo(size,y+2);c.stroke();
+      n.strokeStyle='rgb(106,128,245)';n.lineWidth=2;n.strokeRect(0,0,size,size);n.beginPath();n.moveTo(x,0);n.lineTo(x,size);n.moveTo(0,y);n.lineTo(size,y);n.stroke();
+      r.strokeStyle='#d2d2d2';r.lineWidth=2;r.strokeRect(0,0,size,size);r.beginPath();r.moveTo(x,0);r.lineTo(x,size);r.moveTo(0,y);r.lineTo(size,y);r.stroke();
+    }else if(pattern==='stucco'){
+      c.fillStyle=`rgba(255,255,255,${.07*strength})`;for(let y=8;y<size;y+=size/12)c.fillRect(0,y,size,1);
+      c.fillStyle=`rgba(70,70,65,${.025*strength})`;for(let y=16;y<size;y+=size/10)c.fillRect(0,y,size,1);
+      n.fillStyle='rgb(129,128,255)';n.fillRect(0,0,size,size);
+    }else{
+      const seam=size*.22;c.fillStyle='rgba(75,80,82,.055)';c.fillRect(0,seam,size,2);c.fillStyle='rgba(255,255,255,.22)';c.fillRect(0,seam+2,size,1);
+      c.fillStyle='rgba(40,48,52,.07)';c.fillRect(0,size*.84,size,3);
+      n.fillStyle='rgb(108,128,248)';n.fillRect(0,seam,size,2);
+    }
+    r.fillStyle='#e5e5e5';r.fillRect(0,0,size,size);m.fillStyle='#000';m.fillRect(0,0,size,size);
+    const winW=size*(pattern==='panel'?.48:pattern==='apartment'?.50:.45),winH=size*(pattern==='siding'?.42:pattern==='apartment'?.47:.44);
+    const x=(size-winW)*(variant?.58:.42),y=(size-winH)*(variant?.31:.37);
+    paintWallWindow(c,r,m,n,x,y,winW,winH,variant);
+    if(pattern==='apartment'&&variant){
+      const yy=y+winH+size*.09;c.fillStyle='#bfc5c5';c.fillRect(x-size*.08,yy,winW+size*.16,size*.035);
+      c.fillStyle='#8c969a';c.fillRect(x-size*.07,yy+size*.035,winW+size*.14,size*.012);
+      n.fillStyle='rgb(105,128,246)';n.fillRect(x-size*.08,yy,winW+size*.16,size*.04);
+      r.fillStyle='#bcbcbc';r.fillRect(x-size*.08,yy,winW+size*.16,size*.02);
+      m.fillStyle='#aaa';m.fillRect(x-size*.08,yy,winW+size*.16,size*.025);
+    }
+    return {color,normal,rough,metal};
+  }
+  function drawAtlasTile(ctx,canvas,x,y,cell,pad){
+    const inner=cell-pad*2;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(canvas,0,0,canvas.width,canvas.height,x+pad,y+pad,inner,inner);
+    ctx.drawImage(canvas,0,0,canvas.width,1,x+pad,y,inner,pad);
+    ctx.drawImage(canvas,0,canvas.height-1,canvas.width,1,x+pad,y+pad+inner,inner,pad);
+    ctx.drawImage(canvas,0,0,1,canvas.height,x,y+pad,pad,inner);
+    ctx.drawImage(canvas,canvas.width-1,0,1,canvas.height,x+pad+inner,y+pad,pad,inner);
+    ctx.drawImage(canvas,0,0,1,1,x,y,pad,pad);ctx.drawImage(canvas,canvas.width-1,0,1,1,x+pad+inner,y,pad,pad);
+    ctx.drawImage(canvas,0,canvas.height-1,1,1,x,y+pad+inner,pad,pad);ctx.drawImage(canvas,canvas.width-1,canvas.height-1,1,1,x+pad+inner,y+pad+inner,pad,pad);
+  }
+  function createJapaneseWallMeshes(model){
+    const exports=state.exportSrc?.exportData?.buildings||[],proj=state.exportSrc?.proj;
+    if(!exports.length||!proj?.toLocal){lastWallInfo={assigned:0,reason:'building-footprints-unavailable'};model.userData.ogwJapanWalls=lastWallInfo;status('建物輪郭データがないため外壁の日本向け再構成をスキップしました。');return lastWallInfo;}
+    const wallObjects=[];model.traverse(o=>{if(o.isMesh&&o.visible&&o.name==='walls'&&o.geometry?.attributes?.position)wallObjects.push(o);});
+    if(!wallObjects.length){lastWallInfo={assigned:0,reason:'wall-meshes-unavailable'};model.userData.ogwJapanWalls=lastWallInfo;return lastWallInfo;}
+    const records=buildingLocalRecords(model),osmIndex=makeOSMRecordIndex(proj),index=buildWallBuildingIndex(records);
+    for(const b of records)b.tags=rawTagsForBuilding(b,osmIndex);
+    const matchedProtected=new Set();
+    const triItems=[],fallbackByObject=new Map(),usedRecords=new Map();
+    const addFallback=(obj,ids)=>{
+      if(!fallbackByObject.has(obj))fallbackByObject.set(obj,Object.keys(obj.geometry.attributes).reduce((o,k)=>(o[k]=[],o),{}));
+      const out=fallbackByObject.get(obj),g=obj.geometry;
+      for(const id of ids)for(const name of Object.keys(g.attributes)){
+        const a=g.attributes[name],arr=out[name];for(let j=0;j<a.itemSize;j++)arr.push(a.array[id*a.itemSize+j]);
+      }
+    };
+    for(const obj of wallObjects){
+      if(Array.isArray(obj.material)&&obj.material.length>1)continue;
+      const moved=!!(obj.position&&(Math.abs(obj.position.x)>1e-5||Math.abs(obj.position.y)>1e-5||Math.abs(obj.position.z)>1e-5))||!!(obj.scale&&(Math.abs(obj.scale.x-1)>1e-5||Math.abs(obj.scale.y-1)>1e-5||Math.abs(obj.scale.z-1)>1e-5))||!!(obj.quaternion&&(Math.abs(obj.quaternion.x)>1e-5||Math.abs(obj.quaternion.y)>1e-5||Math.abs(obj.quaternion.z)>1e-5||Math.abs(obj.quaternion.w-1)>1e-5));
+      if(moved)continue;
+      const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+      if(mats.some(m=>/shop|storefront/i.test(String(m?.name||'')))){
+        const p=obj.geometry.index?.array,ct=p?p.length:obj.geometry.attributes.position.count;
+        for(let i=0;i<ct;i+=3)addFallback(obj,p?[p[i],p[i+1],p[i+2]]:[i,i+1,i+2]);
+        continue;
+      }
+      const g=obj.geometry,pos=g.attributes.position,uv=g.attributes.uv,idx=g.index?.array;
+      if(!uv){const count=idx?idx.length:pos.count;for(let i=0;i<count;i+=3)addFallback(obj,idx?[idx[i],idx[i+1],idx[i+2]]:[i,i+1,i+2]);continue;}
+      const triCount=(idx?idx.length:pos.count)/3;
+      for(let t=0;t<triCount;t++){
+        const ids=idx?[idx[t*3],idx[t*3+1],idx[t*3+2]]:[t*3,t*3+1,t*3+2];
+        const verts=ids.map(id=>({id,x:pos.getX(id),y:pos.getY(id),n:-pos.getZ(id),u:uv.getX(id),v:uv.getY(id)}));
+        const cx=(verts[0].x+verts[1].x+verts[2].x)/3,cn=(verts[0].n+verts[1].n+verts[2].n)/3,cy=(verts[0].y+verts[1].y+verts[2].y)/3;
+        const record=findWallBuilding(cx,cn,cy,index);
+        if(!record){addFallback(obj,ids);continue;}
+        if(!wallCanUseSurveyColour(record,record.tags)){matchedProtected.add(record.index);addFallback(obj,ids);continue;}
+        triItems.push({obj,ids,verts,record});usedRecords.set(record.index,record);
+      }
+    }
+    const eligible=[...usedRecords.values()];
+    if(!eligible.length){lastWallInfo={assigned:0,eligibleBuildings:0,protectedBuildingsMatched:matchedProtected.size,reason:'no-confident-wall-matches'};model.userData.ogwJapanWalls=lastWallInfo;status('外壁メッシュと建物輪郭を安全に対応付けできませんでした。既存外壁は変更していません。');return lastWallInfo;}
+    const quotas=wallPaletteQuotas(eligible.length),ordered=eligible.slice().sort((a,b)=>hash(`${a.center[0].toFixed(2)},${a.center[1].toFixed(2)},${a.index}`)-hash(`${b.center[0].toFixed(2)},${b.center[1].toFixed(2)},${b.index}`));
+    const assignments=new Map();let cursor=0;
+    for(let category=0;category<quotas.length;category++)for(let j=0;j<quotas[category];j++){
+      const b=ordered[cursor++],seed=hash(`${b.index}|${b.center.join(',')}|${b.source.style||''}`);
+      const pattern=wallPatternFor(b,seed),variant=category%2;
+      assignments.set(b.index,{palette:WALL_PALETTE[category],category,pattern,variant,seed});
+    }
+    const tileKeys=new Map();
+    for(const a of assignments.values()){
+      const key=`${a.category}|${a.pattern}|${a.variant}`;
+      if(!tileKeys.has(key))tileKeys.set(key,{...a,key});
+    }
+    const wallSize=[128,256,512].includes(Number(wallResolution))?Number(wallResolution):256,detailSize=wallSize/2,pad=Math.max(2,Math.round(wallSize*.015)),detailPad=2;
+    const nextPow2=n=>2**Math.ceil(Math.log2(Math.max(1,n))),keys=[...tileKeys.keys()];
+    const maxAtlas=4096,columns=Math.min(maxAtlas/wallSize,nextPow2(Math.ceil(Math.sqrt(keys.length)))),rows=nextPow2(Math.ceil(keys.length/columns));
+    if(rows*wallSize>maxAtlas){status('外壁アトラスがGPU上限を超えるため、元マテリアルを維持しました。');return lastWallInfo={assigned:0,eligibleBuildings:eligible.length,reason:'wall-atlas-exceeds-4096'};}
+    const atlasW=columns*wallSize,atlasH=rows*wallSize,detailW=columns*detailSize,detailH=rows*detailSize;
+    const colorAtlas=makeWallCanvas(atlasW),normalAtlas=makeWallCanvas(detailW),roughAtlas=makeWallCanvas(detailW),metalAtlas=makeWallCanvas(detailW);
+    const cctx=colorAtlas.getContext('2d'),nctx=normalAtlas.getContext('2d'),rctx=roughAtlas.getContext('2d'),mctx=metalAtlas.getContext('2d');
+    const keySlots=new Map();let slot=0;
+    for(const [key,info] of tileKeys){
+      const col=slot%columns,row=Math.floor(slot/columns),tile=makeJapaneseFacadeTile(info.palette,info.pattern,info.variant,wallSize,patternStrength);
+      drawAtlasTile(cctx,tile.color,col*wallSize,row*wallSize,wallSize,pad);
+      drawAtlasTile(nctx,tile.normal,col*detailSize,row*detailSize,detailSize,detailPad);
+      drawAtlasTile(rctx,tile.rough,col*detailSize,row*detailSize,detailSize,detailPad);
+      drawAtlasTile(mctx,tile.metal,col*detailSize,row*detailSize,detailSize,detailPad);
+      keySlots.set(key,{col,row});slot++;
+    }
+    let template=null,sampleTexture=null;
+    for(const obj of wallObjects){const mats=Array.isArray(obj.material)?obj.material:[obj.material];const m=mats.find(x=>x?.constructor);if(m){template=m;sampleTexture=m.map||null;break;}}
+    sampleTexture ||= findOrthoCanvas(model)?.texture||null;
+    if(!template||!sampleTexture?.constructor){lastWallInfo={assigned:0,eligibleBuildings:eligible.length,reason:'texture-or-material-constructor-unavailable'};model.userData.ogwJapanWalls=lastWallInfo;status('外壁テクスチャを作成できないため既存マテリアルを維持しました。');return lastWallInfo;}
+    const colorTex=makeTextureFrom(sampleTexture,colorAtlas,'ogw-japan-wall-albedo');colorTex.wrapS=colorTex.wrapT=MATERIAL_CONST.clamp;
+    const normalTex=makeTextureFrom(sampleTexture,normalAtlas,'ogw-japan-wall-normal');normalTex.wrapS=normalTex.wrapT=MATERIAL_CONST.clamp;normalTex.colorSpace='';
+    const roughTex=makeTextureFrom(sampleTexture,roughAtlas,'ogw-japan-wall-roughness');roughTex.wrapS=roughTex.wrapT=MATERIAL_CONST.clamp;roughTex.colorSpace='';
+    const metalTex=makeTextureFrom(sampleTexture,metalAtlas,'ogw-japan-wall-metalness');metalTex.wrapS=metalTex.wrapT=MATERIAL_CONST.clamp;metalTex.colorSpace='';
+    const Material=template.constructor,material=new Material({map:colorTex,normalMap:normalTex,roughnessMap:roughTex,metalnessMap:metalTex,aoMap:roughTex,aoMapIntensity:.22,roughness:.92,metalness:1,color:0xffffff});
+    material.name='ogw-japan-exterior-wall-pbr';generatedMaterials.push(material);material.userData={...(material.userData||{}),ogwJapanFacade:{surveySampleSize:WALL_SAMPLE_SIZE,assignedBuildings:eligible.length,textureResolution:wallSize,atlasSize:[atlasW,atlasH],patterns:[...new Set([...assignments.values()].map(x=>x.pattern))],maps:['albedo','normal','roughness','metalness','ambient-occlusion']}};
+    if(material.normalScale?.set)material.normalScale.set(.24,.24);
+    material.needsUpdate=true;
+    const assignedTriangles=new Map();
+    const paletteCounts=Array(WALL_PALETTE.length).fill(0),patternCounts={};
+    for(const [id,a] of assignments){paletteCounts[a.category]++;patternCounts[a.pattern]=(patternCounts[a.pattern]||0)+1;}
+    for(const tri of triItems){
+      const a=assignments.get(tri.record.index);if(!a)continue;
+      const key=`${a.category}|${a.pattern}|${a.variant}`,loc=keySlots.get(key),inner=wallSize-pad*2;
+      const ok=forEachWallTileTriangle(tri.verts,(a0,a1,a2,cu,cv)=>{
+        if(!assignedTriangles.has(tri.obj))assignedTriangles.set(tri.obj,{position:[],uv:[]});
+        const out=assignedTriangles.get(tri.obj);
+        for(const v of [a0,a1,a2]){
+          out.position.push(v.x,v.y,-v.n);
+          const fu=clamp(v.u-cu,0,1),fv=clamp(v.v-cv,0,1);
+          out.uv.push((loc.col*wallSize+pad+fu*inner)/atlasW,1-(loc.row*wallSize+pad+(1-fv)*inner)/atlasH);
+        }
+      });
+      if(!ok)addFallback(tri.obj,tri.ids);
+    }
+    const removed=[],additions=[];
+    for(const obj of wallObjects){
+      const p=assignedTriangles.get(obj),fallback=fallbackByObject.get(obj);
+      if(!p)continue;
+      const Geometry=obj.geometry.constructor,PA=obj.geometry.attributes.position.constructor,UA=obj.geometry.attributes.uv.constructor;
+      const geometry=new Geometry();geometry.setAttribute('position',new PA(new Float32Array(p.position),3));geometry.setAttribute('uv',new UA(new Float32Array(p.uv),2));geometry.setAttribute('uv2',new UA(new Float32Array(p.uv),2));geometry.computeVertexNormals?.();geometry.computeBoundingSphere?.();
+      const jp=new obj.constructor(geometry,material);jp.name='walls-japan';jp.userData={ogwJapanFacadeMesh:true};jp.castShadow=obj.castShadow;jp.receiveShadow=obj.receiveShadow;generatedMeshes.push(jp);additions.push(jp);
+      if(fallback){
+        const fg=new Geometry();
+        for(const name of Object.keys(fallback)){
+          const attr=obj.geometry.attributes[name],Ctor=attr.constructor;fg.setAttribute(name,new Ctor(new Float32Array(fallback[name]),attr.itemSize,attr.normalized));
+        }
+        fg.computeVertexNormals?.();fg.computeBoundingSphere?.();
+        const fm=new obj.constructor(fg,obj.material);fm.name=obj.name;fm.castShadow=obj.castShadow;fm.receiveShadow=obj.receiveShadow;generatedMeshes.push(fm);additions.push(fm);
+      }
+      removed.push(obj);
+    }
+    if(removed.length){model.userData.__ogwRemovedWallMeshes=removed;for(const obj of removed)model.remove(obj);for(const obj of additions)model.add(obj);}
+    counters.wallMeshes=removed.length;counters.wallBuildings=eligible.length;counters.wallTriangles=triItems.length;
+    lastWallInfo={assignedBuildings:eligible.length,assignedTriangles:triItems.length,replacedMeshes:removed.length,protectedBuildingsMatched:matchedProtected.size,paletteSampleSize:WALL_SAMPLE_SIZE,paletteCounts:WALL_PALETTE.map((p,i)=>({key:p.key,label:p.label,targetCount:quotas[i],actualCount:paletteCounts[i],sourceCount:p.count,sourcePercent:+(p.count/WALL_SAMPLE_SIZE*100).toFixed(1),actualPercent:+(paletteCounts[i]/eligible.length*100).toFixed(2)})),patternCounts,textureResolution:wallSize,atlasSize:[atlasW,atlasH],pbrMaps:['albedo','normal','roughness','metalness','ambient-occlusion'],material:'painted siding / fine plaster / precast concrete with Japanese aluminum-sash windows'};
+    model.userData.ogwJapanWalls=lastWallInfo;
+    status(`日本向け外壁 ${eligible.length}棟に適用・${wallSize}px・485件比率を整数配分` );
+    return lastWallInfo;
   }
 
   // --- polygon triangulation / mesh clipping ---
@@ -857,14 +1116,17 @@
   // --- model post-processing / reversible installation ---
   function restoreCurrentModel(){
     if(!currentModel)return;
-    for(const m of generatedMeshes){if(m.parent===currentModel)currentModel.remove(m);try{m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();}catch{}}
-    generatedMeshes.length=0;generatedTextures.length=0;
-    for(const m of modelMutations){try{m.obj.geometry?.dispose();m.obj.geometry=m.old;m.obj.visible=true;}catch{}}
+    for(const m of modelMutations){try{if(m.obj.geometry!==m.old)m.obj.geometry?.dispose();m.obj.geometry=m.old;m.obj.visible=true;}catch{}}
     modelMutations.length=0;
+    for(const m of generatedMeshes){if(m.parent===currentModel)currentModel.remove(m);try{m.geometry?.dispose();}catch{}}
+    for(const mat of generatedMaterials){try{mat.dispose?.();}catch{}}for(const tex of generatedTextures){try{tex.dispose?.();}catch{}}
+    generatedMeshes.length=0;generatedTextures.length=0;generatedMaterials.length=0;
     for(const m of hiddenMutations){try{m.obj.visible=m.visible;}catch{}}
     hiddenMutations.length=0;
     for(const m of currentModel.userData?.__ogwRemovedRoofMeshes||[])currentModel.add(m);
-    delete currentModel.userData.__ogwRemovedRoofMeshes;
+    for(const m of currentModel.userData?.__ogwRemovedWallMeshes||[])currentModel.add(m);
+    delete currentModel.userData.__ogwRemovedRoofMeshes;delete currentModel.userData.__ogwRemovedWallMeshes;
+    delete currentModel.userData.ogwJapanWalls;delete currentModel.userData.ogwJapanRoofs;delete currentModel.userData.ogwRoofCityAddon;delete currentModel.userData.ogwSelection;
     currentModel=null;
   }
   async function processModel(model){
@@ -872,7 +1134,7 @@
     processing=true;
     try{
       restoreCurrentModel();currentModel=model;
-      counters.roofMeshes=0;counters.roofBuildings=0;counters.sampledBuildings=0;counters.dirtyRoofs=0;counters.polygonClippedMeshes=0;lastRoofInfo=null;
+      counters.roofMeshes=0;counters.roofBuildings=0;counters.sampledBuildings=0;counters.dirtyRoofs=0;counters.wallMeshes=0;counters.wallBuildings=0;counters.wallTriangles=0;counters.polygonClippedMeshes=0;lastRoofInfo=null;lastWallInfo=null;
       status('衛星画像の屋根色をサンプリング中…');
       if(model.userData?.ground_extent_m && ring&&polygonMode){
         const proj=state.exportSrc?.proj;
@@ -882,9 +1144,10 @@
           model.userData.ogwSelection={type:'Polygon',vertices:ring.length,maxRadius_m:maxRadius(),city:origin?.label||null};
         }
       }
+      createJapaneseWallMeshes(model);
       createPerBuildingRoofMeshes(model);
-      model.userData.ogwRoofCityAddon={version:'1.0.0',maxSelectionRadius_m:MAX_RADIUS,polygon:!!polygonMode,vertices:ring?.length||0,roofStats:lastRoofInfo,wallPalettePeople:WALL_SAMPLE_SIZE};
-    }catch(e){console.error('[OGW Roof/City] model processing failed',e);status('処理エラー: '+e.message);}
+      model.userData.ogwRoofCityAddon={version:'1.1.1',maxSelectionRadius_m:MAX_RADIUS,polygon:!!polygonMode,vertices:ring?.length||0,roofStats:lastRoofInfo,wallStats:lastWallInfo,wallPalettePeople:WALL_SAMPLE_SIZE};
+    }catch(e){console.error('[OGW Roof/City] model processing failed',e);try{restoreCurrentModel();}catch(restoreError){console.error('[OGW Roof/City] restore failed',restoreError);}status('処理エラー: '+e.message+'。元のモデルへ戻しました。');}
     finally{processing=false;}
   }
   function hookModel(){
@@ -898,7 +1161,7 @@
   // --- panel and extra functions ---
   function downloadGeoJSON(){
     if(!ring||ring.length<3)throw new Error('多角形を選択してください。');
-    const feature={type:'Feature',properties:{name:origin?.label||'OpenGeoWorld selection',maxRadius_m:maxRadius(),roofBrightness:brightness,dirtChance,imagery:imagerySelect.value||'auto'},geometry:{type:'Polygon',coordinates:[closedRing(ring)]}};
+    const feature={type:'Feature',properties:{name:origin?.label||'OpenGeoWorld selection',maxRadius_m:maxRadius(),roofBrightness:brightness,imagery:imagerySelect.value||'auto'},geometry:{type:'Polygon',coordinates:[closedRing(ring)]}};
     const blob=new Blob([JSON.stringify({type:'FeatureCollection',features:[feature]},null,2)],{type:'application/geo+json'});
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opengeoworld-selection.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
@@ -931,25 +1194,29 @@
         <div style="display:flex;gap:5px;margin-top:6px"><button data-fit style="flex:1">範囲に合わせる</button><button data-export style="flex:1">GeoJSON保存</button><label style="flex:1;text-align:center;background:#46545d;padding:5px;border-radius:5px;cursor:pointer">GeoJSON読込<input data-import type="file" accept=".json,.geojson,application/geo+json" hidden></label></div>
       </div>
       <div style="margin-top:8px;padding:8px;background:#2b343a;border-radius:7px"><b>都市単位で取得</b><div style="display:flex;gap:5px;margin-top:6px"><input data-city placeholder="例: 豊中市 / Osaka" style="min-width:0;flex:1;padding:7px;border-radius:5px;border:1px solid #68747c;background:#1d252a;color:white"><button data-city-search>都市検索</button></div><select data-city-results size=3 style="width:100%;margin-top:6px;background:#1d252a;color:white;border:1px solid #68747c;border-radius:5px;padding:5px"></select><button data-city-apply style="width:100%;margin-top:5px;padding:7px;background:#566b75;color:#fff;border:0;border-radius:5px">選択した都市境界を適用</button><small style="color:#bfcbd1">Nominatimの行政境界ポリゴン候補を表示。中心から100 kmを超える都市は区・町などに分けて指定してください。</small></div>
+      <div style="margin-top:8px;padding:8px;background:#2b343a;border-radius:7px"><b>日本向け外壁・PBRマテリアル</b>
+        <label style="display:block;margin-top:6px">外壁テクスチャ解像度 <select data-wall-res style="width:100%;padding:6px;background:#1d252a;color:white;border:1px solid #68747c;border-radius:5px"><option value="128">128 px（軽量）</option><option value="256" selected>256 px（標準）</option><option value="512">512 px（高精細・メモリ使用増）</option></select></label>
+        <div style="margin-top:6px;color:#cbd6dc">日本の一般的な塗装サイディング・左官・コンクリートパネル＋アルミサッシ窓。塗装対象棟数へ485件比率で整数配分：クリーム113(23.3%)、白110(22.7%)、グレージュ47(9.7%)、ベージュ42(8.7%)、薄灰40(8.2%)、茶34(7.0%)、2色33(6.8%)、濃灰23(4.7%)、緑20(4.1%)、青19(3.9%)、テラコッタ4(0.8%)。</div><small style="color:#aeb9bf">明示された色・レンガ・石・木・ガラス・金属は保持し、塗装系の建物だけを配分対象にします。</small>
+        <button data-wall-now style="width:100%;margin-top:8px;padding:8px;background:#cbdedb;color:#17232a;border:0;border-radius:6px;font-weight:700">外壁マテリアルを現在のモデルに適用</button>
+      </div>
       <div style="margin-top:8px;padding:8px;background:#2b343a;border-radius:7px"><b>屋根テクスチャ生成</b>
         <label style="display:block;margin-top:6px">衛星画像 <select data-imagery style="width:100%;padding:6px;background:#1d252a;color:white;border:1px solid #68747c;border-radius:5px"><option value="auto">Auto（日本はEsri / GSI比較）</option><option value="gsi">国土地理院</option><option value="esri">Esri World Imagery</option><option value="s2">Sentinel-2</option><option value="none">画像なし</option></select></label>
         <label style="display:block;margin-top:6px">衛星平均色からの明るさ <output data-bright-label>${Math.round(brightness*100)}%</output></label><input data-bright type="range" min="0" max="18" step="1" value="${brightness*100}" style="width:100%">
-        <label style="display:block;margin-top:6px">汚れのある屋根の割合 <output data-dirt-label>${Math.round(dirtChance*100)}%</output></label><input data-dirt type="range" min="0" max="60" step="1" value="${dirtChance*100}" style="width:100%">
         <label style="display:block;margin-top:6px">屋根模様の強さ <output data-pattern-label>${Math.round(patternStrength*100)}%</output></label><input data-pattern type="range" min="10" max="100" step="5" value="${patternStrength*100}" style="width:100%">
         <button data-roof-now style="width:100%;margin-top:8px;padding:8px;background:#d6e4e9;color:#17232a;border:0;border-radius:6px;font-weight:700">現在のモデルに屋根生成を適用</button>
       </div>
       <div style="display:flex;gap:6px;margin-top:8px"><button data-build style="flex:1;padding:9px;background:#1e82c8;color:white;border:0;border-radius:7px;font-weight:700">この範囲で3D再生成</button><button data-stat style="padding:9px;background:#46545d;color:white;border:0;border-radius:7px">状態</button></div>
-      <div data-status style="margin-top:8px;padding:8px;background:#303b42;border-radius:6px;color:#dae4e8;min-height:35px">準備完了。円形・多角形・都市境界を選択できます。</div><button data-report style="width:100%;margin-top:6px;padding:7px;background:#46545d;color:white;border:0;border-radius:6px">屋根生成レポートJSONを保存</button>
-      <small style="display:block;color:#aeb9bf;margin-top:6px">屋根色は建物輪郭内の衛星画像画素を平均し、指定量だけ明るく補正します。100 km級では衛星画像の実解像度が粗くなり、Overpassのタイムアウトも起こり得ます。</small>`;
+      <div data-status style="margin-top:8px;padding:8px;background:#303b42;border-radius:6px;color:#dae4e8;min-height:35px">準備完了。円形・多角形・都市境界を選択できます。</div><button data-report style="width:100%;margin-top:6px;padding:7px;background:#46545d;color:white;border:0;border-radius:6px">外壁・屋根レポートJSONを保存</button>
+      <small style="display:block;color:#aeb9bf;margin-top:6px">屋根タイルは衛星画像の実解像度と棟数に応じて64/128/256pxを自動選択し、粗い画像を高解像度に見せかけません。実解像度はレポートに記録します。100 km級では画像が粗くなり、Overpassのタイムアウトも起こり得ます。</small>`;
     document.body.appendChild(p);panel=p;
-    p.querySelector('[data-hide]').onclick=()=>p.remove();
+    ensureLauncher();p.querySelector('[data-hide]').onclick=()=>{p.style.display='none';launcher.style.display='block';};
     p.querySelector('[data-radius-range]').addEventListener('input',e=>{radiusInput.value=e.target.value;radiusInput.dispatchEvent(new Event('input',{bubbles:true}));p.querySelector('[data-radius]').textContent=fmtDistance(currentRadius());});
     p.querySelector('[data-circle]').onclick=()=>deactivatePolygon();
     p.querySelector('[data-poly]').onclick=()=>activatePolygon();
     p.querySelector('[data-add-vertex]').onclick=()=>{if(!polygonMode)activatePolygon();addVertexArmed=true;refreshPanel();status('地図上をクリックすると頂点を追加します。');};
     p.querySelector('[data-remove-vertex]').onclick=removeLastVertex;
     p.querySelector('[data-undo]').onclick=undoPolygon;p.querySelector('[data-redo]').onclick=redoPolygon;
-    p.querySelector('[data-report]').onclick=()=>{if(!state.model?.userData?.ogwJapanRoofs){status('屋根生成レポートがありません。先にモデルを生成してください。');return;}const payload={createdAt:new Date().toISOString(),origin,selection:{mode:polygonMode?'polygon':'circle',vertices:ring||null,radius_m:polygonMode?maxRadius():currentRadius()},roof:state.model.userData.ogwJapanRoofs,counters:{...counters},survey:{people:WALL_SAMPLE_SIZE,counts:WALL_PALETTE.map(x=>({label:x.label,count:x.count}))}};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opengeoworld-roof-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);};
+    p.querySelector('[data-report]').onclick=()=>{if(!state.model?.userData?.ogwRoofCityAddon){status('生成レポートがありません。先にモデルを生成してください。');return;}const payload={createdAt:new Date().toISOString(),origin,selection:{mode:polygonMode?'polygon':'circle',vertices:ring||null,radius_m:polygonMode?maxRadius():currentRadius()},roof:state.model.userData.ogwJapanRoofs||null,walls:state.model.userData.ogwJapanWalls||null,addon:state.model.userData.ogwRoofCityAddon,counters:{...counters},survey:{people:WALL_SAMPLE_SIZE,counts:WALL_PALETTE.map(x=>({key:x.key,label:x.label,count:x.count,hex:x.hex,secondary:x.secondary||null}))}};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opengeoworld-roof-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);};
     p.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const v=Number(b.dataset.preset);if(polygonMode)scaleRing(v);else{radiusInput.value=String(v);radiusInput.dispatchEvent(new Event('input',{bubbles:true}));}p.querySelector('[data-radius]').textContent=fmtDistance(currentRadius());});
     p.querySelector('[data-fit]').onclick=fitSelection;
     p.querySelector('[data-export]').onclick=()=>{try{downloadGeoJSON();}catch(e){status(e.message);}};
@@ -960,8 +1227,10 @@
     p.querySelector('[data-imagery]').value=imagerySelect.value||'auto';
     p.querySelector('[data-imagery]').addEventListener('change',e=>{imagerySelect.value=e.target.value;imagerySelect.dispatchEvent(new Event('change',{bubbles:true}));status('衛星画像を '+e.target.value+' に設定。Build時に取得します。');});
     p.querySelector('[data-bright]').oninput=e=>{brightness=Number(e.target.value)/100;p.querySelector('[data-bright-label]').textContent=e.target.value+'%';};
-    p.querySelector('[data-dirt]').oninput=e=>{dirtChance=Number(e.target.value)/100;p.querySelector('[data-dirt-label]').textContent=e.target.value+'%';};
     p.querySelector('[data-pattern]').oninput=e=>{patternStrength=Number(e.target.value)/100;p.querySelector('[data-pattern-label]').textContent=e.target.value+'%';};
+    p.querySelector('[data-wall-res]').value=String(wallResolution);
+    p.querySelector('[data-wall-res]').onchange=e=>{wallResolution=[128,256,512].includes(Number(e.target.value))?Number(e.target.value):256;status(`外壁テクスチャを ${wallResolution}px に設定しました。適用ボタンで反映します。`);};
+    p.querySelector('[data-wall-now]').onclick=()=>{if(state.model)processModel(state.model);else status('先に3Dモデルを生成してください。');};
     p.querySelector('[data-roof-now]').onclick=()=>{if(state.model)processModel(state.model);else status('先に3Dモデルを生成してください。');};
     p.querySelector('[data-build]').onclick=()=>{
       if(!state.picked){status('先に地図上で中心地点を選んでください。');return;}
@@ -973,7 +1242,7 @@
       const buildingSource=$('buildingsSrc');if(buildingSource){buildingSource.value='osm';buildingSource.dispatchEvent(new Event('change',{bubbles:true}));}
       APP.goStep(2);APP.goStep(1);APP.goStep(2);
       setTimeout(()=>$('build')?.click(),160);
-      status('既存キャッシュを消去。OSM Overpassで選択形状の建物を再取得し、衛星画像の屋根色・模様・汚れ・境界クリップを適用します。');
+      status('既存キャッシュを消去。OSM建物を再取得し、日本向け外壁材質・485件比率・衛星色屋根・境界クリップを適用します。');
     };
   }
 
@@ -984,14 +1253,17 @@
     if(Response.prototype.json===jsonWrapper)Response.prototype.json=originalJson;
     if(modelHooked){const value=state.model;try{if(originalModelDescriptor){if('value'in originalModelDescriptor)Object.defineProperty(state,'model',{...originalModelDescriptor,value});else Object.defineProperty(state,'model',originalModelDescriptor);}else{delete state.model;state.model=value;}}catch{}}
     if(currentModel){
-      for(const m of generatedMeshes){try{currentModel.remove(m);m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();}catch{}}
-      for(const m of modelMutations){try{m.obj.geometry?.dispose();m.obj.geometry=m.old;m.obj.visible=true;}catch{}}
+      for(const m of modelMutations){try{if(m.obj.geometry!==m.old)m.obj.geometry?.dispose();m.obj.geometry=m.old;m.obj.visible=true;}catch{}}
+      for(const m of generatedMeshes){try{currentModel.remove(m);m.geometry?.dispose();}catch{}}
+      for(const mat of generatedMaterials){try{mat.dispose?.();}catch{}}for(const tex of generatedTextures){try{tex.dispose?.();}catch{}}
       for(const m of hiddenMutations){try{m.obj.visible=m.visible;}catch{}}
       for(const m of currentModel.userData?.__ogwRemovedRoofMeshes||[])currentModel.add(m);
-      delete currentModel.userData.__ogwRemovedRoofMeshes;
+      for(const m of currentModel.userData?.__ogwRemovedWallMeshes||[])currentModel.add(m);
+      delete currentModel.userData.__ogwRemovedRoofMeshes;delete currentModel.userData.__ogwRemovedWallMeshes;
+      delete currentModel.userData.ogwJapanWalls;delete currentModel.userData.ogwJapanRoofs;delete currentModel.userData.ogwRoofCityAddon;delete currentModel.userData.ogwSelection;
     }
-    generatedMeshes.length=0;modelMutations.length=0;generatedTextures.length=0;osmRecords.length=0;osmRecordIds.clear();
-    clearMarkers();document.getElementById('__ogw_roof_city_panel')?.remove();
+    generatedMeshes.length=0;modelMutations.length=0;hiddenMutations.length=0;generatedTextures.length=0;generatedMaterials.length=0;osmRecords.length=0;osmRecordIds.clear();
+    clearMarkers();document.getElementById('__ogw_roof_city_panel')?.remove();document.getElementById('__ogw_roof_city_launcher')?.remove();
     radiusInput.min=originalRadius.min;radiusInput.max=originalRadius.max;radiusInput.step=originalRadius.step;radiusInput.value=originalRadius.value;
     polygonMode=false;ring=null;addVertexArmed=false;lastAddedVertex=null;
     if(map.getSource(MAP_SOURCE))map.getSource(MAP_SOURCE).setData(featureForSelection());
@@ -999,17 +1271,26 @@
     console.info('[OGW Roof/City] 停止しました。通信フック・モデル材質・メッシュを復元しました。');
   }
 
+  function ensureLauncher(){
+    if(launcher?.isConnected)return launcher;
+    launcher=document.getElementById('__ogw_roof_city_launcher');
+    if(!launcher){launcher=document.createElement('button');launcher.id='__ogw_roof_city_launcher';launcher.type='button';launcher.textContent='OGW';launcher.title='OpenGeoWorldパネルを再表示';launcher.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483001;border:1px solid #8da5ad;border-radius:999px;padding:11px 16px;background:#17252c;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer;display:none';launcher.onclick=()=>{if(!panel?.isConnected)makePanel();panel.style.display='block';launcher.style.display='none';};document.body.appendChild(launcher);}return launcher;
+  }
   const api={
-    version:'1.0.0',
+    version:'1.1.1',
+    show(){if(!panel?.isConnected)makePanel();panel.style.display='block';if(launcher)launcher.style.display='none';return true;},
+    hide(){if(panel)panel.style.display='none';ensureLauncher().style.display='block';return true;},
     setCircle(r){deactivatePolygon();radiusInput.value=String(clamp(r,100,MAX_RADIUS));radiusInput.dispatchEvent(new Event('input',{bubbles:true}));},
     setPolygon(points){activatePolygon(points);},
     searchCity,applyCityMatch,
     addVertex,removeLastVertex,undoPolygon,redoPolygon,
     applyRoofs:()=>state.model?processModel(state.model):null,
+    applyWalls:()=>state.model?processModel(state.model):null,
+    setWallResolution(v){wallResolution=[128,256,512].includes(Number(v))?Number(v):256;if(panel?.querySelector('[data-wall-res]'))panel.querySelector('[data-wall-res]').value=String(wallResolution);return wallResolution;},
     setRoofBrightness(v){brightness=clamp(Number(v),0,.18);return brightness;},
-    setDirtChance(v){dirtChance=clamp(Number(v),0,.6);return dirtChance;},
+    setDirtChance(){return 0;},
     setPatternStrength(v){patternStrength=clamp(Number(v),.1,1);return patternStrength;},
-    status:()=>({active,origin,mode:polygonMode?'polygon':'circle',vertices:ring?.length||0,radius_m:polygonMode?maxRadius():currentRadius(),roof:lastRoofInfo,counters:{...counters},palettePeople:WALL_SAMPLE_SIZE,osmRoofTagRecords:osmRecords.length,undoSteps:polygonUndo.length,redoSteps:polygonRedo.length}),
+    status:()=>({active,origin,mode:polygonMode?'polygon':'circle',vertices:ring?.length||0,radius_m:polygonMode?maxRadius():currentRadius(),roof:lastRoofInfo,walls:lastWallInfo,counters:{...counters},palettePeople:WALL_SAMPLE_SIZE,wallResolution,osmRoofTagRecords:osmRecords.length,undoSteps:polygonUndo.length,redoSteps:polygonRedo.length}),
     stop,
   };
   window.__OGW_ROOF_CITY__=api;
@@ -1019,5 +1300,5 @@
   if(state.picked)origin={...state.picked};
   drawSelection();refreshPanel();
   console.info('[OGW Roof/City] Installed.',api.status());
-  console.info('[OGW Roof/City] 100 km max · editable polygons · city boundary selection · OSM poly queries · per-building satellite-colour roof textures · weathering/dirt.');
+  console.info('[OGW Roof/City] 100 km max · editable polygons · city boundaries · Japanese facade palette/PBR · satellite-colour roofs · hide/show panel.');
 })();
