@@ -1,0 +1,1 @@
+javascript:(()=>{fetch("https://raw.githubusercontent.com/supermanone-boop/model/main/GeoFS_RJBB_RJOO_Static_Aircraft_Placer.user.js").then(r=>r.text()).then(eval)})()
