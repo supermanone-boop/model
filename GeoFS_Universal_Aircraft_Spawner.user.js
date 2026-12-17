@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GeoFS Universal Aircraft & Livery Spawner
 // @namespace    https://chatgpt.com/geofs-tools
-// @version      1.0.0
+// @version      1.0.1
 // @description  Discover GeoFS aircraft model URLs, place independent GLTF/GLB aircraft, and apply LiverySelector liveries.
 // @match        https://www.geo-fs.com/*
 // @match        https://geo-fs.com/*
@@ -100,39 +100,87 @@
     }
 
     function parseAircraftRecord(rawText, fallbackEntry) {
-        let record;
-        try {
-            record = JSON.parse(rawText);
-        } catch (e) {
-            throw new Error('aircraft descriptor is not valid JSON');
+        const entryId = String(fallbackEntry?.id ?? 'unknown');
+        const text = String(rawText ?? '').replace(/^\uFEFF/, '').trim();
+        if (!text) {
+            throw new Error(`aircraft descriptor response is empty (aircraft id: ${entryId})`);
         }
 
-        if (!record || typeof record !== 'object' || record.error) {
-            throw new Error('GeoFS returned an empty/error aircraft descriptor');
+        let record;
+        try {
+            record = JSON.parse(text);
+        } catch (e) {
+            const preview = text.slice(0, 90).replace(/\s+/g, ' ');
+            const looksLikeHTML = /^<!doctype|^<html|^</i.test(text);
+            throw new Error(
+                `aircraft descriptor is not JSON (aircraft id: ${entryId}${looksLikeHTML ? ', HTML/error page received' : ''}; response starts: ${JSON.stringify(preview)})`
+            );
+        }
+
+        if (!record || typeof record !== 'object' || Array.isArray(record) || record.error) {
+            const reason = record?.error ? String(record.error) : 'empty or invalid descriptor';
+            throw new Error(`GeoFS returned an invalid aircraft descriptor (aircraft id: ${entryId}; ${reason})`);
         }
 
         let definition = null;
-        if (record.definition !== undefined) {
-            if (typeof record.definition === 'string') {
-                const trimmed = record.definition.trim().replace(/\s+/g, '');
-                if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-                    definition = JSON.parse(trimmed);
-                } else {
-                    definition = JSON.parse(utf8FromBase64(trimmed));
-                }
-            } else if (typeof record.definition === 'object') {
-                definition = record.definition;
+        let definitionError = null;
+        const rawDefinition = record.definition;
+
+        if (typeof rawDefinition === 'string') {
+            const value = rawDefinition.trim().replace(/^\uFEFF/, '');
+            if (!value) {
+                throw new Error(`aircraft descriptor contains an empty definition field (aircraft id: ${entryId})`);
             }
+
+            // GeoFS descriptors normally store definition as Base64. Use GeoFS's
+            // own parser first so its decoding rules stay in sync with the game.
+            const nativeParser = window.geofs?.aircraft?.instance?.parseRecord;
+            if (typeof nativeParser === 'function') {
+                try {
+                    const parsed = nativeParser.call(window.geofs.aircraft.instance, JSON.stringify(record));
+                    if (parsed && Array.isArray(parsed.parts)) definition = parsed;
+                } catch (e) {
+                    definitionError = e;
+                }
+            }
+
+            // Fallback for direct JSON definitions and environments without parseRecord.
+            if (!definition) {
+                if (value.startsWith('{') || value.startsWith('[')) {
+                    try {
+                        definition = JSON.parse(value);
+                    } catch (e) {
+                        definitionError = e;
+                    }
+                } else {
+                    try {
+                        const base64 = value.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+                        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64) || base64.length % 4 === 1) {
+                            throw new Error('definition is not valid Base64');
+                        }
+                        const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+                        const decoded = utf8FromBase64(padded).replace(/^\uFEFF/, '').trim();
+                        if (!decoded) throw new Error('decoded definition is empty');
+                        definition = JSON.parse(decoded);
+                    } catch (e) {
+                        definitionError = e;
+                    }
+                }
+            }
+        } else if (rawDefinition && typeof rawDefinition === 'object' && !Array.isArray(rawDefinition)) {
+            definition = rawDefinition;
         } else if (Array.isArray(record.parts)) {
-            // Community aircraft.json endpoints can return the definition directly.
+            // Some community aircraft.json endpoints return the definition directly.
             definition = record;
         }
 
         if (!definition || !Array.isArray(definition.parts)) {
-            throw new Error('aircraft definition has no parts[] array');
+            const detail = definitionError?.message ? `; decode detail: ${definitionError.message}` : '';
+            throw new Error(`aircraft definition does not contain a parts[] array (aircraft id: ${entryId}${detail})`);
         }
 
-        const fullPath = record.fullPath || fallbackEntry?.path || geofs.aircraft.instance.fullPath || location.origin + '/';
+        const currentFullPath = window.geofs?.aircraft?.instance?.fullPath;
+        const fullPath = record.fullPath || fallbackEntry?.path || currentFullPath || location.origin + '/';
         const basePath = safeURL(ensureSlash(fullPath), location.origin + '/') || (location.origin + '/');
         return { record, definition, basePath };
     }
@@ -207,9 +255,12 @@
         }
         if (!requestURL) throw new Error('could not construct aircraft descriptor URL');
 
-        const response = await fetch(requestURL, { credentials: 'same-origin' });
-        if (!response.ok) throw new Error(`aircraft descriptor HTTP ${response.status}`);
+        const response = await fetch(requestURL, { credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok) throw new Error(`aircraft descriptor HTTP ${response.status} (aircraft id: ${entry.id})`);
         const rawText = await response.text();
+        if (!rawText || !rawText.trim()) {
+            throw new Error(`aircraft descriptor response is empty (HTTP ${response.status}, aircraft id: ${entry.id})`);
+        }
         const descriptor = parseAircraftRecord(rawText, entry);
         state.descriptorCache.set(entry.id, descriptor);
         return descriptor;
