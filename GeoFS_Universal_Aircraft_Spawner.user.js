@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GeoFS Aircraft & Livery Model Exporter
 // @namespace    https://chatgpt.com/geofs-tools
-// @version      3.0.0
+// @version      3.2.0
 // @description  Select any GeoFS aircraft, apply a LiverySelector livery, and download a self-contained GLTF/GLB model.
 // @match        https://www.geo-fs.com/*
 // @match        https://geo-fs.com/*
@@ -27,7 +27,8 @@
         currentLiveries: [],
         modelTask: null,
         modelTaskUrl: '',
-        exporting: false
+        exporting: false,
+        downloadURL: null
     };
 
     const log = (...args) => console.log(PREFIX, ...args);
@@ -508,11 +509,117 @@
             info.index = newIndex;
             changed++;
         };
+
+        // First preserve the model's own texture slots, sampler settings and UV-set choices.
         for (const material of gltf.materials || []) {
             replace(material.pbrMetallicRoughness?.baseColorTexture);
             replace(material.extensions?.KHR_materials_pbrSpecularGlossiness?.diffuseTexture);
+            const commonDiffuse = material.extensions?.KHR_materials_common?.values?.diffuse;
+            if (commonDiffuse && typeof commonDiffuse === 'object') replace(commonDiffuse);
         }
-        return changed;
+        if (changed > 0) return changed;
+
+        // Some GeoFS aircraft have UV coordinates but no baseColorTexture slot at all.
+        // Add a texture and connect it to the primitives instead of aborting the export.
+        const textureIndex = gltf.textures.length;
+        gltf.textures.push({ source: imageIndex });
+        gltf.materials = Array.isArray(gltf.materials) ? gltf.materials : [];
+        const materialVariant = new Map();
+        const materialUvSet = new Map();
+        let texturedPrimitives = 0;
+        let primitivesWithoutUV = 0;
+
+        const findUVSet = primitive => {
+            // TEXCOORD may be represented in the ordinary accessor map or in a
+            // compression extension on older/exported GeoFS aircraft models.
+            const attributeNames = new Set([
+                ...Object.keys(primitive?.attributes || {}),
+                ...Object.keys(primitive?.extensions?.KHR_draco_mesh_compression?.attributes || {})
+            ]);
+            const sets = [...attributeNames]
+                .map(key => /^TEXCOORD_(\d+)$/.exec(key))
+                .filter(Boolean)
+                .map(match => Number(match[1]))
+                .sort((a, b) => a - b);
+            return sets.includes(0) ? 0 : (sets.length ? sets[0] : null);
+        };
+
+        const hasValidDiffuseTexture = material => {
+            const base = material?.pbrMetallicRoughness?.baseColorTexture;
+            const legacy = material?.extensions?.KHR_materials_pbrSpecularGlossiness?.diffuseTexture;
+            return !!(
+                (base && Number.isInteger(base.index) && gltf.textures[base.index]) ||
+                (legacy && Number.isInteger(legacy.index) && gltf.textures[legacy.index])
+            );
+        };
+
+        for (const mesh of gltf.meshes || []) {
+            for (const primitive of mesh.primitives || []) {
+                const uvSet = findUVSet(primitive);
+                if (uvSet === null) {
+                    primitivesWithoutUV++;
+                    continue;
+                }
+
+                let materialIndex = Number.isInteger(primitive.material) ? primitive.material : -1;
+                let material = materialIndex >= 0 ? gltf.materials[materialIndex] : null;
+                if (!material) {
+                    material = {
+                        name: `Livery material ${gltf.materials.length + 1}`,
+                        pbrMetallicRoughness: {
+                            baseColorTexture: { index: textureIndex, texCoord: uvSet }
+                        }
+                    };
+                    materialIndex = gltf.materials.length;
+                    gltf.materials.push(material);
+                    primitive.material = materialIndex;
+                    texturedPrimitives++;
+                    continue;
+                }
+
+                // Keep intentional texture slots untouched; this path is only for models
+                // that had no valid diffuse/base-color slot anywhere in the file.
+                const key = `${materialIndex}:${uvSet}`;
+                let targetIndex = materialVariant.get(key);
+                if (targetIndex === undefined) {
+                    const originalUv = materialUvSet.get(materialIndex);
+                    if (originalUv === undefined) {
+                        targetIndex = materialIndex;
+                        materialUvSet.set(materialIndex, uvSet);
+                    } else if (originalUv === uvSet) {
+                        targetIndex = materialIndex;
+                    } else {
+                        const clone = deepClone(material);
+                        clone.name = `${material.name || `Material ${materialIndex + 1}`} (Livery UV${uvSet})`;
+                        targetIndex = gltf.materials.length;
+                        gltf.materials.push(clone);
+                    }
+                    materialVariant.set(key, targetIndex);
+                }
+
+                const target = gltf.materials[targetIndex];
+                const specGloss = target.extensions?.KHR_materials_pbrSpecularGlossiness;
+                if (specGloss) {
+                    specGloss.diffuseTexture = { index: textureIndex, texCoord: uvSet };
+                } else {
+                    target.pbrMetallicRoughness = target.pbrMetallicRoughness || {};
+                    target.pbrMetallicRoughness.baseColorTexture = { index: textureIndex, texCoord: uvSet };
+                }
+                if (targetIndex !== materialIndex) primitive.material = targetIndex;
+                texturedPrimitives++;
+            }
+        }
+
+        if (texturedPrimitives === 0) {
+            // Remove the unused texture/image added above so the diagnostic is accurate.
+            gltf.textures.pop();
+            gltf.images.pop();
+            if (primitivesWithoutUV > 0) {
+                throw new Error(`このglTF 2.0モデルには既存のBase Colorテクスチャ参照がなく、UV（TEXCOORD_0等）も検出できませんでした（UVなしプリミティブ: ${primitivesWithoutUV}）。塗装を正しい位置へ貼るにはUVが必要です。元モデルのダウンロードは続行できます。`);
+            }
+            throw new Error('glTF 2.0モデルに塗装を割り当てられるmesh primitiveがありません。元モデルのダウンロードは続行できます。');
+        }
+        return texturedPrimitives;
     }
 
     function applyGLTF1Texture(gltf, dataURI) {
@@ -545,6 +652,183 @@
         const changed = version >= 2 ? applyGLTF2Texture(gltf, dataURI) : applyGLTF1Texture(gltf, dataURI);
         if (!changed) throw new Error(`このモデルに差し替え可能なDiffuse / Base Colorスロットがありません（glTF ${version >= 2 ? '2.0' : '1.x'}）`);
         return changed;
+    }
+
+    function applyGLTF2TextureByIndex(gltf, textureIndex, imageIndex) {
+        if (!Array.isArray(gltf.textures) || !Number.isInteger(textureIndex) || !gltf.textures[textureIndex]) return false;
+        const replacement = { ...gltf.textures[textureIndex], source: imageIndex };
+        removeUnsupportedImageExtensions(replacement);
+        gltf.textures[textureIndex] = replacement;
+        return true;
+    }
+
+    function buildLiverySlotOverrides(livery) {
+        const meta = livery?.meta || {};
+        const textureGroups = Array.isArray(livery?.texture) ? livery.texture : [];
+        const indices = Array.isArray(livery?.index) ? livery.index : (Array.isArray(meta.index) ? meta.index : []);
+        const parts = Array.isArray(livery?.parts) ? livery.parts : (Array.isArray(meta.parts) ? meta.parts : []);
+        const labels = meta.labels || livery?.labels || {};
+        const groups = Array.isArray(labels) && labels.every(Array.isArray)
+            ? labels.map((slots, index) => [String(index), slots])
+            : Object.entries(labels);
+        const overrides = [];
+
+        // This mirrors LiverySelector's generateTextureList(): each label's
+        // texture is expanded to every texture-slot index listed for that label.
+        if (groups.length) {
+            groups.forEach(([label, slots], groupIndex) => {
+                const textureValue = textureGroups[groupIndex];
+                if (!Array.isArray(slots) || textureValue === undefined) return;
+                for (const rawSlot of slots) {
+                    const slotIndex = Number(rawSlot);
+                    if (!Number.isInteger(slotIndex) || slotIndex < 0) continue;
+                    overrides.push({
+                        label: String(label),
+                        slotIndex,
+                        textureIndex: Number(indices[slotIndex]),
+                        partIndex: Number(parts[slotIndex]),
+                        value: textureValue
+                    });
+                }
+            });
+        } else if (textureGroups.length === indices.length && indices.length) {
+            // Legacy database format where one livery texture already equals one model slot.
+            for (let i = 0; i < textureGroups.length; i++) {
+                overrides.push({
+                    label: String(i), slotIndex: i,
+                    textureIndex: Number(indices[i]), partIndex: Number(parts[i]), value: textureGroups[i]
+                });
+            }
+        }
+        return { overrides, hasLabelMap: groups.length > 0 };
+    }
+
+    function applyLiveryMaterialColors(gltf, livery, source, slotOverrides) {
+        const definitions = Array.isArray(livery?.materials) ? livery.materials : Object.values(livery?.materials || {});
+        const rootPartIndex = Number.isInteger(source?.rootPartIndex) ? source.rootPartIndex : null;
+        const materials = Array.isArray(gltf.materials) ? gltf.materials : [];
+        const applied = new Set();
+        let changed = 0;
+
+        for (const slot of slotOverrides) {
+            const entry = slot.value;
+            if (!entry || typeof entry !== 'object' || entry.material === undefined) continue;
+            if (rootPartIndex !== null && Number.isFinite(slot.partIndex) && slot.partIndex !== rootPartIndex) continue;
+            const definition = definitions[Number(entry.material)];
+            if (!definition?.name) continue;
+            const property = Object.keys(definition).find(key => key !== 'name');
+            const values = property ? definition[property] : null;
+            if (!property || !Array.isArray(values)) continue;
+
+            for (const material of materials) {
+                if (material.name !== definition.name) continue;
+                const key = `${material.name}:${property}`;
+                if (applied.has(key)) continue;
+                const common = material.extensions?.KHR_materials_common?.values;
+                const specGloss = material.extensions?.KHR_materials_pbrSpecularGlossiness;
+                if (common) {
+                    common[property] = values.slice();
+                } else if ((property === 'diffuse' || property === 'baseColorFactor') && specGloss) {
+                    specGloss.diffuseFactor = values.length >= 4 ? values.slice(0, 4) : [...values.slice(0, 3), 1];
+                } else if (property === 'diffuse' || property === 'baseColorFactor') {
+                    material.pbrMetallicRoughness = material.pbrMetallicRoughness || {};
+                    material.pbrMetallicRoughness.baseColorFactor = values.length >= 4
+                        ? values.slice(0, 4)
+                        : [...values.slice(0, 3), 1];
+                } else if (property === 'emission' || property === 'emissiveFactor') {
+                    material.emissiveFactor = values.slice(0, 3);
+                } else if (property === 'metallicFactor' || property === 'roughnessFactor') {
+                    material.pbrMetallicRoughness = material.pbrMetallicRoughness || {};
+                    material.pbrMetallicRoughness[property] = Number(values[0]);
+                } else {
+                    continue;
+                }
+                applied.add(key);
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    async function applyLiverySelectorMappings(gltf, livery, source) {
+        if (parseInt(gltf.asset?.version || gltf.version || '1', 10) < 2) {
+            return { textures: 0, materials: 0, targetedSlots: 0, totalSlots: 0, hasMetadata: false };
+        }
+
+        const { overrides, hasLabelMap } = buildLiverySlotOverrides(livery);
+        const rootPartIndex = Number.isInteger(source?.rootPartIndex) ? source.rootPartIndex : null;
+        const targeted = overrides.filter(slot => rootPartIndex === null || !Number.isFinite(slot.partIndex) || slot.partIndex === rootPartIndex);
+        const validTextureMappings = targeted.filter(slot =>
+            typeof slot.value === 'string' && slot.value.trim() &&
+            Number.isInteger(slot.textureIndex) && slot.textureIndex >= 0 && !!gltf.textures?.[slot.textureIndex]
+        );
+
+        let textureChanges = 0;
+        if (validTextureMappings.length) {
+            // Fetch distinct image maps concurrently, then preserve LiverySelector's
+            // exact label -> part -> texture-index assignment.
+            const uniqueURLs = [...new Set(validTextureMappings.map(slot => safeURL(slot.value.trim(), `${LS_REPO}/`)).filter(Boolean))];
+            const dataURIs = await Promise.all(uniqueURLs.map(url => imageURLToPNGDataURI(url)));
+            gltf.images = Array.isArray(gltf.images) ? gltf.images : [];
+            const imageIndices = new Map();
+            uniqueURLs.forEach((url, i) => {
+                const imageIndex = gltf.images.length;
+                gltf.images.push({ name: 'LiverySelector texture', uri: dataURIs[i], mimeType: mimeFromDataURI(dataURIs[i]) });
+                imageIndices.set(url, imageIndex);
+            });
+            for (const slot of validTextureMappings) {
+                const url = safeURL(slot.value.trim(), `${LS_REPO}/`);
+                if (url && applyGLTF2TextureByIndex(gltf, slot.textureIndex, imageIndices.get(url))) textureChanges++;
+            }
+        }
+
+        const materialChanges = applyLiveryMaterialColors(gltf, livery, source, targeted);
+        return {
+            textures: textureChanges,
+            materials: materialChanges,
+            targetedSlots: targeted.length,
+            totalSlots: overrides.length,
+            hasMetadata: hasLabelMap || overrides.length > 0
+        };
+    }
+
+    async function applySelectedLivery(gltf, livery, source) {
+        let mapped = { textures: 0, materials: 0, targetedSlots: 0, totalSlots: 0, hasMetadata: false };
+        let mappingError = '';
+        try {
+            mapped = await applyLiverySelectorMappings(gltf, livery, source);
+            if (mapped.textures || mapped.materials) return { ...mapped, warning: '' };
+        } catch (e) {
+            mappingError = e?.message || String(e);
+            warn('LiverySelector slot mapping failed; trying atlas fallback:', e);
+        }
+
+        const partMismatch = mapped.hasMetadata && mapped.totalSlots > 0 && mapped.targetedSlots === 0;
+        if (partMismatch) {
+            return {
+                ...mapped,
+                warning: `選択したモデルパーツ（part ${source.rootPartIndex}）にはこの塗装の割り当てがありません。別パーツ用の画像を誤って貼らず、元モデルを保存します。`
+            };
+        }
+        const rawTexture = getPrimaryLiveryTexture(livery);
+        if (!rawTexture) {
+            const reason = partMismatch
+                ? `選択したモデルパーツ（part ${source.rootPartIndex}）に塗装の割り当てがありません。`
+                : `「${livery?.name || '選択した塗装'}」に使用可能な画像・マテリアル情報がありません。`;
+            return { ...mapped, warning: [reason, mappingError].filter(Boolean).join(' / ') };
+        }
+
+        const textureURL = safeURL(rawTexture, `${LS_REPO}/`);
+        if (!textureURL) return { ...mapped, warning: ['塗装画像URLを解決できません。', mappingError].filter(Boolean).join(' / ') };
+        try {
+            const dataURI = await imageURLToPNGDataURI(textureURL);
+            const textureChanges = applyLiveryTexture(gltf, dataURI);
+            return { textures: textureChanges, materials: 0, targetedSlots: 0, totalSlots: 0, hasMetadata: false, warning: '' };
+        } catch (e) {
+            // Never block the base-model export just because a particular model
+            // cannot accept the selected livery atlas (e.g. missing UV accessors).
+            return { ...mapped, warning: [e?.message || String(e), mappingError].filter(Boolean).join(' / ') };
+        }
     }
 
     function getPrimaryLiveryTexture(livery) {
@@ -704,15 +988,32 @@
     }
 
     function createDownload(blob, filename) {
+        if (state.downloadURL) {
+            try { URL.revokeObjectURL(state.downloadURL); } catch (_) {}
+        }
         const url = URL.createObjectURL(blob);
+        state.downloadURL = url;
+
+        // Keep a visible direct link as a fallback for mobile browsers that block
+        // programmatic downloads after asynchronous model/texture processing.
+        const link = $('gfe-download-link');
+        if (link) {
+            link.href = url;
+            link.download = filename;
+            link.textContent = `保存する：${filename}`;
+            link.style.display = 'block';
+        }
+
         const anchor = document.createElement('a');
         anchor.href = url;
         anchor.download = filename;
-        anchor.style.display = 'none';
+        anchor.rel = 'noopener';
+        anchor.style.position = 'fixed';
+        anchor.style.left = '-10000px';
         document.body.appendChild(anchor);
         anchor.click();
         anchor.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        // The object URL remains valid while the visible save link is shown.
     }
 
     function cleanFilename(value) {
@@ -752,17 +1053,21 @@
             updateFormatControl(modelDoc);
             const gltf = deepClone(modelDoc.gltf);
             let appliedTextures = 0;
+            let appliedMaterials = 0;
             let liveryName = '';
+            let liveryWarning = '';
 
             if (livery) {
-                const rawTexture = getPrimaryLiveryTexture(livery);
-                if (!rawTexture) throw new Error(`「${livery.name}」から主テクスチャを判別できませんでした`);
-                const textureURL = safeURL(rawTexture, `${LS_REPO}/`);
-                if (!textureURL) throw new Error('塗装画像URLを解決できません');
-                setStatus(`${livery.name}：塗装画像を取得しています…`);
-                const dataURI = await imageURLToPNGDataURI(textureURL);
-                appliedTextures = applyLiveryTexture(gltf, dataURI);
+                setStatus(`${livery.name}：Livery Selectorのパーツ・テクスチャ割り当てを解析しています…`);
+                const applied = await applySelectedLivery(gltf, livery, source);
+                appliedTextures = applied.textures || 0;
+                appliedMaterials = applied.materials || 0;
+                liveryWarning = applied.warning || '';
                 liveryName = livery.name || 'Livery';
+                if (!appliedTextures && !appliedMaterials && !liveryWarning) {
+                    liveryWarning = '塗装に対応するマテリアル／テクスチャが見つかりませんでした。';
+                }
+                if (liveryWarning) warn('livery not applied; exporting source model instead:', liveryWarning);
             }
 
             setStatus('モデル内の外部テクスチャ・バッファをまとめています…');
@@ -778,12 +1083,18 @@
                 blob = new Blob([JSON.stringify(gltf)], { type: 'model/gltf+json' });
             }
 
-            const suffix = liveryName ? `_${cleanFilename(liveryName)}` : '_Original';
+            const suffix = liveryName
+                ? `_${cleanFilename(liveryName)}${liveryWarning ? '_LiveryNotApplied' : ''}`
+                : '_Original';
             const filename = `${cleanFilename(source.aircraftName)}${suffix}.${extension}`;
             createDownload(blob, filename);
             const mb = (blob.size / (1024 * 1024)).toFixed(2);
-            setStatus(`ダウンロード開始：${filename}（${mb} MB / テクスチャ変更 ${appliedTextures}箇所）`);
-            log('exported', { filename, size: blob.size, format: extension, appliedTextures });
+            if (liveryWarning) {
+                setStatus(`モデルはダウンロード可能です：${filename}（${mb} MB）。ただし塗装は適用できなかったため、元モデルで出力しました。理由：${liveryWarning} 下の「保存する」をタップしてください。`, true);
+            } else {
+                setStatus(`保存ファイルを準備しました：${filename}（${mb} MB / テクスチャ ${appliedTextures}箇所・マテリアル ${appliedMaterials}箇所）。下の保存リンクをタップして保存できます。`);
+            }
+            log('exported', { filename, size: blob.size, format: extension, appliedTextures, appliedMaterials, liveryWarning });
         } finally {
             state.exporting = false;
             if (button) { button.disabled = false; button.textContent = 'モデルをダウンロード'; }
@@ -879,7 +1190,7 @@
         header.append(collapse);
         panel.append(header, body);
 
-        body.append(make('div', { className: 'gfe-small' }, '全GeoFS機体カタログからモデルを選択し、塗装適用済みファイルを保存します。GLTF / GLB自動判定。'));
+        body.append(make('div', { className: 'gfe-small' }, '全GeoFS機体カタログからモデルを選択し、塗装適用後のGLTF / GLBを保存します。適用できない場合も元モデルの保存は続行します。'));
         const picker = make('details', { open: true });
         picker.append(make('summary', {}, '機体・塗装を選択'));
         picker.append(make('label', {}, '機体カタログ（全モデル）'));
@@ -897,6 +1208,8 @@
         exportButton.style.background = '#28633f';
         exportButton.style.borderColor = '#4b9a6a';
         body.append(exportButton);
+        const downloadLink = make('a', { id: 'gfe-download-link', href: '#', download: '', style: 'display:none;margin-top:7px;padding:9px 10px;text-align:center;background:#1d5035;border:1px solid #4b9a6a;border-radius:5px;color:#fff;text-decoration:none;overflow-wrap:anywhere;' }, '保存する');
+        body.append(downloadLink);
 
         const options = make('details');
         options.append(make('summary', {}, '詳細オプション・出力形式'));
@@ -907,7 +1220,7 @@
         formatSelect.add(new Option('glTF（単一JSON・内部埋め込み）', 'gltf'));
         options.append(formatSelect);
         options.append(make('div', { id: 'gfe-output-info', className: 'gfe-small' }, 'GLB 2.0またはglTFで保存できます。外部バッファ・画像は可能な限りファイル内に埋め込みます。'));
-        options.append(make('div', { className: 'gfe-small' }, '元の形状・頂点・UV・バッファを保持し、選択塗装のDiffuse / Base Color画像を差し替えます。'));
+        options.append(make('div', { className: 'gfe-small' }, '形状・頂点・UV・バッファを保持。Livery Selectorのパーツ別texture indexを優先し、必要に応じてUV付き面へBase Colorスロットを追加します。'));
         body.append(options);
         body.append(make('div', { id: 'gfe-status' }, 'GeoFSを確認しています…'));
         document.body.appendChild(panel);
