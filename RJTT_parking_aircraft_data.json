@@ -1,0 +1,7314 @@
+{
+  "schemaVersion": 1,
+  "airport": {
+    "icao": "RJTT",
+    "name": "Tokyo International Airport (Haneda)",
+    "coordinateSystem": "WGS84"
+  },
+  "placement": {
+    "altitudeMode": "terrainRelative",
+    "altitudeOffsetMeters": 3.0,
+    "headingReference": "trueNorthClockwise",
+    "rotationUnits": "degrees",
+    "pitchRollDefaultDeg": 0
+  },
+  "counts": {
+    "parkingRecords": 240,
+    "aircraftStands": 220,
+    "cargoSpots": 3,
+    "vehicleSpots": 17,
+    "modelDefinitions": 22,
+    "substituteAssignments": 25,
+    "genericAssignments": 7
+  },
+  "modelDefinitions": {
+    "airchina_a330": {
+      "airline": "Air China",
+      "icao": "CCA",
+      "aircraftType": "A330-300",
+      "halfWingspanMeters": 30.15,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_A330-300_(by_Jeffa_&_Air_China.glb",
+        "Airbus_A330-300_(by_Jeffa_&_Air_China).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Air_China.glb",
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Air_China).glb"
+      ]
+    },
+    "delta_a350": {
+      "airline": "Delta Air Lines",
+      "icao": "DAL",
+      "aircraftType": "A350-900",
+      "halfWingspanMeters": 32.4,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": true,
+      "files": [
+        "Airbus_A350_Delta_Air_Lines_(Team_USA_livery).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A350_Delta_Air_Lines_(Team_USA_livery).glb"
+      ]
+    },
+    "garuda_a330": {
+      "airline": "Garuda Indonesia",
+      "icao": "GIA",
+      "aircraftType": "A330-300",
+      "halfWingspanMeters": 30.15,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_A330-300_(by_Jeffa_&_Garuda_Indonesia.glb",
+        "Airbus_A330-300_(by_Jeffa_&_Garuda_Indonesia).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Garuda_Indonesia.glb",
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Garuda_Indonesia).glb"
+      ]
+    },
+    "china_airlines_a330": {
+      "airline": "China Airlines",
+      "icao": "CAL",
+      "aircraftType": "A330-300",
+      "halfWingspanMeters": 30.15,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_A330-300_(by_Jeffa_&_China_Airlines.glb",
+        "Airbus_A330-300_(by_Jeffa_&_China_Airlines).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Airlines.glb",
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Airlines).glb"
+      ]
+    },
+    "china_eastern_a330": {
+      "airline": "China Eastern Airlines",
+      "icao": "CES",
+      "aircraftType": "A330-300",
+      "halfWingspanMeters": 30.15,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_A330-300_(by_Jeffa_&_China_Eastern_(new_design).glb",
+        "Airbus_A330-300_(by_Jeffa_&_China_Eastern_(new_design)).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Eastern_(new_design).glb",
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Eastern_(new_design)).glb"
+      ]
+    },
+    "lufthansa_747": {
+      "airline": "Lufthansa",
+      "icao": "DLH",
+      "aircraftType": "B747-400",
+      "halfWingspanMeters": 32.22,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_747-400_by_JAaMDG_&_Lufthansa_(new_design).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_747-400_by_JAaMDG_%26_Lufthansa_(new_design).glb"
+      ]
+    },
+    "hawaiian_a330": {
+      "airline": "Hawaiian Airlines",
+      "icao": "HAL",
+      "aircraftType": "A330-200",
+      "halfWingspanMeters": 30.15,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_a330-200_Hawaiian_Airlines.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a330-200_Hawaiian_Airlines.glb"
+      ]
+    },
+    "sas_a350": {
+      "airline": "SAS",
+      "icao": "SAS",
+      "aircraftType": "A350-900",
+      "halfWingspanMeters": 32.4,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_A350_SAS.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A350_SAS.glb"
+      ]
+    },
+    "thai_777": {
+      "airline": "Thai Airways",
+      "icao": "THA",
+      "aircraftType": "B777-300ER",
+      "halfWingspanMeters": 32.4,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_777-300ER_Thai_Airways.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Thai_Airways.glb"
+      ]
+    },
+    "united_777": {
+      "airline": "United Airlines",
+      "icao": "UAL",
+      "aircraftType": "B777-300ER",
+      "halfWingspanMeters": 32.4,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_777-300ER_United_Airlines_(Continental_design).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_United_Airlines_(Continental_design).glb"
+      ]
+    },
+    "airfrance_777": {
+      "airline": "Air France",
+      "icao": "AFR",
+      "aircraftType": "B777-300ER",
+      "halfWingspanMeters": 32.4,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_777-300ER_Air_France.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Air_France.glb"
+      ]
+    },
+    "vietjet_a321": {
+      "airline": "VietJet Air",
+      "icao": "VJC",
+      "aircraftType": "A321-200",
+      "halfWingspanMeters": 17.9,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_a321-211__Vietjet.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb"
+      ]
+    },
+    "jal_777": {
+      "airline": "Japan Airlines",
+      "icao": "JAL",
+      "aircraftType": "B777-300",
+      "halfWingspanMeters": 30.45,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "B777-300_JAL_Tsurumaru.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb"
+      ]
+    },
+    "ana_777": {
+      "airline": "All Nippon Airways",
+      "icao": "ANA",
+      "aircraftType": "B777-300",
+      "halfWingspanMeters": 30.45,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "B777-300_ANA.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb"
+      ]
+    },
+    "jal_737ja": {
+      "airline": "Japan Airlines",
+      "icao": "JAL",
+      "aircraftType": "B737-800 (737JA)",
+      "halfWingspanMeters": 17.9,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "737JA.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb"
+      ]
+    },
+    "ana_737": {
+      "airline": "All Nippon Airways",
+      "icao": "ANA",
+      "aircraftType": "B737-800",
+      "halfWingspanMeters": 17.9,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "737_ANA.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb"
+      ]
+    },
+    "ana_767": {
+      "airline": "All Nippon Airways",
+      "icao": "ANA",
+      "aircraftType": "B767-400",
+      "halfWingspanMeters": 25.95,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_767-400_ANA.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb"
+      ]
+    },
+    "jal_767": {
+      "airline": "Japan Airlines",
+      "icao": "JAL",
+      "aircraftType": "B767-400",
+      "halfWingspanMeters": 25.95,
+      "source": "github",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_767-400_Japan_Airlines.glb"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb"
+      ]
+    },
+    "ana_a321": {
+      "airline": "All Nippon Airways",
+      "icao": "ANA",
+      "aircraftType": "A321-200",
+      "halfWingspanMeters": 17.9,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Airbus_a321-211__ANA_(new_design).glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb"
+      ]
+    },
+    "solaseed_737": {
+      "airline": "Solaseed Air",
+      "icao": "SNJ",
+      "aircraftType": "B737-800",
+      "halfWingspanMeters": 17.9,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "Boeing_737-800__Spice9__Solaseed_Air.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb"
+      ]
+    },
+    "peach_a320": {
+      "airline": "Peach Aviation",
+      "icao": "APJ",
+      "aircraftType": "A320-200",
+      "halfWingspanMeters": 17.05,
+      "source": "huggingface",
+      "genericFallback": false,
+      "specialOneTime": false,
+      "files": [
+        "airbus_a320-214(Easyjet)_Peach_Aviation.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb"
+      ]
+    },
+    "jetstar_a320": {
+      "airline": "Jetstar",
+      "icao": "JJP",
+      "aircraftType": "A320-200",
+      "halfWingspanMeters": 17.05,
+      "source": "huggingface",
+      "genericFallback": true,
+      "specialOneTime": false,
+      "files": [
+        "airbus_a320-214(Easyjet)_Jetstar.glb"
+      ],
+      "urls": [
+        "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb"
+      ]
+    }
+  },
+  "stands": [
+    {
+      "bglIndex": 0,
+      "standNumber": 107,
+      "bglType": 15,
+      "kind": "aircraft",
+      "radiusMeters": 40.1,
+      "position": {
+        "latitude": 35.543527454,
+        "longitude": 139.772015959
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "APJ",
+        "TTW",
+        "ANA",
+        "CPA",
+        "HVN",
+        "JAL",
+        "DLH",
+        "DAL"
+      ],
+      "aircraft": {
+        "modelId": "delta_a350",
+        "airline": "Delta Air Lines",
+        "airlineIcao": "DAL",
+        "aircraftType": "A350-900",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A350_Delta_Air_Lines_(Team_USA_livery).glb",
+        "assignment": "icao",
+        "special": true
+      }
+    },
+    {
+      "bglIndex": 1,
+      "standNumber": 10,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.547206774,
+        "longitude": 139.783992469
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 2,
+      "standNumber": 105,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542048216,
+        "longitude": 139.772592634
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "AAR",
+        "SIA",
+        "UAL",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 3,
+      "standNumber": 106,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.542692617,
+        "longitude": 139.772221148
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "UAL",
+        "ANA",
+        "JAL",
+        "ITY",
+        "PAL",
+        "SIA",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "united_777",
+        "airline": "United Airlines",
+        "airlineIcao": "UAL",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_United_Airlines_(Continental_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 4,
+      "standNumber": 108,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.544150062,
+        "longitude": 139.771416038
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "AFR",
+        "KAL",
+        "APJ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 5,
+      "standNumber": 109,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.544725731,
+        "longitude": 139.771026224
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "PAL",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 6,
+      "standNumber": 11,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.547638945,
+        "longitude": 139.783292413
+      },
+      "rotation": {
+        "headingDeg": 20.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 7,
+      "standNumber": 110,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545268208,
+        "longitude": 139.770593047
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "EVA",
+        "APJ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 8,
+      "standNumber": 111,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.545870364,
+        "longitude": 139.770258665
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "CAL",
+        "ANA",
+        "JAL",
+        "TTW"
+      ],
+      "aircraft": {
+        "modelId": "china_airlines_a330",
+        "airline": "China Airlines",
+        "airlineIcao": "CAL",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 9,
+      "standNumber": 112,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.546479225,
+        "longitude": 139.76973474
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "DLH",
+        "BAW",
+        "UAE",
+        "MAS",
+        "JAL",
+        "ANA",
+        "QTR",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 10,
+      "standNumber": 113,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 32.1,
+      "position": {
+        "latitude": 35.547066629,
+        "longitude": 139.769387841
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "AFR",
+        "BAW",
+        "JAL",
+        "ANA",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "airfrance_777",
+        "airline": "Air France",
+        "airlineIcao": "AFR",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Air_France.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 11,
+      "standNumber": 114,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.5476081,
+        "longitude": 139.768933654
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "QTR",
+        "JAL",
+        "ANA",
+        "CQH",
+        "VJC"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 12,
+      "standNumber": 12,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.547802225,
+        "longitude": 139.782627225
+      },
+      "rotation": {
+        "headingDeg": 53.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 13,
+      "standNumber": 13,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.548350066,
+        "longitude": 139.782278985
+      },
+      "rotation": {
+        "headingDeg": 71.1,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 14,
+      "standNumber": 140,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.54830011,
+        "longitude": 139.77090463
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "KAL",
+        "PAL",
+        "JAL",
+        "ANA",
+        "DAL",
+        "DKH",
+        "CSH"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 15,
+      "standNumber": 141,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.548546202,
+        "longitude": 139.771575183
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "CCA",
+        "GIA",
+        "SAS",
+        "HKE",
+        "AAL",
+        "ANA",
+        "JAL",
+        "AFR",
+        "DAL",
+        "QFA",
+        "THY"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 16,
+      "standNumber": 142,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 36.0,
+      "position": {
+        "latitude": 35.550301038,
+        "longitude": 139.770310074
+      },
+      "rotation": {
+        "headingDeg": 150.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "THA",
+        "AAL",
+        "UAL",
+        "AAR",
+        "DAL",
+        "EVA",
+        "ANA",
+        "JAL",
+        "ITY",
+        "SIA"
+      ],
+      "aircraft": {
+        "modelId": "thai_777",
+        "airline": "Thai Airways",
+        "airlineIcao": "THA",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Thai_Airways.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 17,
+      "standNumber": 143,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54992184,
+        "longitude": 139.769590795
+      },
+      "rotation": {
+        "headingDeg": 150.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "DAL",
+        "DLH",
+        "VOZ",
+        "MAS",
+        "EVA",
+        "AAL",
+        "UAL",
+        "JAL",
+        "ANA",
+        "AAR",
+        "CES",
+        "CSN",
+        "SAS"
+      ],
+      "aircraft": {
+        "modelId": "china_eastern_a330",
+        "airline": "China Eastern Airlines",
+        "airlineIcao": "CES",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Eastern_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 18,
+      "standNumber": 144,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.549619421,
+        "longitude": 139.768850952
+      },
+      "rotation": {
+        "headingDeg": 150.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ACA",
+        "CSN",
+        "HAL",
+        "AAL",
+        "ANA",
+        "JAL",
+        "BAW",
+        "DAL",
+        "KAL",
+        "SAS",
+        "SIA",
+        "THY"
+      ],
+      "aircraft": {
+        "modelId": "sas_a350",
+        "airline": "SAS",
+        "airlineIcao": "SAS",
+        "aircraftType": "A350-900",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A350_SAS.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 19,
+      "standNumber": 145,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.549278781,
+        "longitude": 139.768122733
+      },
+      "rotation": {
+        "headingDeg": 150.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "FIN",
+        "UAE",
+        "CSN",
+        "AAL",
+        "JAL",
+        "ANA",
+        "AFR",
+        "AAR",
+        "CPA",
+        "GIA",
+        "ITY",
+        "SAS",
+        "SIA"
+      ],
+      "aircraft": {
+        "modelId": "garuda_a330",
+        "airline": "Garuda Indonesia",
+        "airlineIcao": "GIA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Garuda_Indonesia.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 20,
+      "standNumber": 146,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.548942499,
+        "longitude": 139.767419994
+      },
+      "rotation": {
+        "headingDeg": 150.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "BAW",
+        "THY",
+        "DAL",
+        "DKH",
+        "CSH",
+        "ANA",
+        "JAL",
+        "CQH",
+        "THA",
+        "TTW"
+      ],
+      "aircraft": {
+        "modelId": "thai_777",
+        "airline": "Thai Airways",
+        "airlineIcao": "THA",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Thai_Airways.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 21,
+      "standNumber": 147,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 31.1,
+      "position": {
+        "latitude": 35.54851301,
+        "longitude": 139.766601473
+      },
+      "rotation": {
+        "headingDeg": 150.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "CES",
+        "VJC",
+        "ITY",
+        "AAL",
+        "THA",
+        "DAL",
+        "ANA",
+        "JAL",
+        "CSN",
+        "HKE",
+        "APJ",
+        "QFA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 22,
+      "standNumber": 148,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.548183098,
+        "longitude": 139.765908569
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "CAL",
+        "KAL",
+        "AFR",
+        "CES",
+        "HAL",
+        "JAL",
+        "ANA",
+        "ITY",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "hawaiian_a330",
+        "airline": "Hawaiian Airlines",
+        "airlineIcao": "HAL",
+        "aircraftType": "A330-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a330-200_Hawaiian_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 23,
+      "standNumber": 149,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.547864921,
+        "longitude": 139.765208066
+      },
+      "rotation": {
+        "headingDeg": 150.2,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "XAX",
+        "CPA",
+        "UAL",
+        "ANA",
+        "JAL",
+        "AFR"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 24,
+      "standNumber": 15,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.54960601,
+        "longitude": 139.78228882
+      },
+      "rotation": {
+        "headingDeg": 61.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 25,
+      "standNumber": 16,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.550221242,
+        "longitude": 139.781854302
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 26,
+      "standNumber": 24,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 30.1,
+      "position": {
+        "latitude": 35.55284746,
+        "longitude": 139.781807363
+      },
+      "rotation": {
+        "headingDeg": 137.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 27,
+      "standNumber": 4,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 31.1,
+      "position": {
+        "latitude": 35.544678457,
+        "longitude": 139.785849452
+      },
+      "rotation": {
+        "headingDeg": 331.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 28,
+      "standNumber": 406,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.558735244,
+        "longitude": 139.784182012
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 29,
+      "standNumber": 407,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.558189414,
+        "longitude": 139.784568697
+      },
+      "rotation": {
+        "headingDeg": 239.804,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 30,
+      "standNumber": 408,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557642579,
+        "longitude": 139.784955829
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 31,
+      "standNumber": 503,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.561410077,
+        "longitude": 139.784592837
+      },
+      "rotation": {
+        "headingDeg": 59.827,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 32,
+      "standNumber": 504,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.560865588,
+        "longitude": 139.784981757
+      },
+      "rotation": {
+        "headingDeg": 60.084,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 33,
+      "standNumber": 506,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.558998436,
+        "longitude": 139.786335826
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ",
+        "ADO",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 34,
+      "standNumber": 53,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 31.0,
+      "position": {
+        "latitude": 35.555533022,
+        "longitude": 139.787359536
+      },
+      "rotation": {
+        "headingDeg": 149.67,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SNJ",
+        "ADO",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 35,
+      "standNumber": 57,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.554633476,
+        "longitude": 139.788770378
+      },
+      "rotation": {
+        "headingDeg": 329.757,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 36,
+      "standNumber": 58,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.554065853,
+        "longitude": 139.788001031
+      },
+      "rotation": {
+        "headingDeg": 284.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 37,
+      "standNumber": 59,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.553248785,
+        "longitude": 139.788432419
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 38,
+      "standNumber": 60,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552699938,
+        "longitude": 139.788822681
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 39,
+      "standNumber": 61,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552157126,
+        "longitude": 139.789208919
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 40,
+      "standNumber": 62,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551611967,
+        "longitude": 139.789595157
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 41,
+      "standNumber": 63,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551065467,
+        "longitude": 139.789983183
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 42,
+      "standNumber": 64,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.550520979,
+        "longitude": 139.790370315
+      },
+      "rotation": {
+        "headingDeg": 239.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 43,
+      "standNumber": 65,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54997582,
+        "longitude": 139.790757895
+      },
+      "rotation": {
+        "headingDeg": 239.6,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 44,
+      "standNumber": 66,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.549255311,
+        "longitude": 139.79149729
+      },
+      "rotation": {
+        "headingDeg": 188.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 45,
+      "standNumber": 69,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.548648797,
+        "longitude": 139.793827236
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 46,
+      "standNumber": 71,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54813683,
+        "longitude": 139.792792797
+      },
+      "rotation": {
+        "headingDeg": 323.35,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 47,
+      "standNumber": 72,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.547803566,
+        "longitude": 139.792129844
+      },
+      "rotation": {
+        "headingDeg": 329.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 48,
+      "standNumber": 73,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 31.1,
+      "position": {
+        "latitude": 35.547457896,
+        "longitude": 139.79144454
+      },
+      "rotation": {
+        "headingDeg": 329.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 49,
+      "standNumber": 8,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545902885,
+        "longitude": 139.784712642
+      },
+      "rotation": {
+        "headingDeg": 89.903,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 50,
+      "standNumber": 9,
+      "bglType": 10,
+      "kind": "aircraft",
+      "radiusMeters": 33.1,
+      "position": {
+        "latitude": 35.546577126,
+        "longitude": 139.784416258
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 51,
+      "standNumber": 1,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.545639358,
+        "longitude": 139.787752479
+      },
+      "rotation": {
+        "headingDeg": 329.762,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SFJ",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 52,
+      "standNumber": 14,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.548904277,
+        "longitude": 139.782380909
+      },
+      "rotation": {
+        "headingDeg": 102.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 53,
+      "standNumber": 17,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.550687276,
+        "longitude": 139.781193137
+      },
+      "rotation": {
+        "headingDeg": 27.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 54,
+      "standNumber": 18,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.550868325,
+        "longitude": 139.780603498
+      },
+      "rotation": {
+        "headingDeg": 58.2,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 55,
+      "standNumber": 19,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.551304854,
+        "longitude": 139.780123383
+      },
+      "rotation": {
+        "headingDeg": 74.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SKY",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 56,
+      "standNumber": 2,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.545334928,
+        "longitude": 139.787140936
+      },
+      "rotation": {
+        "headingDeg": 329.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SFJ",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 57,
+      "standNumber": 22,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.552186966,
+        "longitude": 139.780788571
+      },
+      "rotation": {
+        "headingDeg": 149.7,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SKY",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 58,
+      "standNumber": 23,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.55247061,
+        "longitude": 139.78126511
+      },
+      "rotation": {
+        "headingDeg": 149.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JLJ",
+        "JTA"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 59,
+      "standNumber": 3,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.54501608,
+        "longitude": 139.786474854
+      },
+      "rotation": {
+        "headingDeg": 329.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SFJ",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 60,
+      "standNumber": 5,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.544473939,
+        "longitude": 139.785159677
+      },
+      "rotation": {
+        "headingDeg": 27.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 61,
+      "standNumber": 54,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.555800907,
+        "longitude": 139.788001478
+      },
+      "rotation": {
+        "headingDeg": 149.914,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ADO",
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 62,
+      "standNumber": 55,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.5560413,
+        "longitude": 139.788597822
+      },
+      "rotation": {
+        "headingDeg": 149.69,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ADO",
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 63,
+      "standNumber": 56,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.554951318,
+        "longitude": 139.78937611
+      },
+      "rotation": {
+        "headingDeg": 330.136,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ADO",
+        "ANA",
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 64,
+      "standNumber": 7,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.545316488,
+        "longitude": 139.784578979
+      },
+      "rotation": {
+        "headingDeg": 77.5,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 65,
+      "standNumber": 20,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.551722944,
+        "longitude": 139.779939204
+      },
+      "rotation": {
+        "headingDeg": 107.4,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SKY",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 66,
+      "standNumber": 21,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.552001223,
+        "longitude": 139.780244976
+      },
+      "rotation": {
+        "headingDeg": 149.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SKY",
+        "JTA",
+        "JLJ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 67,
+      "standNumber": 6,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.54489404,
+        "longitude": 139.784768075
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 68,
+      "standNumber": 68,
+      "bglType": 9,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.549768955,
+        "longitude": 139.79298234
+      },
+      "rotation": {
+        "headingDeg": 160.268,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 69,
+      "standNumber": 70,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.548320897,
+        "longitude": 139.793350697
+      },
+      "rotation": {
+        "headingDeg": 330.102,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 70,
+      "standNumber": 67,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.549734421,
+        "longitude": 139.79245171
+      },
+      "rotation": {
+        "headingDeg": 154.402,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 71,
+      "standNumber": 67,
+      "bglType": 8,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.549396798,
+        "longitude": 139.79226172
+      },
+      "rotation": {
+        "headingDeg": 137.051,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 72,
+      "standNumber": 101,
+      "bglType": 5,
+      "kind": "cargo",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543434247,
+        "longitude": 139.775590897
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 73,
+      "standNumber": 401,
+      "bglType": 5,
+      "kind": "cargo",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.559889935,
+        "longitude": 139.783295542
+      },
+      "rotation": {
+        "headingDeg": 239.6,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ"
+      ],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 74,
+      "standNumber": 402,
+      "bglType": 5,
+      "kind": "cargo",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.559322983,
+        "longitude": 139.783662111
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 75,
+      "standNumber": 0,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.561521389,
+        "longitude": 139.782139063
+      },
+      "rotation": {
+        "headingDeg": 239.6,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 76,
+      "standNumber": 0,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.560698621,
+        "longitude": 139.782724679
+      },
+      "rotation": {
+        "headingDeg": 239.6,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 77,
+      "standNumber": 1,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.556471795,
+        "longitude": 139.785724282
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 78,
+      "standNumber": 2,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557055511,
+        "longitude": 139.785309881
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 79,
+      "standNumber": 102,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543108694,
+        "longitude": 139.774857759
+      },
+      "rotation": {
+        "headingDeg": 149.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 80,
+      "standNumber": 103,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542758331,
+        "longitude": 139.774139374
+      },
+      "rotation": {
+        "headingDeg": 149.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "DLH"
+      ],
+      "aircraft": {
+        "modelId": "lufthansa_747",
+        "airline": "Lufthansa",
+        "airlineIcao": "DLH",
+        "aircraftType": "B747-400",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_747-400_by_JAaMDG_%26_Lufthansa_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 81,
+      "standNumber": 104,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542412996,
+        "longitude": 139.773412943
+      },
+      "rotation": {
+        "headingDeg": 149.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 82,
+      "standNumber": 121,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.544510148,
+        "longitude": 139.773670882
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "AFR"
+      ],
+      "aircraft": {
+        "modelId": "airfrance_777",
+        "airline": "Air France",
+        "airlineIcao": "AFR",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_Air_France.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 83,
+      "standNumber": 122,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545107611,
+        "longitude": 139.773285538
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 84,
+      "standNumber": 123,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.546438321,
+        "longitude": 139.772396386
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "APJ",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 85,
+      "standNumber": 124,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.546903014,
+        "longitude": 139.772066921
+      },
+      "rotation": {
+        "headingDeg": 59.914,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "APJ",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 86,
+      "standNumber": 131,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.544964783,
+        "longitude": 139.774632007
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "CSH",
+        "DAL",
+        "CPA",
+        "SIA",
+        "PAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 87,
+      "standNumber": 132,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545548499,
+        "longitude": 139.774215817
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "THY",
+        "HVN",
+        "CPA",
+        "SIA",
+        "PAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 88,
+      "standNumber": 133,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.546838976,
+        "longitude": 139.773243964
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "APJ",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 89,
+      "standNumber": 134,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.547291264,
+        "longitude": 139.772888571
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "APJ",
+        "CQH"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 90,
+      "standNumber": 151,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551633425,
+        "longitude": 139.769817442
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "ACA",
+        "UAL",
+        "DAL",
+        "AAL"
+      ],
+      "aircraft": {
+        "modelId": "united_777",
+        "airline": "United Airlines",
+        "airlineIcao": "UAL",
+        "aircraftType": "B777-300ER",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_777-300ER_United_Airlines_(Continental_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 91,
+      "standNumber": 152,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551344752,
+        "longitude": 139.769153595
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "BAW",
+        "AAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 92,
+      "standNumber": 153,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551012158,
+        "longitude": 139.768508971
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "DAL",
+        "GIA",
+        "AAL",
+        "UAL"
+      ],
+      "aircraft": {
+        "modelId": "garuda_a330",
+        "airline": "Garuda Indonesia",
+        "airlineIcao": "GIA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Garuda_Indonesia.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 93,
+      "standNumber": 154,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.550700016,
+        "longitude": 139.767858535
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "CCA",
+        "CES",
+        "DAL",
+        "AAL",
+        "UAL"
+      ],
+      "aircraft": {
+        "modelId": "airchina_a330",
+        "airline": "Air China",
+        "airlineIcao": "CCA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Air_China.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 94,
+      "standNumber": 155,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.55039458,
+        "longitude": 139.767201841
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL",
+        "CCA",
+        "CES",
+        "EVA",
+        "UAL",
+        "AAL",
+        "DAL"
+      ],
+      "aircraft": {
+        "modelId": "airchina_a330",
+        "airline": "Air China",
+        "airlineIcao": "CCA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Air_China.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 95,
+      "standNumber": 2,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.541539267,
+        "longitude": 139.795821905
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 96,
+      "standNumber": 201,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.53445857,
+        "longitude": 139.792164266
+      },
+      "rotation": {
+        "headingDeg": 20.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 97,
+      "standNumber": 202,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.534950085,
+        "longitude": 139.791813791
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 98,
+      "standNumber": 203,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.535483845,
+        "longitude": 139.791397154
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 99,
+      "standNumber": 204,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.536029339,
+        "longitude": 139.791011363
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 100,
+      "standNumber": 205,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.53657718,
+        "longitude": 139.790624231
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 101,
+      "standNumber": 206,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.537122004,
+        "longitude": 139.790238887
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 102,
+      "standNumber": 207,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.537668839,
+        "longitude": 139.789852202
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 103,
+      "standNumber": 208,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.538215674,
+        "longitude": 139.789465964
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 104,
+      "standNumber": 209,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.538784303,
+        "longitude": 139.789128453
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 105,
+      "standNumber": 210,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.539331138,
+        "longitude": 139.788739979
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 106,
+      "standNumber": 211,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.539875627,
+        "longitude": 139.7883524
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 107,
+      "standNumber": 212,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.540546179,
+        "longitude": 139.78787452
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 108,
+      "standNumber": 213,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.541089326,
+        "longitude": 139.787487388
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 109,
+      "standNumber": 214,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.541635826,
+        "longitude": 139.787097573
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 110,
+      "standNumber": 3,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.540970974,
+        "longitude": 139.796226025
+      },
+      "rotation": {
+        "headingDeg": 239.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 111,
+      "standNumber": 301,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.562680103,
+        "longitude": 139.777929336
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 112,
+      "standNumber": 302,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.56299828,
+        "longitude": 139.778596759
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 113,
+      "standNumber": 303,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.563313439,
+        "longitude": 139.779264182
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 114,
+      "standNumber": 304,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.563594066,
+        "longitude": 139.779951721
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 115,
+      "standNumber": 305,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.563909896,
+        "longitude": 139.780540019
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 116,
+      "standNumber": 31,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.553580374,
+        "longitude": 139.779940099
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 117,
+      "standNumber": 311,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.562981516,
+        "longitude": 139.77732718
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 118,
+      "standNumber": 312,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.563243702,
+        "longitude": 139.777979851
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 119,
+      "standNumber": 313,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.563558862,
+        "longitude": 139.778644145
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 120,
+      "standNumber": 314,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.563862622,
+        "longitude": 139.779320508
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 121,
+      "standNumber": 315,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.564270318,
+        "longitude": 139.779896289
+      },
+      "rotation": {
+        "headingDeg": 150.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 122,
+      "standNumber": 33,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.554483607,
+        "longitude": 139.779210985
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 123,
+      "standNumber": 331,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.566388257,
+        "longitude": 139.780849814
+      },
+      "rotation": {
+        "headingDeg": 44.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 124,
+      "standNumber": 332,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.565272793,
+        "longitude": 139.782121181
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 125,
+      "standNumber": 333,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.564796031,
+        "longitude": 139.782535136
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 126,
+      "standNumber": 34,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.555030107,
+        "longitude": 139.778822511
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 127,
+      "standNumber": 341,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.566972643,
+        "longitude": 139.781156927
+      },
+      "rotation": {
+        "headingDeg": 225.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 128,
+      "standNumber": 342,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.566582382,
+        "longitude": 139.781639725
+      },
+      "rotation": {
+        "headingDeg": 225.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 129,
+      "standNumber": 343,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.56546323,
+        "longitude": 139.782787263
+      },
+      "rotation": {
+        "headingDeg": 225.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 130,
+      "standNumber": 344,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.565116554,
+        "longitude": 139.783379138
+      },
+      "rotation": {
+        "headingDeg": 224.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "china_airlines_a330",
+        "airline": "China Airlines",
+        "airlineIcao": "CAL",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Airlines.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 131,
+      "standNumber": 35,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.555577278,
+        "longitude": 139.778435379
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 132,
+      "standNumber": 351,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.565139689,
+        "longitude": 139.770980626
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 133,
+      "standNumber": 352,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.565646961,
+        "longitude": 139.771499634
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 134,
+      "standNumber": 353,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.566146858,
+        "longitude": 139.771987796
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 135,
+      "standNumber": 354,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.56672655,
+        "longitude": 139.772384763
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 136,
+      "standNumber": 355,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.567316972,
+        "longitude": 139.772977531
+      },
+      "rotation": {
+        "headingDeg": 335.533,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 137,
+      "standNumber": 36,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.556120761,
+        "longitude": 139.778048694
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 138,
+      "standNumber": 361,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.56562148,
+        "longitude": 139.770403057
+      },
+      "rotation": {
+        "headingDeg": 125.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 139,
+      "standNumber": 362,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.566161945,
+        "longitude": 139.770950228
+      },
+      "rotation": {
+        "headingDeg": 125.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 140,
+      "standNumber": 363,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.566669554,
+        "longitude": 139.771484435
+      },
+      "rotation": {
+        "headingDeg": 125.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 141,
+      "standNumber": 364,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.567241535,
+        "longitude": 139.771865755
+      },
+      "rotation": {
+        "headingDeg": 125.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 142,
+      "standNumber": 365,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.567725673,
+        "longitude": 139.772326648
+      },
+      "rotation": {
+        "headingDeg": 172.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 143,
+      "standNumber": 366,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.56779474,
+        "longitude": 139.773345888
+      },
+      "rotation": {
+        "headingDeg": 172.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 144,
+      "standNumber": 37,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.556669272,
+        "longitude": 139.777659774
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 145,
+      "standNumber": 38,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557213761,
+        "longitude": 139.777272642
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 146,
+      "standNumber": 39,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557760932,
+        "longitude": 139.776885062
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 147,
+      "standNumber": 40,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.55830542,
+        "longitude": 139.776498824
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 148,
+      "standNumber": 41,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.558849238,
+        "longitude": 139.776112586
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 149,
+      "standNumber": 501,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.562476255,
+        "longitude": 139.783870429
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 150,
+      "standNumber": 502,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.561978035,
+        "longitude": 139.784249067
+      },
+      "rotation": {
+        "headingDeg": 59.651,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ADO",
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 151,
+      "standNumber": 505,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.559490621,
+        "longitude": 139.785947353
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ",
+        "ADO",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 152,
+      "standNumber": 507,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.558449589,
+        "longitude": 139.786721617
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ",
+        "ADO",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 153,
+      "standNumber": 508,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557905771,
+        "longitude": 139.787111431
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ",
+        "ADO",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 154,
+      "standNumber": 509,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.557362288,
+        "longitude": 139.787498116
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ADO"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 155,
+      "standNumber": 601,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 19.1,
+      "position": {
+        "latitude": 35.544147715,
+        "longitude": 139.793850929
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SFJ"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 156,
+      "standNumber": 603,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543219335,
+        "longitude": 139.794509858
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SFJ"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 157,
+      "standNumber": 604,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542662442,
+        "longitude": 139.79500562
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 158,
+      "standNumber": 605,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542096831,
+        "longitude": 139.795407951
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 159,
+      "standNumber": 701,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545624271,
+        "longitude": 139.795331955
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 160,
+      "standNumber": 702,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54506503,
+        "longitude": 139.795692265
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 161,
+      "standNumber": 703,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54450009,
+        "longitude": 139.796052128
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 162,
+      "standNumber": 704,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543976724,
+        "longitude": 139.796471
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 163,
+      "standNumber": 705,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543453693,
+        "longitude": 139.796906412
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 164,
+      "standNumber": 706,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542886071,
+        "longitude": 139.797275215
+      },
+      "rotation": {
+        "headingDeg": 60.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 165,
+      "standNumber": 707,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54232683,
+        "longitude": 139.797673523
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 166,
+      "standNumber": 708,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54066956,
+        "longitude": 139.798807651
+      },
+      "rotation": {
+        "headingDeg": 60.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 167,
+      "standNumber": 709,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.540093556,
+        "longitude": 139.799153209
+      },
+      "rotation": {
+        "headingDeg": 60.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 168,
+      "standNumber": 710,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.539555773,
+        "longitude": 139.799571633
+      },
+      "rotation": {
+        "headingDeg": 60.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 169,
+      "standNumber": 711,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.539003909,
+        "longitude": 139.799965024
+      },
+      "rotation": {
+        "headingDeg": 60.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 170,
+      "standNumber": 712,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.538450368,
+        "longitude": 139.800358415
+      },
+      "rotation": {
+        "headingDeg": 60.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA",
+        "JAL"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 171,
+      "standNumber": 801,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.545609184,
+        "longitude": 139.796091467
+      },
+      "rotation": {
+        "headingDeg": 239.894,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 172,
+      "standNumber": 802,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 26.0,
+      "position": {
+        "latitude": 35.545052625,
+        "longitude": 139.796436131
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 173,
+      "standNumber": 803,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.54449372,
+        "longitude": 139.796796888
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 174,
+      "standNumber": 804,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 26.0,
+      "position": {
+        "latitude": 35.543994494,
+        "longitude": 139.797292203
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 175,
+      "standNumber": 805,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.543439277,
+        "longitude": 139.797661453
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 176,
+      "standNumber": 806,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.542855226,
+        "longitude": 139.798023999
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 177,
+      "standNumber": 807,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 26.0,
+      "position": {
+        "latitude": 35.542325154,
+        "longitude": 139.798427671
+      },
+      "rotation": {
+        "headingDeg": 240.129,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 178,
+      "standNumber": 808,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.540671572,
+        "longitude": 139.799598455
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 179,
+      "standNumber": 809,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.540117025,
+        "longitude": 139.799981564
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 180,
+      "standNumber": 810,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.539561473,
+        "longitude": 139.800370485
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_777",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 181,
+      "standNumber": 811,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.5390542,
+        "longitude": 139.800843447
+      },
+      "rotation": {
+        "headingDeg": 239.229,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_767",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 182,
+      "standNumber": 82,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.55292055,
+        "longitude": 139.790627807
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 183,
+      "standNumber": 83,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.551697128,
+        "longitude": 139.791502655
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 184,
+      "standNumber": 901,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552184284,
+        "longitude": 139.758117646
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 185,
+      "standNumber": 902,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552718714,
+        "longitude": 139.758577645
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 186,
+      "standNumber": 903,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.553253479,
+        "longitude": 139.759035856
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 187,
+      "standNumber": 904,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.553786568,
+        "longitude": 139.75949809
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 188,
+      "standNumber": 905,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.554325022,
+        "longitude": 139.759953618
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 189,
+      "standNumber": 906,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.554860123,
+        "longitude": 139.76041317
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 190,
+      "standNumber": 907,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.555394553,
+        "longitude": 139.760872275
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_767",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B767-400",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Boeing_767-400_Japan_Airlines.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 191,
+      "standNumber": 908,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.555929318,
+        "longitude": 139.761331826
+      },
+      "rotation": {
+        "headingDeg": 305.05,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "jal_777",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B777-300",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/B777-300_JAL_Tsurumaru.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 192,
+      "standNumber": 951,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.55920396,
+        "longitude": 139.761120379
+      },
+      "rotation": {
+        "headingDeg": 55.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 193,
+      "standNumber": 952,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.559742413,
+        "longitude": 139.760666192
+      },
+      "rotation": {
+        "headingDeg": 55.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 194,
+      "standNumber": 953,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.560280196,
+        "longitude": 139.760212451
+      },
+      "rotation": {
+        "headingDeg": 55.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 195,
+      "standNumber": 954,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.560817309,
+        "longitude": 139.759756476
+      },
+      "rotation": {
+        "headingDeg": 55.5,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 196,
+      "standNumber": 955,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.561354086,
+        "longitude": 139.759302735
+      },
+      "rotation": {
+        "headingDeg": 55.3,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 197,
+      "standNumber": 956,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.561891869,
+        "longitude": 139.758847207
+      },
+      "rotation": {
+        "headingDeg": 55.6,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 198,
+      "standNumber": 981,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.550829768,
+        "longitude": 139.755480587
+      },
+      "rotation": {
+        "headingDeg": 215.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "QFA"
+      ],
+      "aircraft": {
+        "modelId": "china_eastern_a330",
+        "airline": "China Eastern Airlines",
+        "airlineIcao": "CES",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_China_Eastern_(new_design).glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 199,
+      "standNumber": 982,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.551709197,
+        "longitude": 139.755245894
+      },
+      "rotation": {
+        "headingDeg": 296.957,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 200,
+      "standNumber": 983,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552251339,
+        "longitude": 139.755472094
+      },
+      "rotation": {
+        "headingDeg": 305.278,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "hawaiian_a330",
+        "airline": "Hawaiian Airlines",
+        "airlineIcao": "HAL",
+        "aircraftType": "A330-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a330-200_Hawaiian_Airlines.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 201,
+      "standNumber": 984,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 28.0,
+      "position": {
+        "latitude": 35.552787445,
+        "longitude": 139.755919129
+      },
+      "rotation": {
+        "headingDeg": 305.278,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "airchina_a330",
+        "airline": "Air China",
+        "airlineIcao": "CCA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Air_China.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 202,
+      "standNumber": 985,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 27.0,
+      "position": {
+        "latitude": 35.553269573,
+        "longitude": 139.756498039
+      },
+      "rotation": {
+        "headingDeg": 305.488,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "garuda_a330",
+        "airline": "Garuda Indonesia",
+        "airlineIcao": "GIA",
+        "aircraftType": "A330-300",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_A330-300_(by_Jeffa_%26_Garuda_Indonesia.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 203,
+      "standNumber": 991,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.554126874,
+        "longitude": 139.75691244
+      },
+      "rotation": {
+        "headingDeg": 305.182,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 204,
+      "standNumber": 992,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.554550327,
+        "longitude": 139.757370204
+      },
+      "rotation": {
+        "headingDeg": 305.2,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 205,
+      "standNumber": 993,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.555042177,
+        "longitude": 139.757797122
+      },
+      "rotation": {
+        "headingDeg": 305.079,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 206,
+      "standNumber": 994,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 23.0,
+      "position": {
+        "latitude": 35.555526651,
+        "longitude": 139.758194089
+      },
+      "rotation": {
+        "headingDeg": 303.706,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "vietjet_a321",
+        "airline": "VietJet Air",
+        "airlineIcao": "VJC",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/Airbus_a321-211__Vietjet.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 207,
+      "standNumber": 149,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 18.0,
+      "position": {
+        "latitude": 35.547961481,
+        "longitude": 139.764558524
+      },
+      "rotation": {
+        "headingDeg": 150.2,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "CAL",
+        "HKE",
+        "APJ",
+        "ANA",
+        "JAL",
+        "TTW"
+      ],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 208,
+      "standNumber": 32,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.553960577,
+        "longitude": 139.779645503
+      },
+      "rotation": {
+        "headingDeg": 59.9,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "JTA",
+        "JLJ",
+        "SKY"
+      ],
+      "aircraft": {
+        "modelId": "jal_737ja",
+        "airline": "Japan Airlines",
+        "airlineIcao": "JAL",
+        "aircraftType": "B737-800 (737JA)",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737JA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 209,
+      "standNumber": 401,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.560209118,
+        "longitude": 139.78304252
+      },
+      "rotation": {
+        "headingDeg": 239.5,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SNJ"
+      ],
+      "aircraft": {
+        "modelId": "solaseed_737",
+        "airline": "Solaseed Air",
+        "airlineIcao": "SNJ",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Boeing_737-800__Spice9__Solaseed_Air.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 210,
+      "standNumber": 602,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.543682687,
+        "longitude": 139.794178605
+      },
+      "rotation": {
+        "headingDeg": 240.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "SFJ"
+      ],
+      "aircraft": {
+        "modelId": "jetstar_a320",
+        "airline": "Jetstar",
+        "airlineIcao": "JJP",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Jetstar.glb",
+        "assignment": "generic",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 211,
+      "standNumber": 81,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.55356428,
+        "longitude": 139.790399373
+      },
+      "rotation": {
+        "headingDeg": 59.8,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 212,
+      "standNumber": 84,
+      "bglType": 4,
+      "kind": "aircraft",
+      "radiusMeters": 22.0,
+      "position": {
+        "latitude": 35.551215336,
+        "longitude": 139.792068154
+      },
+      "rotation": {
+        "headingDeg": 60.1,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_a321",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "A321-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/Airbus_a321-211__ANA_(new_design).glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 213,
+      "standNumber": 909,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 14.0,
+      "position": {
+        "latitude": 35.556323603,
+        "longitude": 139.761754721
+      },
+      "rotation": {
+        "headingDeg": 305.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [
+        "ZZZ",
+        "JAL",
+        "ANA"
+      ],
+      "aircraft": {
+        "modelId": "ana_737",
+        "airline": "All Nippon Airways",
+        "airlineIcao": "ANA",
+        "aircraftType": "B737-800",
+        "modelUrl": "https://raw.githubusercontent.com/supermanone-boop/model/main/737_ANA.glb",
+        "assignment": "icao",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 214,
+      "standNumber": 961,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562058836,
+        "longitude": 139.756823033
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 215,
+      "standNumber": 962,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562220775,
+        "longitude": 139.757169485
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 216,
+      "standNumber": 963,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562387742,
+        "longitude": 139.757517725
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 217,
+      "standNumber": 964,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562550016,
+        "longitude": 139.75786373
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 218,
+      "standNumber": 965,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562716313,
+        "longitude": 139.758209288
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 219,
+      "standNumber": 966,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.562880263,
+        "longitude": 139.758554846
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 220,
+      "standNumber": 967,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.563042536,
+        "longitude": 139.758901298
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 221,
+      "standNumber": 968,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.563207828,
+        "longitude": 139.759247303
+      },
+      "rotation": {
+        "headingDeg": 330.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 222,
+      "standNumber": 969,
+      "bglType": 3,
+      "kind": "aircraft",
+      "radiusMeters": 12.0,
+      "position": {
+        "latitude": 35.563388877,
+        "longitude": 139.759626836
+      },
+      "rotation": {
+        "headingDeg": 340.0,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": {
+        "modelId": "peach_a320",
+        "airline": "Peach Aviation",
+        "airlineIcao": "APJ",
+        "aircraftType": "A320-200",
+        "modelUrl": "https://huggingface.co/supermanone-boop/oo/resolve/main/airbus_a320-214(Easyjet)_Peach_Aviation.glb",
+        "assignment": "substitute",
+        "special": false
+      }
+    },
+    {
+      "bglIndex": 223,
+      "standNumber": 29,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.548701771,
+        "longitude": 139.770081192
+      },
+      "rotation": {
+        "headingDeg": 105.08,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 224,
+      "standNumber": 44,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.549228825,
+        "longitude": 139.771386981
+      },
+      "rotation": {
+        "headingDeg": 129.123,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 225,
+      "standNumber": 45,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.540081151,
+        "longitude": 139.787826687
+      },
+      "rotation": {
+        "headingDeg": 305.183,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 226,
+      "standNumber": 46,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.540157259,
+        "longitude": 139.787994325
+      },
+      "rotation": {
+        "headingDeg": 273.394,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 227,
+      "standNumber": 47,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.540229678,
+        "longitude": 139.788177609
+      },
+      "rotation": {
+        "headingDeg": 351.101,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 228,
+      "standNumber": 48,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.540321209,
+        "longitude": 139.788360447
+      },
+      "rotation": {
+        "headingDeg": 313.302,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 229,
+      "standNumber": 49,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.540363453,
+        "longitude": 139.788467288
+      },
+      "rotation": {
+        "headingDeg": 11.455,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 230,
+      "standNumber": 50,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.54049287,
+        "longitude": 139.788360447
+      },
+      "rotation": {
+        "headingDeg": 299.2,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 231,
+      "standNumber": 56,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 5.0,
+      "position": {
+        "latitude": 35.54022599,
+        "longitude": 139.78855893
+      },
+      "rotation": {
+        "headingDeg": 198.997,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 232,
+      "standNumber": 995,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.556051023,
+        "longitude": 139.758451134
+      },
+      "rotation": {
+        "headingDeg": 226.024,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 233,
+      "standNumber": 996,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.555980951,
+        "longitude": 139.758568257
+      },
+      "rotation": {
+        "headingDeg": 224.238,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 234,
+      "standNumber": 997,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.555870645,
+        "longitude": 139.758682698
+      },
+      "rotation": {
+        "headingDeg": 221.85,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 235,
+      "standNumber": 998,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.562761575,
+        "longitude": 139.760286659
+      },
+      "rotation": {
+        "headingDeg": 146.647,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 236,
+      "standNumber": 999,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.562153384,
+        "longitude": 139.777402729
+      },
+      "rotation": {
+        "headingDeg": 238.421,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 237,
+      "standNumber": 1000,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.54692179,
+        "longitude": 139.790878594
+      },
+      "rotation": {
+        "headingDeg": 329.27,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 238,
+      "standNumber": 1001,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.554509759,
+        "longitude": 139.780050516
+      },
+      "rotation": {
+        "headingDeg": 328.714,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    },
+    {
+      "bglIndex": 239,
+      "standNumber": 1002,
+      "bglType": 13,
+      "kind": "vehicle",
+      "radiusMeters": 2.5,
+      "position": {
+        "latitude": 35.55874832,
+        "longitude": 139.783282578
+      },
+      "rotation": {
+        "headingDeg": 242.487,
+        "pitchDeg": 0,
+        "rollDeg": 0
+      },
+      "allowedAirlineIcao": [],
+      "aircraft": null
+    }
+  ]
+}
