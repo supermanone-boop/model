@@ -1,21 +1,35 @@
-GeoFS Streetlights v6.0.0 - QA Summary
+GeoFS Streetlights v9.0.0 - QA Summary
 
-PASS: Node.js syntax check (`node --check GeoFS_Streetlights.js`)
-PASS: residential-road candidate generation
-PASS: Japanese 4-lane road selects 12 m wide fixture
-PASS: cached road-width metadata is respected; imperial ft is converted to metres
-PASS: opposing parallel one-way carriageways select the median double-arm fixture
-PASS: major junction high-mast is aligned to the shared road node
-PASS: 3,000 ft switches to lights-only LOD
-PASS: 2,880 ft restores poles; hysteresis holds between thresholds
-PASS: 10 GLB files have valid glTF 2.0 headers/chunks and buffer/accessor bounds
-PASS: position/normal/UV/index data are finite and indices in range
-PASS: no degenerate triangles or invalid/zero normals
-PASS: all triangle winding agrees with authored normals
-PASS: every JavaScript asset reference exists in this package
-PASS: no UI panel/control is created
+PASS: Node.js syntax check (node --check GeoFS_Streetlights.js)
+PASS: Runtime source inspection confirms Cesium VERSION="1.136.0".
+PASS: Existing camera runtime source inspected: controls.mouseHandler, mobile Follow dragStart/dragRotate, camera.setFOV, increaseFOV/decreaseFOV and Hammer pinch handling.
+PASS: Horizontal inversion is scoped to non-Free camera rotation input.
+PASS: Follow's special mobile dragRotate path mirrors pointer displacement about the touch start point.
+PASS: Free mode bypasses the camera swipe and pinch overrides.
+PASS: Pinch FOV scaling uses startFOV * (1 / scale)^1.55.
+PASS: Standard FOV step zoom uses 1.45x the original step when no explicit step is supplied.
+PASS: Original mouse handler, dragRotate, setFOV, increaseFOV and decreaseFOV are restored on destroy.
+PASS: Touch listeners are removed on destroy.
+PASS: Bloom stage parameters are restored whenever the add-on is inactive and on destroy.
+PASS: HDR and GeoFS rendering quality settings are not forced.
+PASS: Ground photometric texture increased to 384x384 with an asymmetric forward throw and hot spot.
+PASS: GroundPrimitive material includes an emissive contribution for night-time spill.
+PASS: High-resolution 256x256 three-layer emitter sprites and distance-dependent scaling/fading are present.
+PASS: All 10 v8 GLB assets retained byte-for-byte unchanged.
+PASS: All 10 GLBs validate as glTF 2.0 containers with bounded JSON/BIN chunks and valid JSON.
+PASS: Archive integrity check.
 
-Not verified: real GeoFS in-browser rendering, actual LivingWorld DB on the user's device,
-GPU-driver-specific GroundPrimitive translucency, true dynamic global illumination or shadows.
-The currently inspected LivingWorld cache does not preserve road width or existing lamp positions;
-road width is estimated from per-direction lane count unless a future cache provides `width`.
+Formula checks:
+- A +40px horizontal pointer movement becomes -40px for Follow dragRotate, reversing the prior world-drag direction.
+- At pinch scale 1.20, FOV ratio changes from 0.8333 (original) to about 0.786 (v9), providing a stronger zoom-in response.
+- Default FOV step multiplier is 1.45.
+
+Not verified:
+- Actual rendering in a live GeoFS session on the user's Android device/GPU.
+- Whether the new Bloom tuning gives the preferred visual intensity in the user's scene and quality preset.
+- Live touch interaction and zoom feel on the user's exact browser. The patch follows the inspected runtime API but needs an in-simulator check.
+- Real-world streetlight coordinates/photometry; candidates are inferred from LivingWorld road geometry.
+- Physical illumination, dynamic object lighting, cast shadows or full HDR light transport.
+PASS: Node VM camera harness exercised mouse swipe inversion, Follow mobile drag mirroring, pinch response, stepped FOV sensitivity, Free-mode bypass and full restoration.
+PASS: Node VM Bloom harness exercised inactive-state preservation, night activation, automatic parameter restoration and destroy restoration.
+PASS: Camera installation retry is capped at 60 one-second attempts.
