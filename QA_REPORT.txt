@@ -1,0 +1,21 @@
+GeoFS Streetlights v6.0.0 - QA Summary
+
+PASS: Node.js syntax check (`node --check GeoFS_Streetlights.js`)
+PASS: residential-road candidate generation
+PASS: Japanese 4-lane road selects 12 m wide fixture
+PASS: cached road-width metadata is respected; imperial ft is converted to metres
+PASS: opposing parallel one-way carriageways select the median double-arm fixture
+PASS: major junction high-mast is aligned to the shared road node
+PASS: 3,000 ft switches to lights-only LOD
+PASS: 2,880 ft restores poles; hysteresis holds between thresholds
+PASS: 10 GLB files have valid glTF 2.0 headers/chunks and buffer/accessor bounds
+PASS: position/normal/UV/index data are finite and indices in range
+PASS: no degenerate triangles or invalid/zero normals
+PASS: all triangle winding agrees with authored normals
+PASS: every JavaScript asset reference exists in this package
+PASS: no UI panel/control is created
+
+Not verified: real GeoFS in-browser rendering, actual LivingWorld DB on the user's device,
+GPU-driver-specific GroundPrimitive translucency, true dynamic global illumination or shadows.
+The currently inspected LivingWorld cache does not preserve road width or existing lamp positions;
+road width is estimated from per-direction lane count unless a future cache provides `width`.
