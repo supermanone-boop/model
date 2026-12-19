@@ -4,7 +4,7 @@ const W=window,C=W.Cesium,G=W.geofs;
 if(!C||!G?.api?.viewer){console.error('[GeoFS Streetlights] GeoFS/Cesiumが未起動です。');return;}
 try{W.__GeoFSStreetlights?.destroy?.();}catch(e){}
 const viewer=G.api.viewer,scene=viewer.scene;
-const VERSION='9.1.0';
+const VERSION='9.2.0';
 const RAW='https://raw.githubusercontent.com/supermanone-boop/model/main/';
 const DB='gftraffic2',STORE='tiles',TTL=14*86400000;
 const D2R=Math.PI/180,DAY=86400000,FT=3.280839895;
@@ -171,7 +171,7 @@ function kelvinRGB(k){const t=clamp(k,1800,6500)/100,r=t<=66?255:329.698727446*M
 function surfaceTexture(seed,rough,metal){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');if(!x)throw new Error('Canvas unavailable');const im=x.createImageData(256,256),d=im.data;for(let y=0;y<256;y++)for(let xx=0;xx<256;xx++){const u=xx/256,v=y/256,n=Math.sin((u*173+v*91+seed)*Math.PI*2)*.006+Math.sin((u*31-v*47+seed*.3)*Math.PI*2)*.008+Math.sin(v*9*Math.PI*2)*.004,grain=Math.sin((u*127+seed)*Math.PI*2)*.004,shade=clamp(1+(n+grain)*(.65+rough),.94,1.025),i=(y*256+xx)*4,val=Math.round(250*shade);d[i]=val;d[i+1]=Math.round(val*.998);d[i+2]=Math.round(val*.994);d[i+3]=255;}x.putImageData(im,0,0);if(metal>.5){x.globalAlpha=.035;x.strokeStyle='#e7eef0';for(let i=0;i<40;i++){const y=(i*53+seed*13)%256;x.beginPath();x.moveTo(0,y);x.lineTo(256,y+1);x.stroke();}x.globalAlpha=1;}return c;}
 function makeAppearance(mat,cct,seed){
  const pbr=mat.pbrMetallicRoughness||{},factor=pbr.baseColorFactor||[1,1,1,1],metal=clamp(Number(pbr.metallicFactor)||0,0,1),rough=clamp(Number.isFinite(pbr.roughnessFactor)?pbr.roughnessFactor:.5,.05,1),em=mat.emissiveFactor||[0,0,0],isLED=em.some(v=>v>.02),tex=surfaceTexture(seed,rough,metal),rgb=kelvinRGB(cct),baseColor=new C.Color(factor[0],factor[1],factor[2],factor[3]??1),emissionColor=isLED?new C.Color(rgb[0]*Math.max(.5,em[0]*1.8),rgb[1]*Math.max(.5,em[1]*1.8),rgb[2]*Math.max(.5,em[2]*1.8),1):new C.Color(0,0,0,1);
- const uniform={image:tex,baseColor,emissionColor,specularLevel:clamp(.06+metal*.48+(1-rough)*.10,.05,.75),shine:clamp(12+(1-rough)*96,8,120),lightLevel:isLED?nightLevel*1.55:0};
+ const uniform={image:tex,baseColor,emissionColor,specularLevel:clamp(.06+metal*.48+(1-rough)*.10,.05,.75),shine:clamp(12+(1-rough)*96,8,120),lightLevel:isLED?nightLevel*1.85:0};
  const material=new C.Material({fabric:{uniforms:uniform,components:{diffuse:'texture(image, materialInput.st).rgb * baseColor.rgb',specular:'specularLevel',shininess:'shine',emission:'emissionColor.rgb * lightLevel'}}});
  return new C.MaterialAppearance({material,materialSupport:C.MaterialAppearance.MaterialSupport.TEXTURED,flat:false,closed:true,translucent:false,faceForward:false,renderState:{depthTest:{enabled:true},depthMask:true,cull:{enabled:true,face:C.CullFace.BACK}}});
 }
@@ -205,8 +205,8 @@ function applyBloom(){
   const qualityAllows=G.api?.renderingSettings?.screenEffects!==false;
   const active=qualityAllows&&nightLevel>.025&&emitterBillboards.length>0;
   if(active){
-   bloomStage.contrast=84;
-   bloomStage.brightness=-.12;
+   bloomStage.contrast=76;
+   bloomStage.brightness=-.08;
    bloomStage.delta=1;
    bloomStage.sigma=1.65;
    bloomStage.stepSize=1.0;
@@ -247,12 +247,12 @@ function photometricTexture(kelvin){
   const lateral=Math.exp(-(((Math.abs(u)-.52)/.28)**2)-(((v-.08)/.67)**2));
   const backSpill=Math.exp(-((u/.34)**2+((v+.48)/.30)**2)*2.2);
   const edge=clamp(1-Math.max(Math.abs(u),Math.abs(v))**7,0,1);
-  const a=clamp((.060*broad+.155*forwardThrow+.185*hotSpot+.026*lateral+.012*backSpill)*edge,0,.40),i=(y*384+xx)*4;
+  const a=clamp((.085*broad+.215*forwardThrow+.240*hotSpot+.038*lateral+.018*backSpill)*edge,0,.56),i=(y*384+xx)*4;
   d[i]=Math.round(rgb[0]*255);d[i+1]=Math.round(rgb[1]*255);d[i+2]=Math.round(rgb[2]*255);d[i+3]=Math.round(a*255);
  }
  x.putImageData(im,0,0);photometricCache.set(key,c);return c;
 }
-function spillPolygon(q,head,spacing){const width=clamp((q.roadWidth||q.lanes*3.25)+2.0,5.5,24),length=clamp(spacing*.47,9,23),pts=[],cs=Math.cos(q.heading),sn=Math.sin(q.heading),kx=111320*Math.max(.05,Math.cos(q.lat*D2R));for(let i=0;i<40;i++){const a=i/40*Math.PI*2,lx=head[0]+Math.cos(a)*width*.5,ly=head[1]+Math.sin(a)*length,e=lx*cs-ly*sn,n=lx*sn+ly*cs,lat=q.lat+n/110540,lon=q.lon+e/kx;pts.push(C.Cartesian3.fromDegrees(lon,lat));}return new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(pts),perPositionHeight:false,vertexFormat:C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat});}
+function spillPolygon(q,head,spacing){const width=clamp((q.roadWidth||q.lanes*3.25)+2.8,6,26),length=clamp(spacing*.54,11,27),pts=[],cs=Math.cos(q.heading),sn=Math.sin(q.heading),kx=111320*Math.max(.05,Math.cos(q.lat*D2R));for(let i=0;i<40;i++){const a=i/40*Math.PI*2,lx=head[0]+Math.cos(a)*width*.5,ly=head[1]+Math.sin(a)*length,e=lx*cs-ly*sn,n=lx*sn+ly*cs,lat=q.lat+n/110540,lon=q.lon+e/kx;pts.push(C.Cartesian3.fromDegrees(lon,lat));}return new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(pts),perPositionHeight:false,vertexFormat:C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat});}
 function headWorld(q,head){return C.Matrix4.multiplyByPoint(matrixFor(q),new C.Cartesian3(head[0],head[1],head[2]),new C.Cartesian3());}
 function makeEmitterSprite(){
  if(emitterSprites)return emitterSprites;
@@ -285,26 +285,26 @@ function buildIllumination(items){
  // Photometric ground spill is terrain-conforming and fades with solar elevation.
  let groundSupported=false;try{groundSupported=!highLOD&&!!C.GroundPrimitive&&typeof C.GroundPrimitive.isSupported==='function'&&C.GroundPrimitive.isSupported(scene)&&typeof C.GroundPrimitive.supportsMaterials==='function'&&C.GroundPrimitive.supportsMaterials(scene)&&!!C.MaterialAppearance?.MaterialSupport?.TEXTURED;}catch(e){logger('ground-light capability check failed:',e?.message||e);}
  if(groundSupported){
-  for(const [cct,geoms] of rgbGroups){try{const image=photometricTexture(cct);if(!image)continue;const mat=new C.Material({fabric:{uniforms:{image,intensity:nightLevel*.98},components:{diffuse:'texture(image, materialInput.st).rgb * 0.075',emission:'texture(image, materialInput.st).rgb * intensity',alpha:'texture(image, materialInput.st).a * min(intensity, 1.0)'}}});const app=new C.MaterialAppearance({material:mat,materialSupport:C.MaterialAppearance.MaterialSupport.TEXTURED,flat:true,closed:false,translucent:true,faceForward:true,renderState:{depthTest:{enabled:true},depthMask:false,blending:C.BlendingState.ALPHA_BLEND,cull:{enabled:false}}});const instances=geoms.map(geometry=>new C.GeometryInstance({geometry}));const gp=scene.primitives.add(new C.GroundPrimitive({geometryInstances:instances,appearance:app,classificationType:C.ClassificationType.BOTH,asynchronous:true,releaseGeometryInstances:true,allowPicking:false}));lightPrimitives.push(gp);groundMaterials.push(mat);}catch(e){logger('ground light patch unavailable:',e?.message||e);}}
+  for(const [cct,geoms] of rgbGroups){try{const image=photometricTexture(cct);if(!image)continue;const mat=new C.Material({fabric:{uniforms:{image,intensity:nightLevel*1.35},components:{diffuse:'texture(image, materialInput.st).rgb * 0.095',emission:'texture(image, materialInput.st).rgb * intensity',alpha:'texture(image, materialInput.st).a * min(intensity, 1.0)'}}});const app=new C.MaterialAppearance({material:mat,materialSupport:C.MaterialAppearance.MaterialSupport.TEXTURED,flat:true,closed:false,translucent:true,faceForward:true,renderState:{depthTest:{enabled:true},depthMask:false,blending:C.BlendingState.ALPHA_BLEND,cull:{enabled:false}}});const instances=geoms.map(geometry=>new C.GeometryInstance({geometry}));const gp=scene.primitives.add(new C.GroundPrimitive({geometryInstances:instances,appearance:app,classificationType:C.ClassificationType.BOTH,asynchronous:true,releaseGeometryInstances:true,allowPicking:false}));lightPrimitives.push(gp);groundMaterials.push(mat);}catch(e){logger('ground light patch unavailable:',e?.message||e);}}
  }
  if(!sprites||!C.BillboardCollection){logger('BillboardCollection or Canvas unavailable; soft photometric ground lighting remains available.');applyBloom();return;}
  emitterCollection=scene.primitives.add(new C.BillboardCollection());
  const scales=highLOD?{
-  halo:new C.NearFarScalar(650,.16,65000,.018),aura:new C.NearFarScalar(650,.24,65000,.027),core:new C.NearFarScalar(650,.42,65000,.050)
+  halo:new C.NearFarScalar(650,.18,75000,.024),aura:new C.NearFarScalar(650,.27,75000,.036),core:new C.NearFarScalar(650,.46,75000,.060)
  }:{
-  halo:new C.NearFarScalar(28,.26,10000,.022),aura:new C.NearFarScalar(28,.36,10000,.040),core:new C.NearFarScalar(28,.52,10000,.070)
+  halo:new C.NearFarScalar(28,.28,12000,.027),aura:new C.NearFarScalar(28,.40,12000,.047),core:new C.NearFarScalar(28,.56,12000,.078)
  };
- const fade=highLOD?new C.NearFarScalar(650,.82,85000,.075):new C.NearFarScalar(28,.78,13000,.035);
+ const fade=highLOD?new C.NearFarScalar(650,.86,100000,.10):new C.NearFarScalar(28,.84,17000,.05);
  for(const e of emitters){
   const mast=e.highmast?1.24:1;
   const layers=highLOD?[
-   {name:'halo',image:sprites.halo,width:54*mast,height:44*mast,alpha:e.highmast?.23:.17},
-   {name:'aura',image:sprites.aura,width:22*mast,height:20*mast,alpha:e.highmast?.45:.36},
-   {name:'core',image:sprites.core,width:7*mast,height:7*mast,alpha:e.highmast?.96:.90}
+   {name:'halo',image:sprites.halo,width:58*mast,height:47*mast,alpha:e.highmast?.26:.20},
+   {name:'aura',image:sprites.aura,width:24*mast,height:22*mast,alpha:e.highmast?.49:.40},
+   {name:'core',image:sprites.core,width:8*mast,height:8*mast,alpha:e.highmast?.98:.95}
   ]:[
-   {name:'halo',image:sprites.halo,width:46*mast,height:38*mast,alpha:e.highmast?.16:.11},
-   {name:'aura',image:sprites.aura,width:20*mast,height:18*mast,alpha:e.highmast?.34:.25},
-   {name:'core',image:sprites.core,width:7*mast,height:7*mast,alpha:e.highmast?.92:.84}
+   {name:'halo',image:sprites.halo,width:50*mast,height:41*mast,alpha:e.highmast?.19:.14},
+   {name:'aura',image:sprites.aura,width:22*mast,height:20*mast,alpha:e.highmast?.39:.30},
+   {name:'core',image:sprites.core,width:7.5*mast,height:7.5*mast,alpha:e.highmast?.96:.90}
   ];
   for(const layer of layers){
    const b=emitterCollection.add({position:e.position,image:layer.image,width:layer.width,height:layer.height,color:new C.Color(e.rgb[0],e.rgb[1],e.rgb[2],layer.alpha*nightLevel),scaleByDistance:scales[layer.name],translucencyByDistance:fade,show:nightLevel>.015,disableDepthTestDistance:0});
@@ -315,7 +315,7 @@ function buildIllumination(items){
  updateNight();
 }
 function sunElevation(date,lat,lon){const d=date.getTime()/DAY+2440587.5-2451545,g=(357.529+.98560028*d)*D2R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.020*Math.sin(2*g))*D2R,e=(23.439-.00000036*d)*D2R,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gmst*15+lon)*D2R-ra;return Math.asin(Math.sin(lat*D2R)*Math.sin(dec)+Math.cos(lat*D2R)*Math.cos(dec)*Math.cos(ha))/D2R;}
-function updateNight(){const p=player();if(!p)return;let date=new Date();try{date=C.JulianDate.toDate(viewer.clock.currentTime);}catch(e){}const elevation=sunElevation(date,p.lat,p.lon),t=clamp((-elevation-.35)/7.2,0,1);nightLevel=t*t*(3-2*t);for(const m of groundMaterials){try{m.uniforms.intensity=nightLevel*.98;}catch(e){}}for(const m of ledMaterials){try{m.uniforms.lightLevel=nightLevel*1.55;}catch(e){}}for(const e of emitterBillboards){try{e.billboard.show=nightLevel>.015;e.billboard.color=new C.Color(e.rgb[0],e.rgb[1],e.rgb[2],e.alpha*nightLevel);}catch(err){}}applyBloom();}
+function updateNight(){const p=player();if(!p)return;let date=new Date();try{date=C.JulianDate.toDate(viewer.clock.currentTime);}catch(e){}const elevation=sunElevation(date,p.lat,p.lon),t=clamp((-elevation-.35)/7.2,0,1);nightLevel=t*t*(3-2*t);for(const m of groundMaterials){try{m.uniforms.intensity=nightLevel*1.35;}catch(e){}}for(const m of ledMaterials){try{m.uniforms.lightLevel=nightLevel*1.85;}catch(e){}}for(const e of emitterBillboards){try{e.billboard.show=nightLevel>.015;e.billboard.color=new C.Color(e.rgb[0],e.rgb[1],e.rgb[2],e.alpha*nightLevel);}catch(err){}}applyBloom();}
 function altitudeMode(p){const ft=p?.altFt||0;if(!highLOD&&ft>=3000){highLOD=true;clearPoleDraw(true);logger('altitude LOD: '+Math.round(ft)+' ft; pole models and ground patches removed, soft light sprites retained.');buildIllumination(lampsCurrent);}else if(highLOD&&ft<=2880){highLOD=false;logger('altitude LOD: '+Math.round(ft)+' ft; pole models restored.');buildPoleModels(lampsCurrent);buildIllumination(lampsCurrent);}stats.altitudeFt=Math.round(ft);stats.lod=highLOD?'lights-only':'models';}
 async function refresh(force){if(!alive||working)return;const p=player();if(!p)return;altitudeMode(p);const radius=highLOD?HIGH_RADIUS:LOW_RADIUS,limit=highLOD?HIGH_LIMIT:LOW_LIMIT;if(!force&&lastBuildPos&&distM(p,lastBuildPos)<(highLOD?850:520)&&Date.now()-lastBuildAt<100000)return;working=true;const token=++refreshToken;
  try{const profile=await resolveCountry(p);if(!alive||token!==refreshToken)return;const raw=await collectRoads(p,radius);if(!alive||token!==refreshToken)return;if(!raw.length){clearDraw();lampsCurrent=[];stats.roads=0;stats.lamps=0;logger('LivingWorld道路キャッシュが空です。周辺道路が読み込まれるまで待機します。');lastBuildPos=p;lastBuildAt=Date.now();return;}
