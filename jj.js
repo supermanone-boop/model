@@ -1,3 +1,4 @@
+
 "use strict";
 (async()=>{
 const C=window.Cesium,g=window.geofs;
@@ -8,7 +9,9 @@ const HF="https://huggingface.co/supermanone-boop/ITAMI/resolve/main/";
 const GH="https://raw.githubusercontent.com/supermanone-boop/model/main/";
 const KH="https://huggingface.co/supermanone-boop/kobe/resolve/main/";
 const OH="https://huggingface.co/atmosphereatmosphere/oo/resolve/main/";
+const OS="https://huggingface.co/supermanone-boop/osaka/resolve/main/";
 const RADIUS=10000,REFLECTION=.15,HIGHLIGHT=.08;
+
 const configs=[
 {name:"KADO1",url:HF+"kado_01.glb",lon:135.442825,lat:34.788936,height:8.888973662526322,scale:9.9,rx:0,ry:0,rz:-135,light:1.565},
 {name:"KADO2",url:GH+"kado_02.glb",lon:135.437349,lat:34.793579,height:8.888973662526322,scale:9.9,rx:0,ry:0,rz:-135,light:1.265},
@@ -38,30 +41,24 @@ const configs=[
 {name:"tokt",url:OH+"tokt.glb",lon:134.6224291157218,lat:34.12982436368025,east:-412,north:514,height:0,scale:5,rz:12,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
 {name:"shiav",url:OH+"shiav.glb",lon:135.3577703953082,lat:33.66923922122424,east:147,north:-428,height:0,scale:1,rz:145,rx:0,ry:0,light:0.8,diffuse:2,specular:2,sampleTerrain:true},
 {name:"shi",url:OH+"shi.glb",lon:135.3577703953082,lat:33.66923922122424,east:260,north:-782,height:0,scale:1,rz:141,rx:0,ry:0,light:0.6,diffuse:2,specular:2,sampleTerrain:true},
-{name:"shia",url:OH+"shia.glb",lon:135.3577703953082,lat:33.66923922122424,east:-185,north:300,height:2,scale:1,rz:50.5,rx:0,ry:0,light:0.8,diffuse:2,specular:2,sampleTerrain:true}
+{name:"shia",url:OH+"shia.glb",lon:135.3577703953082,lat:33.66923922122424,east:-185,north:300,height:2,scale:1,rz:50.5,rx:0,ry:0,light:0.8,diffuse:2,specular:2,sampleTerrain:true},
+{name:"honkan",url:OS+"honkan.glb",lon:113.917782,lat:22.309450,east:130,north:-710,height:2,scale:.95,rz:51,rx:0,ry:0,light:1.59,diffuse:2,specular:2,sampleTerrain:true},
+{name:"honbuil",url:OS+"honbuil.glb",lon:113.917782,lat:22.309450,east:670,north:465,height:77.6,scale:.995,rz:51.5,rx:0,ry:0,light:1.28,diffuse:2,specular:2,sampleTerrain:true},
+{name:"hont1",url:OS+"hont1.glb",lon:113.917782,lat:22.309450,east:165,north:-670,height:0,scale:.95,rz:52,rx:0,ry:0,light:.8,diffuse:2,specular:2,sampleTerrain:true},
+{name:"hont2",url:OS+"hont2.glb",lon:113.917782,lat:22.309450,east:98,north:-700,height:0,scale:.95,rz:52,rx:0,ry:0,light:1,diffuse:2,specular:2,sampleTerrain:true},
+{name:"hont3",url:OS+"hont3.glb",lon:113.917782,lat:22.309450,east:1350,north:760,height:21.5,scale:1,rz:51,rx:0,ry:0,light:1.26,diffuse:2,specular:2,sampleTerrain:true},
+{name:"hont4",url:OS+"hont4.glb",lon:113.917782,lat:22.309450,east:820,north:-2520,height:0,scale:.97,rz:51,rx:0,ry:0,light:.8,diffuse:2,specular:2,sampleTerrain:true}
 ];
 
 window.__airportModels?.destroy?.();
-window.geofsNewHDState=true;
-if(window.jQuery)jQuery("body").trigger("terrainProviderWillUpdate");
-g.geoIpUpdate=function(){
-delete g.api.analytics;
-document.body.classList.add("geofs-hd");
-g.api.imageryProvider=new C.UrlTemplateImageryProvider({maximumLevel:21,hasAlphaChannel:false,subdomains:["mt0","mt1","mt2","mt3"],url:"https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}"});
-g.api.setImageryProvider(g.api.imageryProvider,false);
-g.api.viewer.terrainProvider=g.api.flatRunwayTerrainProviderInstance=new g.api.FlatRunwayTerrainProvider({baseProvider:new C.CesiumTerrainProvider({url:"https://data.geo-fs.com/srtm/",requestWaterMask:false,requestVertexNormals:true}),bypass:false,maximumLevel:12});
-};
-g.geoIpUpdate();
-g.api.hdOn=window.geofsNewHDState;
-g.api.renderingQuality();
-if(window.jQuery)jQuery("body").trigger("terrainProviderUpdate");
-g.mapXYZ="https://data.geo-fs.com/osm/{z}/{x}/{y}.png";
 
-try{
-const p=viewer.terrainProvider?.readyPromise;
-if(p)await Promise.race([p.catch(()=>{}),new Promise(r=>setTimeout(r,8000))]);
-}catch(e){}
-await new Promise(r=>setTimeout(r,700));
+g.api.imageryProvider=new C.UrlTemplateImageryProvider({
+maximumLevel:30,
+url:"https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}"
+});
+g.api.setImageryProvider(g.api.imageryProvider,false);
+
+g.mapXYZ="https://data.geo-fs.com/osm/{z}/{x}/{y}.png";
 
 async function terrain(lon,lat){
 try{
@@ -110,7 +107,7 @@ const position=C.Cartesian3.fromDegrees(s.coords.lon,s.coords.lat,ground+cfg.hei
 const hpr=new C.HeadingPitchRoll(C.Math.toRadians(cfg.rz||0),C.Math.toRadians(cfg.rx||0),C.Math.toRadians(cfg.ry||0));
 const rotation=C.Transforms.headingPitchRollQuaternion(position,hpr);
 const modelMatrix=C.Matrix4.fromTranslationQuaternionRotationScale(position,rotation,new C.Cartesian3(cfg.scale,cfg.scale,cfg.scale));
-model=await C.Model.fromGltf({url:cfg.url,modelMatrix,scale:1,asynchronous:true});
+model=await C.Model.fromGltfAsync({url:cfg.url,modelMatrix,scale:1});
 pos=aircraftPosition();
 if(destroyed||!pos||distance(pos,s.coords)>RADIUS){
 model.destroy?.();
