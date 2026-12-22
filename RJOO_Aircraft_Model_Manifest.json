@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "description": "User-supplied GLB model mappings. Fill url for each aircraftType.",
+  "aircraft": {
+    "ATR42": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "A321": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "A350-900": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B737-800": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B767-300": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B777-200ER": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B787-8": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B787-9": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "B787-10": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "CRJ700": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "DHC-8-400": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "E170": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    },
+    "E190": {
+      "url": "",
+      "scale": 1.0,
+      "headingOffsetDeg": 0,
+      "heightOffsetM": 2.5
+    }
+  },
+  "defaults": {
+    "heightOffsetM": 2.5,
+    "taxiSpeedMps": 6.0,
+    "pushbackAnimation": false,
+    "placeholderPointsWhenModelMissing": true
+  }
+}

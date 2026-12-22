@@ -1,0 +1,1 @@
+javascript:(()=>{const base='https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPOSITORY/main/RJOO_Winter_Traffic/';window.RJOO_WINTER_TRAFFIC_BASE_URL=base;const s=document.createElement('script');s.src=base+'RJOO_Winter_Traffic.js?'+Date.now();s.onerror=()=>alert('RJOO Trafficの読み込みに失敗しました。GitHubの配置URLを確認してください。');document.head.appendChild(s);})();

@@ -1,0 +1,2210 @@
+{
+  "schemaVersion": "1.0",
+  "title": "RJOO 2026/27 Winter Traffic – dated weekday sample",
+  "airport": {
+    "icao": "RJOO",
+    "iata": "ITM",
+    "name": "Osaka International Airport (Itami)"
+  },
+  "scheduleDate": "2026-12-21",
+  "weekday": 1,
+  "timezone": "Asia/Tokyo",
+  "season": {
+    "start": "2026-10-25",
+    "end": "2027-03-27"
+  },
+  "coverage": {
+    "status": "PARTIAL_DATED_SAMPLE",
+    "includedOperators": [
+      "JAL",
+      "ANA",
+      "JTA"
+    ],
+    "includedDirections": [
+      "departure",
+      "arrival"
+    ],
+    "includedFlightCount": 257,
+    "sourcePageReportedFlightsPerDirection": 186,
+    "complete": false,
+    "limitations": [
+      "2026-12-21 Monday snapshot only; not a complete seven-day winter timetable.",
+      "JAL/ANA domestic timetable/operations coverage; other carriers such as IBEX may be missing.",
+      "Canceled flight NH016 was excluded.",
+      "Scheduled time column is used; observed actual times and delay changes are intentionally ignored.",
+      "Aircraft types are the page-listed scheduled types and can differ from the actual operated type."
+    ]
+  },
+  "source": [
+    {
+      "name": "TabinoMemo ITM departures",
+      "url": "https://tabinomemo.jp/airline/ITM/dep?all=1",
+      "retrieved": "2026-12-21",
+      "note": "JAL/ANA domestic flights only; schedule and operations listing."
+    },
+    {
+      "name": "TabinoMemo ITM arrivals",
+      "url": "https://tabinomemo.jp/airline/ITM/arr?all=1",
+      "retrieved": "2026-12-21",
+      "note": "JAL/ANA domestic flights only; schedule and operations listing."
+    },
+    {
+      "name": "ANA 2026 winter domestic timetable",
+      "url": "https://cad.www.ana.co.jp/guide/plan/airinfo/dom-timetable/pdf/timetable_osaka_20261025_20270131.pdf",
+      "period": "2026-10-25 to 2027-01-31"
+    },
+    {
+      "name": "IBEX timetable",
+      "url": "https://www.ibexair.co.jp/timetable/",
+      "period": "2026-10-25 to 2027-03-27"
+    },
+    {
+      "name": "JAL 2026 lower-half route plan",
+      "url": "https://press.jal.co.jp/ja/release/202608/009668.html",
+      "period": "2026 winter season"
+    }
+  ],
+  "runwayDefaults": {
+    "departure": "32L",
+    "arrival": "32L"
+  },
+  "flights": [
+    {
+      "flightNumber": "JL102",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "07:05",
+      "aircraftType": "B787-8",
+      "registration": "JA847J"
+    },
+    {
+      "flightNumber": "JL2345",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "出雲",
+      "scheduledTime": "07:05",
+      "aircraftType": "E170",
+      "registration": "JA222J"
+    },
+    {
+      "flightNumber": "JL2361",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "大分",
+      "scheduledTime": "07:05",
+      "aircraftType": "E170",
+      "registration": "JA214J"
+    },
+    {
+      "flightNumber": "NH1163",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "宮古",
+      "scheduledTime": "07:05",
+      "aircraftType": "B737-800",
+      "registration": "JA83AN"
+    },
+    {
+      "flightNumber": "NH1633",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "07:05",
+      "aircraftType": "DHC-8-400",
+      "registration": "JA466A"
+    },
+    {
+      "flightNumber": "NH421",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "福岡",
+      "scheduledTime": "07:05",
+      "aircraftType": "B737-800",
+      "registration": "JA90AN"
+    },
+    {
+      "flightNumber": "NH541",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "07:05",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH986",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "07:05",
+      "aircraftType": "A321",
+      "registration": "JA144A"
+    },
+    {
+      "flightNumber": "JL2201",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "07:10",
+      "aircraftType": "E190",
+      "registration": "JA247J"
+    },
+    {
+      "flightNumber": "JL2371",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "長崎",
+      "scheduledTime": "07:10",
+      "aircraftType": "E190",
+      "registration": "JA251J"
+    },
+    {
+      "flightNumber": "JL2401",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "07:10",
+      "aircraftType": "E190",
+      "registration": "JA249J"
+    },
+    {
+      "flightNumber": "NH521",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "熊本",
+      "scheduledTime": "07:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2383",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "熊本",
+      "scheduledTime": "07:15",
+      "aircraftType": "E170",
+      "registration": "JA228J"
+    },
+    {
+      "flightNumber": "NH1601",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "高知",
+      "scheduledTime": "07:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH3155",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "大分",
+      "scheduledTime": "07:15",
+      "aircraftType": "CRJ700",
+      "registration": "JA11RJ"
+    },
+    {
+      "flightNumber": "JL2051",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "福岡",
+      "scheduledTime": "07:20",
+      "aircraftType": "E170",
+      "registration": "JA218J"
+    },
+    {
+      "flightNumber": "JL2431",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "宮崎",
+      "scheduledTime": "07:25",
+      "aircraftType": "E190",
+      "registration": "JA252J"
+    },
+    {
+      "flightNumber": "NH985",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "07:30",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "JL104",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "07:30",
+      "aircraftType": "B787-8",
+      "registration": "JA846J"
+    },
+    {
+      "flightNumber": "JL2151",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "青森",
+      "scheduledTime": "07:30",
+      "aircraftType": "E190",
+      "registration": "JA246J"
+    },
+    {
+      "flightNumber": "NH014",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "07:30",
+      "aircraftType": "B777-200ER",
+      "registration": "JA715A"
+    },
+    {
+      "flightNumber": "JL2001",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "07:35",
+      "aircraftType": "B737-800",
+      "registration": "JA329J"
+    },
+    {
+      "flightNumber": "JL2241",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "07:35",
+      "aircraftType": "E170",
+      "registration": "JA215J"
+    },
+    {
+      "flightNumber": "NH501",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "宮崎",
+      "scheduledTime": "07:35",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL101",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "07:40",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "JL2181",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "花巻",
+      "scheduledTime": "07:45",
+      "aircraftType": "E170",
+      "registration": "JA217J"
+    },
+    {
+      "flightNumber": "JL2171",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "秋田",
+      "scheduledTime": "07:50",
+      "aircraftType": "E170",
+      "registration": "JA223J"
+    },
+    {
+      "flightNumber": "NH731",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "07:50",
+      "aircraftType": "B737-800",
+      "registration": "JA86AN"
+    },
+    {
+      "flightNumber": "NH1651",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "秋田",
+      "scheduledTime": "08:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH013",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "08:10",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "JL2081",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "08:10",
+      "aircraftType": "A350-900",
+      "registration": "JA16XJ"
+    },
+    {
+      "flightNumber": "JL2233",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "山形",
+      "scheduledTime": "08:10",
+      "aircraftType": "E190",
+      "registration": "JA241J"
+    },
+    {
+      "flightNumber": "NH1600",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "高知",
+      "scheduledTime": "08:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH761",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "08:15",
+      "aircraftType": "B787-9",
+      "registration": "JA936A"
+    },
+    {
+      "flightNumber": "NH1632",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "08:20",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH745",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "函館",
+      "scheduledTime": "08:20",
+      "aircraftType": "A321",
+      "registration": "JA141A"
+    },
+    {
+      "flightNumber": "NH3171",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "08:25",
+      "aircraftType": "CRJ700",
+      "registration": "JA12RJ"
+    },
+    {
+      "flightNumber": "JL106",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "08:30",
+      "aircraftType": "B787-8",
+      "registration": "JA849J"
+    },
+    {
+      "flightNumber": "NH771",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "08:30",
+      "aircraftType": "B787-10",
+      "registration": "JA981A"
+    },
+    {
+      "flightNumber": "JL2430",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "08:35",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2400",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "08:40",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH502",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "08:40",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH542",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "08:40",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL103",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "08:45",
+      "aircraftType": "B767-300"
+    },
+    {
+      "flightNumber": "NH522",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "08:45",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2111",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "旭川",
+      "scheduledTime": "08:45",
+      "aircraftType": "B737-800",
+      "registration": "JA306J"
+    },
+    {
+      "flightNumber": "NH1851",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "青森",
+      "scheduledTime": "08:45",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL3911",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "08:55",
+      "aircraftType": "B737-800",
+      "registration": "JA342J"
+    },
+    {
+      "flightNumber": "JL2200",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "09:00",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH782",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "09:00",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH018",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "09:00",
+      "aircraftType": "B787-9",
+      "registration": "JA830A"
+    },
+    {
+      "flightNumber": "NH1635",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "09:00",
+      "aircraftType": "B737-800",
+      "registration": "JA53AN"
+    },
+    {
+      "flightNumber": "JL2161",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "三沢",
+      "scheduledTime": "09:05",
+      "aircraftType": "E170",
+      "registration": "JA211J"
+    },
+    {
+      "flightNumber": "JL2323",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "但馬",
+      "scheduledTime": "09:05",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "JL2344",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "出雲",
+      "scheduledTime": "09:15",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH1604",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "高知",
+      "scheduledTime": "09:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1658",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "09:15",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH732",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "09:15",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "JL2405",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "09:15",
+      "aircraftType": "E190",
+      "registration": "JA254J"
+    },
+    {
+      "flightNumber": "NH423",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "福岡",
+      "scheduledTime": "09:15",
+      "aircraftType": "DHC-8-400",
+      "registration": "JA463A"
+    },
+    {
+      "flightNumber": "NH543",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "09:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH015",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "09:25",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "NH1636",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "09:25",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH760",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "09:30",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH503",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "宮崎",
+      "scheduledTime": "09:30",
+      "aircraftType": "B737-800",
+      "registration": "JA58AN"
+    },
+    {
+      "flightNumber": "JL2362",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "大分",
+      "scheduledTime": "09:35",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2465",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "奄美大島",
+      "scheduledTime": "09:35",
+      "aircraftType": "E190",
+      "registration": "JA244J"
+    },
+    {
+      "flightNumber": "JL107",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "09:40",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH3156",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "大分",
+      "scheduledTime": "09:40",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "JL110",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "09:40",
+      "aircraftType": "B767-300",
+      "registration": "JA614J"
+    },
+    {
+      "flightNumber": "NH523",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "熊本",
+      "scheduledTime": "09:40",
+      "aircraftType": "B737-800",
+      "registration": "JA78AN"
+    },
+    {
+      "flightNumber": "JL2301",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "09:45",
+      "aircraftType": "E170",
+      "registration": "JA222J"
+    },
+    {
+      "flightNumber": "NH763",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "09:45",
+      "aircraftType": "B787-8",
+      "registration": "JA817A"
+    },
+    {
+      "flightNumber": "NH781",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "長崎",
+      "scheduledTime": "09:45",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1652",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "10:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH420",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "福岡",
+      "scheduledTime": "10:00",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL3941",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "10:00",
+      "aircraftType": "B737-800",
+      "registration": "JA308J"
+    },
+    {
+      "flightNumber": "NH020",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "10:00",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1605",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "高知",
+      "scheduledTime": "10:00",
+      "aircraftType": "DHC-8-400",
+      "registration": "JA466A"
+    },
+    {
+      "flightNumber": "NH1659",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "10:00",
+      "aircraftType": "B737-800",
+      "registration": "JA87AN"
+    },
+    {
+      "flightNumber": "NH733",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "10:00",
+      "aircraftType": "A321",
+      "registration": "JA113A"
+    },
+    {
+      "flightNumber": "JL2382",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "10:05",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2402",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "10:10",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2432",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "10:10",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH017",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "10:10",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "NH1852",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "青森",
+      "scheduledTime": "10:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH524",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "10:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH544",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "10:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2372",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "10:20",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2202",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "10:25",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2240",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "10:25",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH3172",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "10:25",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "JL2234",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "山形",
+      "scheduledTime": "10:30",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH504",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "10:30",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH772",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "10:30",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "JL111",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "10:40",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "JL2324",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "但馬",
+      "scheduledTime": "10:45",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "JL2407",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "10:55",
+      "aircraftType": "E190",
+      "registration": "JA251J"
+    },
+    {
+      "flightNumber": "NH1661",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "10:55",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2000",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "11:00",
+      "aircraftType": "B767-300"
+    },
+    {
+      "flightNumber": "JL2243",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "11:00",
+      "aircraftType": "E170",
+      "registration": "JA215J"
+    },
+    {
+      "flightNumber": "NH022",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "11:00",
+      "aircraftType": "A321",
+      "registration": "JA133A"
+    },
+    {
+      "flightNumber": "NH545",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "11:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2172",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "11:10",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH019",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "11:10",
+      "aircraftType": "B787-10"
+    },
+    {
+      "flightNumber": "NH734",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "11:10",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2180",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "花巻",
+      "scheduledTime": "11:15",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2150",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "青森",
+      "scheduledTime": "11:20",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL114",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "11:25",
+      "aircraftType": "B787-8",
+      "registration": "JA846J"
+    },
+    {
+      "flightNumber": "JL2451",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "屋久島",
+      "scheduledTime": "11:25",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "JL2052",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "福岡",
+      "scheduledTime": "11:35",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL113",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "11:40",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "NH735",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "11:40",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2005",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "11:45",
+      "aircraftType": "B767-300",
+      "registration": "JA613J"
+    },
+    {
+      "flightNumber": "JL2183",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "花巻",
+      "scheduledTime": "11:45",
+      "aircraftType": "E170",
+      "registration": "JA223J"
+    },
+    {
+      "flightNumber": "JL2300",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "11:55",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH3158",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "大分",
+      "scheduledTime": "11:55",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "NH1606",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "高知",
+      "scheduledTime": "12:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2406",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "12:10",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH021",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "12:10",
+      "aircraftType": "B767-300"
+    },
+    {
+      "flightNumber": "NH424",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "福岡",
+      "scheduledTime": "12:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1164",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮古",
+      "scheduledTime": "12:20",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH506",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "12:25",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH746",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "函館",
+      "scheduledTime": "12:25",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "JL115",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "12:45",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2346",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "出雲",
+      "scheduledTime": "12:45",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH1640",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "12:45",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2162",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "三沢",
+      "scheduledTime": "12:50",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH1662",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "12:55",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH784",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "12:55",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH026",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "13:00",
+      "aircraftType": "B767-300",
+      "registration": "JA611A"
+    },
+    {
+      "flightNumber": "NH1641",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "13:05",
+      "aircraftType": "B737-800",
+      "registration": "JA58AN"
+    },
+    {
+      "flightNumber": "NH783",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "長崎",
+      "scheduledTime": "13:05",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2112",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "旭川",
+      "scheduledTime": "13:10",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2204",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "13:10",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2434",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "13:10",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH774",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "13:10",
+      "aircraftType": "B787-10"
+    },
+    {
+      "flightNumber": "NH762",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "13:15",
+      "aircraftType": "B787-9"
+    },
+    {
+      "flightNumber": "JL2173",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "秋田",
+      "scheduledTime": "13:15",
+      "aircraftType": "E190",
+      "registration": "JA252J"
+    },
+    {
+      "flightNumber": "NH1165",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "石垣",
+      "scheduledTime": "13:15",
+      "aircraftType": "B737-800",
+      "registration": "JA90AN"
+    },
+    {
+      "flightNumber": "NU264",
+      "operator": "JTA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "13:20",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL3912",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "13:25",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL118",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "13:25",
+      "aircraftType": "B737-800",
+      "registration": "JA339J"
+    },
+    {
+      "flightNumber": "JL2185",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "花巻",
+      "scheduledTime": "13:25",
+      "aircraftType": "E170",
+      "registration": "JA211J"
+    },
+    {
+      "flightNumber": "JL2464",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "奄美大島",
+      "scheduledTime": "13:30",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH023",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "13:40",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "NH1626",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "13:40",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL117",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "13:45",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2244",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "13:45",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH1190",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "福岡",
+      "scheduledTime": "13:45",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2408",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "13:50",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH1666",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "13:50",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2084",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "13:55",
+      "aircraftType": "A350-900"
+    },
+    {
+      "flightNumber": "NU265",
+      "operator": "JTA",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "14:00",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2355",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "出雲",
+      "scheduledTime": "14:05",
+      "aircraftType": "E190",
+      "registration": "JA244J"
+    },
+    {
+      "flightNumber": "JL2206",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "14:10",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH546",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "14:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2004",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "14:15",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1853",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "青森",
+      "scheduledTime": "14:15",
+      "aircraftType": "DHC-8-400",
+      "registration": "JA464A"
+    },
+    {
+      "flightNumber": "NH3173",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "14:15",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "JL2437",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "宮崎",
+      "scheduledTime": "14:20",
+      "aircraftType": "E170",
+      "registration": "JA215J"
+    },
+    {
+      "flightNumber": "JL2207",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "14:25",
+      "aircraftType": "E190",
+      "registration": "JA251J"
+    },
+    {
+      "flightNumber": "JL2332",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "隠岐",
+      "scheduledTime": "14:30",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH1090",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "14:30",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH508",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "14:35",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL119",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "14:40",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "NH3152",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "14:40",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "JL2374",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "14:45",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH767",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "14:45",
+      "aircraftType": "B787-9",
+      "registration": "JA936A"
+    },
+    {
+      "flightNumber": "NH1654",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "14:50",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH764",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "14:50",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "JL2087",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "14:50",
+      "aircraftType": "A350-900",
+      "registration": "JA03XJ"
+    },
+    {
+      "flightNumber": "JL3942",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "14:55",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1091",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "15:00",
+      "aircraftType": "A321",
+      "registration": "JA149A"
+    },
+    {
+      "flightNumber": "JL3947",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "15:05",
+      "aircraftType": "B737-800",
+      "registration": "JA338J"
+    },
+    {
+      "flightNumber": "JL2410",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "15:45",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH984",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "15:45",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "JL2154",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "青森",
+      "scheduledTime": "15:50",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH777",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "16:00",
+      "aircraftType": "B767-300",
+      "registration": "JA615A"
+    },
+    {
+      "flightNumber": "JL2210",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "16:05",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2450",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "屋久島",
+      "scheduledTime": "16:05",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "JL125",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "16:10",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "NH031",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "16:10",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1645",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "16:15",
+      "aircraftType": "B737-800",
+      "registration": "JA58AN"
+    },
+    {
+      "flightNumber": "NH527",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "熊本",
+      "scheduledTime": "16:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2356",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "出雲",
+      "scheduledTime": "16:20",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH1644",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "16:20",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH786",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "16:20",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2246",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "16:25",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH3154",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "16:25",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "JL2179",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "秋田",
+      "scheduledTime": "16:25",
+      "aircraftType": "E170",
+      "registration": "JA219J"
+    },
+    {
+      "flightNumber": "JL2174",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "16:30",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH1628",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "16:30",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2325",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "但馬",
+      "scheduledTime": "16:50",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "NH034",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "16:50",
+      "aircraftType": "A321",
+      "registration": "JA150A"
+    },
+    {
+      "flightNumber": "NH737",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "16:50",
+      "aircraftType": "B737-800",
+      "registration": "JA88AN"
+    },
+    {
+      "flightNumber": "JL2213",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "16:55",
+      "aircraftType": "E190",
+      "registration": "JA244J"
+    },
+    {
+      "flightNumber": "JL128",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "17:00",
+      "aircraftType": "B787-8",
+      "registration": "JA849J"
+    },
+    {
+      "flightNumber": "JL2212",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "17:35",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2376",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "17:35",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2468",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "奄美大島",
+      "scheduledTime": "17:55",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1612",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "高知",
+      "scheduledTime": "18:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH426",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "福岡",
+      "scheduledTime": "18:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH035",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "18:10",
+      "aircraftType": "B787-10"
+    },
+    {
+      "flightNumber": "NH510",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "18:10",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH526",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "18:15",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH778",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "18:15",
+      "aircraftType": "B767-300"
+    },
+    {
+      "flightNumber": "JL2326",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "但馬",
+      "scheduledTime": "18:35",
+      "aircraftType": "ATR42"
+    },
+    {
+      "flightNumber": "JL131",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "18:40",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2440",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "18:40",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH788",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "18:40",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1648",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "18:45",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH738",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "18:50",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "NH1274",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "18:55",
+      "aircraftType": "A321"
+    },
+    {
+      "flightNumber": "NH038",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "19:00",
+      "aircraftType": "B767-300",
+      "registration": "JA608A"
+    },
+    {
+      "flightNumber": "NH1619",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "高知",
+      "scheduledTime": "19:00",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1663",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "新潟",
+      "scheduledTime": "19:00",
+      "aircraftType": "B737-800",
+      "registration": "JA86AN"
+    },
+    {
+      "flightNumber": "NH779",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "札幌新千歳",
+      "scheduledTime": "19:00",
+      "aircraftType": "A321",
+      "registration": "JA140A"
+    },
+    {
+      "flightNumber": "NH1655",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "秋田",
+      "scheduledTime": "19:15",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL134",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "19:25",
+      "aircraftType": "B737-800",
+      "registration": "JA346J"
+    },
+    {
+      "flightNumber": "NH787",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "長崎",
+      "scheduledTime": "19:25",
+      "aircraftType": "B737-800",
+      "registration": "JA58AN"
+    },
+    {
+      "flightNumber": "NH529",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "熊本",
+      "scheduledTime": "19:35",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2217",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "19:40",
+      "aircraftType": "E190",
+      "registration": "JA249J"
+    },
+    {
+      "flightNumber": "NH739",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "仙台",
+      "scheduledTime": "19:40",
+      "aircraftType": "A321",
+      "registration": "JA147A"
+    },
+    {
+      "flightNumber": "NU269",
+      "operator": "JTA",
+      "direction": "departure",
+      "destination": "那覇",
+      "scheduledTime": "19:40",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2444",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "19:45",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH1692",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "大分",
+      "scheduledTime": "19:45",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2176",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "19:50",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "NH512",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "宮崎",
+      "scheduledTime": "19:50",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH770",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "19:50",
+      "aircraftType": "B787-9"
+    },
+    {
+      "flightNumber": "JL2088",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "19:55",
+      "aircraftType": "A350-900"
+    },
+    {
+      "flightNumber": "JL3009",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京成田",
+      "scheduledTime": "19:55",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1616",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "高知",
+      "scheduledTime": "19:55",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH1656",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "秋田",
+      "scheduledTime": "20:05",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL2061",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "福岡",
+      "scheduledTime": "20:05",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2419",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "鹿児島",
+      "scheduledTime": "20:05",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2378",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "長崎",
+      "scheduledTime": "20:10",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2392",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "熊本",
+      "scheduledTime": "20:10",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL3948",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "那覇",
+      "scheduledTime": "20:10",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH1162",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "20:10",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "JL138",
+      "operator": "JAL",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "20:10",
+      "aircraftType": "B787-8",
+      "registration": "JA846J"
+    },
+    {
+      "flightNumber": "JL2016",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "札幌新千歳",
+      "scheduledTime": "20:15",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2216",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "20:15",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH1649",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "松山",
+      "scheduledTime": "20:15",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "JL2158",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "青森",
+      "scheduledTime": "20:20",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2250",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "20:20",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2366",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "大分",
+      "scheduledTime": "20:20",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH039",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "20:20",
+      "aircraftType": "B787-9"
+    },
+    {
+      "flightNumber": "NH1650",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "20:20",
+      "aircraftType": "DHC-8-400"
+    },
+    {
+      "flightNumber": "NH3190",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "新潟",
+      "scheduledTime": "20:20",
+      "aircraftType": "CRJ700"
+    },
+    {
+      "flightNumber": "NH740",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "仙台",
+      "scheduledTime": "20:20",
+      "aircraftType": "B737-800"
+    },
+    {
+      "flightNumber": "NH040",
+      "operator": "ANA",
+      "direction": "departure",
+      "destination": "東京羽田",
+      "scheduledTime": "20:20",
+      "aircraftType": "B787-10"
+    },
+    {
+      "flightNumber": "JL139",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "20:25",
+      "aircraftType": "B787-8"
+    },
+    {
+      "flightNumber": "JL2310",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "松山",
+      "scheduledTime": "20:25",
+      "aircraftType": "E170"
+    },
+    {
+      "flightNumber": "JL2358",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "出雲",
+      "scheduledTime": "20:30",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "JL2414",
+      "operator": "JAL",
+      "direction": "arrival",
+      "origin": "鹿児島",
+      "scheduledTime": "20:30",
+      "aircraftType": "E190"
+    },
+    {
+      "flightNumber": "NH041",
+      "operator": "ANA",
+      "direction": "arrival",
+      "origin": "東京羽田",
+      "scheduledTime": "20:35",
+      "aircraftType": "B777-200ER"
+    }
+  ]
+}
