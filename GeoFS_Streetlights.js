@@ -114,9 +114,26 @@ function boot(G,C,version){
  function urbanClassHint(tags){return /^(motorway|trunk|primary|secondary|tertiary)$/.test(tags.highway||"");}
  function bearingAt(segs,d,total){let i=0;while(i<segs.length-1&&d>segs[i].end)i++;const s=segs[i];return bearing(s.a,s.b);}
  async function fetchRoadData(p){
-  const r=CFG.queryRadius,q='[out:json][timeout:28];way(around:'+r+','+p.lat+','+p.lon+') ["highway"~"^('+CFG.roadRegex+')$"];out tags geom;way(around:'+r+','+p.lat+','+p.lon+') ["building"];out tags center;';let last=null;
-  for(const url of CFG.overpass){let controller=null,to=0;try{if(typeof AbortController!=="undefined"){controller=new AbortController();to=setTimeout(()=>controller.abort(),32000);}const res=await fetch(url,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:controller?.signal});if(!res.ok)throw new Error("Overpass HTTP "+res.status);const json=await res.json();if(!Array.isArray(json?.elements))throw new Error("Invalid Overpass response");return json;}catch(e){last=e;}finally{if(to)clearTimeout(to);}}
-  throw last||new Error("No Overpass endpoint available");
+  const r=CFG.queryRadius,q='[out:json][timeout:28];way(around:'+r+','+p.lat+','+p.lon+') ["highway"~"^('+CFG.roadRegex+')$"];out tags geom;way(around:'+r+','+p.lat+','+p.lon+') ["building"];out tags center;';
+  let failures=[];
+  for(const base of CFG.overpass){
+   let controller=null,to=0;
+   try{
+    if(typeof AbortController!=="undefined"){controller=new AbortController();to=setTimeout(()=>controller.abort(),42000);}
+    const url=base+(base.includes("?")?"&":"?")+"data="+encodeURIComponent(q);
+    const res=await fetch(url,{method:"GET",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Accept":"application/json"},signal:controller?.signal});
+    if(!res.ok)throw new Error("HTTP "+res.status+" from "+new URL(base).host);
+    const json=await res.json();
+    if(!Array.isArray(json?.elements))throw new Error("Invalid Overpass JSON from "+new URL(base).host);
+    if(!json.elements.length)throw new Error("Overpass returned no road/building elements from "+new URL(base).host);
+    return json;
+   }catch(e){
+    const host=(()=>{try{return new URL(base).host}catch(_){return base}})();
+    const msg=e?.name==="TypeError"?"Network/CORS failure":e?.name==="AbortError"?"request timeout":String(e?.message||e);
+    failures.push(host+": "+msg);
+   }finally{if(to)clearTimeout(to);}
+  }
+  throw new Error("All Overpass endpoints failed. This can be CORS, network filtering, or endpoint outage. "+failures.join(" | "));
  }
  function destroyable(p){try{return !!p&&(typeof p.isDestroyed!=="function"||!p.isDestroyed());}catch(e){return false;}}
  function clearDraw(){for(const p of [bodyPrimitive,groundPrimitive,bulbs]){try{if(destroyable(p))scene.primitives.remove(p);}catch(e){}}bodyPrimitive=groundPrimitive=bulbs=null;}
