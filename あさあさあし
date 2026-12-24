@@ -1,0 +1,90 @@
+"use strict";
+(async()=>{
+const C=window.Cesium,g=window.geofs;
+if(!C||!g?.api?.viewer){
+console.error("GeoFSが読み込まれていません");
+return;
+}
+window.__hatGLBPlacement?.destroy?.();
+const viewer=g.api.viewer,scene=viewer.scene;
+const BASE="https://huggingface.co/supermanone-boop/osaka/resolve/main/";
+const BASE_LON=139.788735,BASE_LAT=35.551657;
+let destroyed=false;
+const items=[
+{file:"hat1.glb",settings:{east:-390,north:-287,height:2,scale:1,rz:-90,rx:0,ry:0,light:0.8,diffuse:2,specular:2},model:null},
+{file:"hat2.glb",settings:{east:-35,north:-83,height:0,scale:1,rz:-90,rx:0,ry:0,light:0.5,diffuse:2,specular:2},model:null},
+{file:"hat3.glb",settings:{east:-1730,north:-695,height:2,scale:1,rz:-90,rx:0,ry:0,light:0.8,diffuse:2,specular:2},model:null}
+];
+function getPosition(s){
+const origin=C.Cartesian3.fromDegrees(BASE_LON,BASE_LAT,0);
+const frame=C.Transforms.eastNorthUpToFixedFrame(origin);
+const local=new C.Cartesian3(s.east,s.north,0);
+const horizontal=C.Matrix4.multiplyByPoint(frame,local,new C.Cartesian3());
+const carto=C.Cartographic.fromCartesian(horizontal);
+let terrain=scene.globe.getHeight(carto);
+if(!Number.isFinite(terrain))terrain=0;
+return C.Cartesian3.fromRadians(carto.longitude,carto.latitude,terrain+s.height);
+}
+function updateModel(item){
+if(!item.model||destroyed)return;
+const s=item.settings;
+const position=getPosition(s);
+const hpr=new C.HeadingPitchRoll(
+C.Math.toRadians(s.rz),
+C.Math.toRadians(s.rx),
+C.Math.toRadians(s.ry)
+);
+item.model.modelMatrix=C.Transforms.headingPitchRollToFixedFrame(
+position,hpr,C.Ellipsoid.WGS84,
+C.Transforms.eastNorthUpToFixedFrame
+);
+item.model.scale=s.scale;
+item.model.color=new C.Color(s.light,s.light,s.light,1);
+item.model.imageBasedLightingFactor=new C.Cartesian2(s.diffuse,s.specular);
+}
+async function loadModel(item){
+let model;
+try{
+model=await C.Model.fromGltfAsync({
+url:BASE+item.file,
+modelMatrix:C.Matrix4.IDENTITY,
+scale:item.settings.scale,
+allowPicking:true,
+incrementallyLoadTextures:true
+});
+if(destroyed){
+model.destroy();
+return;
+}
+item.model=scene.primitives.add(model);
+updateModel(item);
+console.log("GLB配置完了:",item.file);
+}catch(e){
+if(model&&!model.isDestroyed()){
+scene.primitives.remove(model);
+}
+item.model=null;
+console.error("GLB読み込み失敗:",item.file,e);
+}
+}
+const controller={
+destroy(){
+if(destroyed)return;
+destroyed=true;
+items.forEach(item=>{
+if(item.model){
+if(!item.model.isDestroyed())scene.primitives.remove(item.model);
+item.model=null;
+}
+});
+delete window.__hatGLBPlacement;
+},
+items,
+update(){
+items.forEach(updateModel);
+}
+};
+window.__hatGLBPlacement=controller;
+await Promise.all(items.map(loadModel));
+if(!destroyed)console.log("全GLB配置処理完了:",items.length);
+})();
