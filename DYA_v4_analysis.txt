@@ -1,0 +1,52 @@
+DYA Addons v4.0 — 検査・分析記録
+=================================
+
+今回の修正で確定できた前版の不具合
+
+1. 起動ボタンがクリック対象外
+   - v3は画面全体のhostに pointer-events:none を指定。
+   - panelには pointer-events:auto があったが、launcherには指定がなかった。
+   - hostの子要素はpointer-eventsを個別指定できるため、launcherにpointer-events:autoを明示するよう修正。
+
+2. チーム選択モード判定が不一致
+   - v1.4のゲームモード表示テーブルは run_mode=56 を「チーム選択」と表示。
+   - 同じv1.4内の assignTeam(side) だけは run_mode=2 を要求していた。
+   - v3側のassignSideとdetectPageも2を前提にしていた。
+   - v4は56を正として統一し、ローダーがv1.4の誤った条件を読み込み時に56へ修正。
+
+3. クリック経路が過剰
+   - v3はpointerupで処理し、そのイベントの既定動作をキャンセルしてからclickを抑止していた。
+   - v4は標準clickを唯一のアクション経路とし、pointerdownは視覚反応のみ。タッチ、マウス、キーボードが同一経路になる。
+
+4. 自己検査の不足
+   - v3のclickテストは、アドオンのbindTapとは無関係なテストボタンに独自clickハンドラを付けた検査だった。
+   - v4は実際のbindTap関数で一時ボタンのclickを発火し、起動ボタン・パネルのpointer-events、操作ボタンの接続数を確認する。
+
+5. 画面モード
+   - run_mode 1: メニュー / ロビー
+   - run_mode 3: 試合準備
+   - run_mode 9: ルーム設定
+   - run_mode 10: 試合中
+   - run_mode 56: チーム選択
+   - run_mode 81: 登録画面（ログイン・登録UI）
+   - マイチーム画面はDOM/文言の検出を併用。Canvas内のみの場合は手動指定が必要。
+
+検査結果
+
+- dya_addons_100_v4_builder.js: node --check PASS
+- dya_addons_100_v4_loader.js: node --check PASS
+- Node QA: 24 PASS / 0 FAIL
+- 検査範囲: CSSポインター指定、click関数の実行、disabled制御、run_mode画面判定、チーム割当モード、ローダーのv1.4修正文字列、pitchStatControls ID修正、UI ID参照、data-act分岐、ページカード構成。
+
+未検証事項
+
+- 実際のdya.jpゲームセッションでのロード、Android端末上の指タップ、試合開始後の実チーム反映は、この実行環境では確認できていない。
+- Chromium headlessは単純なdata URLページでも初期化がタイムアウトしたため、本番ページの操作テストには進めなかった。
+- Node QAはソース・イベント関数レベルのテストであり、実機タップの証明ではない。
+- custom team dataはゲーム同一オリジンのlocalStorageに保存される。ゲーム標準コードは独自キーを読み込まないため、カスタムチームを試合へ適用するセッションでは拡張ローダーが必要。アドオンを完全に外した状態で自動使用できるものではない。
+
+GitHub deployment
+
+supermanone-boop/model の main 直下へ、以下を配置する。
+- dya_addons_100_v4_loader.js
+- dya_addons_100_v4_builder.js

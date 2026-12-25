@@ -1,0 +1,32 @@
+DYA v4.0 QA Report
+=================
+Passed: 24
+Failed: 0
+
+1. PASS Launcher has explicit pointer-events:auto
+2. PASS Viewport host remains click-through
+3. PASS Panel has explicit pointer-events:auto
+4. PASS bindTap fires once through standard click
+5. PASS Disabled button is ignored
+6. PASS No pointerup interception or click cancellation
+7. PASS run_mode 56 => teamSelect — teamSelect
+8. PASS run_mode 10 => match — match
+9. PASS run_mode 81 => login — login
+10. PASS run_mode 3 => prep — prep
+11. PASS run_mode 9 => room — room
+12. PASS run_mode 1 => lobby — lobby
+13. PASS Custom team assignment accepts run_mode 56
+14. PASS Legacy run_mode 2 rejected with clear diagnostic
+15. PASS Loader patches v1.4 team-select mode 2 -> 56
+16. PASS Loader validates both pitch-host JS reference and HTML ID
+17. PASS v1.4 team assignment fixture patch 2 -> 56
+18. PASS Loader pitchStatControls typo patch
+19. PASS All static getElementById references exist
+20. PASS Every data-act action has a dispatch branch
+21. PASS All seven page-specific context panels exist
+22. PASS Page override includes all page states
+23. PASS Dynamically rendered action buttons are rebound
+24. PASS Builder and detector use canonical team-select mode 56
+
+
+Boundary: These are Node/static/source-level tests, not a live dya.jp session or Android touchscreen test.

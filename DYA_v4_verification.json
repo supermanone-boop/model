@@ -1,0 +1,105 @@
+{
+  "suite": "DYA v4 deeper QA",
+  "pass": 24,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Launcher has explicit pointer-events:auto",
+      "detail": ""
+    },
+    {
+      "name": "Viewport host remains click-through",
+      "detail": ""
+    },
+    {
+      "name": "Panel has explicit pointer-events:auto",
+      "detail": ""
+    },
+    {
+      "name": "bindTap fires once through standard click",
+      "detail": ""
+    },
+    {
+      "name": "Disabled button is ignored",
+      "detail": ""
+    },
+    {
+      "name": "No pointerup interception or click cancellation",
+      "detail": ""
+    },
+    {
+      "name": "run_mode 56 => teamSelect",
+      "detail": "teamSelect"
+    },
+    {
+      "name": "run_mode 10 => match",
+      "detail": "match"
+    },
+    {
+      "name": "run_mode 81 => login",
+      "detail": "login"
+    },
+    {
+      "name": "run_mode 3 => prep",
+      "detail": "prep"
+    },
+    {
+      "name": "run_mode 9 => room",
+      "detail": "room"
+    },
+    {
+      "name": "run_mode 1 => lobby",
+      "detail": "lobby"
+    },
+    {
+      "name": "Custom team assignment accepts run_mode 56",
+      "detail": ""
+    },
+    {
+      "name": "Legacy run_mode 2 rejected with clear diagnostic",
+      "detail": ""
+    },
+    {
+      "name": "Loader patches v1.4 team-select mode 2 -> 56",
+      "detail": ""
+    },
+    {
+      "name": "Loader validates both pitch-host JS reference and HTML ID",
+      "detail": ""
+    },
+    {
+      "name": "v1.4 team assignment fixture patch 2 -> 56",
+      "detail": ""
+    },
+    {
+      "name": "Loader pitchStatControls typo patch",
+      "detail": ""
+    },
+    {
+      "name": "All static getElementById references exist",
+      "detail": ""
+    },
+    {
+      "name": "Every data-act action has a dispatch branch",
+      "detail": ""
+    },
+    {
+      "name": "All seven page-specific context panels exist",
+      "detail": ""
+    },
+    {
+      "name": "Page override includes all page states",
+      "detail": ""
+    },
+    {
+      "name": "Dynamically rendered action buttons are rebound",
+      "detail": ""
+    },
+    {
+      "name": "Builder and detector use canonical team-select mode 56",
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "boundary": "These are Node/static/source-level tests, not a live dya.jp session or Android touchscreen test."
+}

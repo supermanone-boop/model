@@ -1,0 +1,1 @@
+javascript:(()=>{const u='https://raw.githubusercontent.com/supermanone-boop/model/main/dya_addons_100_v4_loader.js';fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(s=>(0,eval)(s)).catch(e=>alert('DYA v4 読み込み失敗：'+(e?.message||e)))})();
