@@ -1,0 +1,22 @@
+DYA Addons v2.0 - Verification Summary
+
+PASS
+- node --check dya_addons_100_v2_builder.js
+- node --check dya_addons_100_v2_loader.js
+- UI element references: all 30 referenced UI IDs exist in the template
+- data-act buttons: all 19 declared actions have event-handler cases
+- player stat parser: 13 batting + 8 pitching attributes, legacy 0 maps to 10
+- 12 x 21 native-player database shape: 252 records in synthetic test fixture
+- custom profile creation: 21 player rows, 21 stat records, 21 lineup entries
+- direct player selection: selected source row and 1-100 stats copied to chosen slot
+- duplicate guard: repeated player is rejected by default
+- lineup movement: selected player moves to adjacent batting-order slot
+- target-slot mapping after lineup reorder: direct selection updates the displayed batting-order target
+- localStorage write/readback: stored 21-player profile survives serialization round trip
+- loader correction: pitStatControls is replaced with pitchStatControls before base script evaluation
+
+NOT RUN
+- Live game launch and actual in-game touch test. The browser environment used for this work could not start a headless session, and no authenticated live game page was available. The v2 panel includes a built-in self-test for storage, player database presence, team slot shape, and delegated click handling when run in the actual game.
+
+Important behavior
+- Custom teams are local/offline profiles. The vanilla game does not consume the custom localStorage keys by itself. The loader must run in a session where a custom team is to be used.
