@@ -1,0 +1,1 @@
+javascript:(()=>{const u='https://raw.githubusercontent.com/supermanone-boop/model/main/dya_custom_team_v1_1.js';fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(s=>{if(!s.includes('DYA_CUSTOM_TEAM_ONLY__'))throw Error('ファイル内容が不正です');(0,eval)(s)}).catch(e=>alert('カスタムチーム読み込み失敗: '+(e?.message||e)))})();
