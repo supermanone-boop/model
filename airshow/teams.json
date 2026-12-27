@@ -1,0 +1,4216 @@
+{
+  "schemaVersion": 3,
+  "datasetId": "geofs-worldwide-airshow-formations",
+  "updatedAt": "2026-12-27",
+  "language": "en",
+  "description": "Reference dataset for a GeoFS airshow smoke add-on. Counts and display figures are date-scoped; colours are simulator display values and not chemical specifications.",
+  "rules": {
+    "simulatorColors": "HEX colours are approximate UI/rendering colours. The source status indicates official, secondary, historic, or simulator-default context.",
+    "formationData": "Only public display-team names, broad formation labels, team sizes and published display figures are included. This is not a flight-training or operational procedure dataset.",
+    "aircraftCounts": "displayCount means public display aircraft for the cited season/reference, not total inventory. Reserve aircraft are separate.",
+    "numberSlots": "Only explicitly sourced crew roles are named. Generic 1番機...n番機 slots are simulator selectors, not published pilot numbers.",
+    "smokeStreams": "simulatorSmokeStreams is an emitter-count fallback for remote aircraft only. Local aircraft use GeoFS engine contrailAnchor objects where available."
+  },
+  "teams": [
+    {
+      "id": "blue_impulse",
+      "name": "Blue Impulse",
+      "country": "Japan",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "Kawasaki T-4",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "2026",
+      "numbering": [
+        {
+          "number": 6,
+          "role": "Opposing Solo",
+          "source": "JASDF 2026 pilot profile"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F4F7FA",
+            "status": "standard-display-colour",
+            "source": "JASDF livery and display imagery"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "6 blue-and-white T-4 aircraft. The official programme lists named display figures and aircraft counts. Smoke hex is a simulator approximation."
+      },
+      "formations": [
+        {
+          "name": "Rainfall",
+          "aircraftCount": 5,
+          "pattern": "fan-five",
+          "status": "official"
+        },
+        {
+          "name": "Four-Ship Invert",
+          "aircraftCount": 4,
+          "pattern": "diamond-four",
+          "status": "official"
+        },
+        {
+          "name": "Vertical Cupid",
+          "aircraftCount": 3,
+          "pattern": "heart-three",
+          "status": "official"
+        },
+        {
+          "name": "Wide-to-Delta Loop",
+          "aircraftCount": 5,
+          "pattern": "delta-five",
+          "status": "official"
+        },
+        {
+          "name": "Star Cross",
+          "aircraftCount": 5,
+          "pattern": "star-five",
+          "status": "official"
+        },
+        {
+          "name": "Tack Cross",
+          "aircraftCount": 2,
+          "pattern": "opposition-pair",
+          "status": "official"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JASDF Blue Impulse overview",
+          "url": "https://www.mod.go.jp/asdf/event/blueimpulse/about/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "JASDF aerobatic programme",
+          "url": "https://www.mod.go.jp/asdf/event/blueimpulse/program/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "JASDF pilot roles",
+          "url": "https://www.mod.go.jp/asdf/event/blueimpulse/pilot/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Opposing Solo"
+        }
+      ],
+      "simulatorSmokeStreams": 2,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "red_arrows",
+      "name": "Red Arrows",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "BAE Systems Hawk T1",
+        "displayCount": 7,
+        "reserveCount": 2
+      },
+      "seasonReference": "2026",
+      "numbering": [
+        {
+          "range": [
+            1,
+            5
+          ],
+          "role": "Enid front section",
+          "source": "RAF"
+        },
+        {
+          "range": [
+            6,
+            7
+          ],
+          "role": "Hanna rear section / Synchro Pair",
+          "source": "RAF"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "display-smoke"
+          },
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "display-smoke"
+          },
+          {
+            "id": "blue",
+            "name": "blue",
+            "hex": "#2458A6",
+            "status": "display-smoke"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Seven-aircraft display is the standard configuration. The RAF also documents selected nine-jet flypasts; #10/#11 are not ordinary numbered display slots."
+      },
+      "formations": [
+        {
+          "name": "Enid",
+          "aircraftCount": 5,
+          "pattern": "front-five",
+          "status": "official"
+        },
+        {
+          "name": "Hanna",
+          "aircraftCount": 2,
+          "pattern": "rear-synchro-pair",
+          "status": "official"
+        },
+        {
+          "name": "Synchro Pair opposition manoeuvres",
+          "aircraftCount": 2,
+          "pattern": "opposition-pair",
+          "status": "official"
+        },
+        {
+          "name": "Selected national/state flypast",
+          "aircraftCount": 9,
+          "pattern": "nine-ship-flypast",
+          "status": "official",
+          "note": "Two additional aircraft can join for selected flypasts; not the standard seven-aircraft display."
+        }
+      ],
+      "sources": [
+        {
+          "title": "RAF 2026 display sequence and team roles",
+          "url": "https://www.raf.mod.uk/display-teams/red-arrows/displays/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Enid front section"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Enid front section"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Enid front section"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Enid front section"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Enid front section"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Hanna rear section / Synchro Pair"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Hanna rear section / Synchro Pair"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "patrouille_de_france",
+      "name": "Patrouille de France",
+      "country": "France",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "Dassault/Dornier Alpha Jet",
+        "displayCount": 8,
+        "reserveCount": null
+      },
+      "seasonReference": "2026",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "blue",
+            "name": "blue",
+            "hex": "#244E9B",
+            "status": "national-colour-display-smoke"
+          },
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "national-colour-display-smoke"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "national-colour-display-smoke"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Eight-aircraft reference for the standard display team. Simulator colour approximations; event formations can vary."
+      },
+      "formations": [
+        {
+          "name": "Eight-ship diamond programme",
+          "aircraftCount": 8,
+          "pattern": "diamond-eight",
+          "status": "official-team-reference"
+        },
+        {
+          "name": "Tricolour flypast",
+          "aircraftCount": 8,
+          "pattern": "line-abreast",
+          "status": "official-event-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "French Air and Space Force Patrouille de France",
+          "url": "https://www.defense.gouv.fr/air/actualites",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "French Ministry of Armed Forces 14 July media guide",
+          "url": "https://www.defense.gouv.fr/sites/default/files/ministere-armees/12.07.2022%20Guide%20media%20du%2014%20Juillet.pdf",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "frecce_tricolori",
+      "name": "Frecce Tricolori",
+      "country": "Italy",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "Aermacchi MB-339A/PAN",
+        "displayCount": 10,
+        "reserveCount": null
+      },
+      "seasonReference": "2024 programme reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "green",
+            "name": "green",
+            "hex": "#168447",
+            "status": "Italian-tricolour-smoke"
+          },
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "Italian-tricolour-smoke"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#CE3038",
+            "status": "Italian-tricolour-smoke"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Ten-aircraft programme reference. Aircraft model is tied to the cited 2024 brochure; verify fleet transition notices before treating it as timeless."
+      },
+      "formations": [
+        {
+          "name": "Ten-aircraft full team formation",
+          "aircraftCount": 10,
+          "pattern": "ten-ship",
+          "status": "official"
+        },
+        {
+          "name": "Formation changes",
+          "aircraftCount": 10,
+          "pattern": "formation-change",
+          "status": "official-programme"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Italian Ministry of Defence: Frecce Tricolori",
+          "url": "https://www.difesa.it/eng/primo-piano/frecce-tricolori-turn-63/49468.html",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Aeronautica Militare display programme brochure",
+          "url": "https://www.aeronautica.difesa.it/wp-content/uploads/2024/05/brochure_2024_ultima.pdf",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 10,
+          "label": "10番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "saudi_hawks",
+      "name": "Saudi Hawks",
+      "country": "Saudi Arabia",
+      "region": "Middle East",
+      "category": "military",
+      "aircraft": {
+        "type": "BAE Systems Hawk T-165 (2026 transition reference)",
+        "displayCount": 6,
+        "reserveCount": 1
+      },
+      "seasonReference": "2026 transition",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "legacy-smoke-reference"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "legacy-smoke-reference"
+          },
+          {
+            "id": "green",
+            "name": "green",
+            "hex": "#159447",
+            "status": "legacy-smoke-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "The team transitioned aircraft in 2025-26; the 2026 report describes a six-ship display. The tricolour palette is a legacy Hawk reference, not confirmed for the new T-165 configuration."
+      },
+      "formations": [
+        {
+          "name": "2026 six-ship display",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "2026-secondary-reference"
+        },
+        {
+          "name": "Previous seven-Hawk display",
+          "aircraftCount": 7,
+          "pattern": "seven-ship",
+          "status": "historical-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Saudi Press Agency team announcement",
+          "url": "https://www.spa.gov.sa/w1860838",
+          "kind": "government",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "World Defense Show 2026 display-team report",
+          "url": "https://www.irishairpics.com/photo-reports/World-Defense-Show-2026-Display-Teams/",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "patrulla_aguila",
+      "name": "Patrulla Águila",
+      "country": "Spain",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "CASA C-101 Aviojet (transition status should be checked)",
+        "displayCount": 7,
+        "reserveCount": null
+      },
+      "seasonReference": "2024/2026 reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "yellow",
+            "name": "yellow",
+            "hex": "#F2C52B",
+            "status": "documented-dye-colour",
+            "note": "Partial palette only; not a complete aircraft-by-aircraft mapping."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Seven-aircraft reference. Yellow dye is documented; the dataset deliberately does not infer a complete national-colour allocation."
+      },
+      "formations": [
+        {
+          "name": "Seven-aircraft team display",
+          "aircraftCount": 7,
+          "pattern": "seven-ship",
+          "status": "team-reference"
+        },
+        {
+          "name": "Synchronized ground sequence",
+          "aircraftCount": 7,
+          "pattern": "ground-sequence",
+          "status": "team-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "AIRPOWER team profile",
+          "url": "https://www.airpower.gv.at/patrulla_aquila/?lang=en",
+          "kind": "airshow-organizer",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Spanish Air Force yellow smoke dye procurement",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=1nGuYhctVtjKQ5qjthoHfQ9ejKGlxn492eG8ACH7d3abJVnkse%2FEk7p3ps4VfcJieJMNPgq0bGtM7ufbqKk3tM71X1fODlPsuNZKT1aMLiE%3D&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4",
+          "kind": "official-procurement",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "turkish_stars",
+      "name": "Turkish Stars",
+      "country": "Türkiye",
+      "region": "Europe/Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "NF-5A/B Freedom Fighter",
+        "displayCount": 8,
+        "reserveCount": null
+      },
+      "seasonReference": "team reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Eight aircraft are listed in the team profile. No verified official smoke-dye palette was found; manual colour remains available."
+      },
+      "formations": [
+        {
+          "name": "Eight-aircraft team formation",
+          "aircraftCount": 8,
+          "pattern": "eight-ship",
+          "status": "secondary-reference"
+        },
+        {
+          "name": "Four-ship formation (historical early programme)",
+          "aircraftCount": 4,
+          "pattern": "diamond-four",
+          "status": "historical-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Turkish Stars aircraft and team profile",
+          "url": "https://www.milavia.net/airshows/display-teams/turkish-stars/",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "suryakiran",
+      "name": "Suryakiran Aerobatic Team",
+      "country": "India",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "BAE Hawk Mk.132",
+        "displayCount": 9,
+        "reserveCount": null
+      },
+      "seasonReference": "2026",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "saffron",
+            "name": "saffron",
+            "hex": "#FF9933",
+            "status": "government-confirmed"
+          },
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "government-confirmed"
+          },
+          {
+            "id": "green",
+            "name": "green",
+            "hex": "#138808",
+            "status": "government-confirmed"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Nine Hawk aircraft and saffron/white/green smoke pods are stated in the 2026 government release."
+      },
+      "formations": [
+        {
+          "name": "Nine-aircraft formation",
+          "aircraftCount": 9,
+          "pattern": "nine-ship",
+          "status": "government-release"
+        },
+        {
+          "name": "DNA figure",
+          "aircraftCount": 9,
+          "pattern": "smoke-drawing",
+          "status": "2026-display-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Press Information Bureau: Suryakiran 2026 display",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2312661&lang=2&reg=48",
+          "kind": "government",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "snowbirds",
+      "name": "Canadian Forces Snowbirds",
+      "country": "Canada",
+      "region": "North America",
+      "category": "military",
+      "aircraft": {
+        "type": "Canadair CT-114 Tutor (final season reference)",
+        "displayCount": 9,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 final CT-114 season",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "standard-smoke"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "historical-special-smoke"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Nine aircraft for the 2026 CT-114 season. Government of Canada states 2026 is the final CT-114 season; future aircraft and formation details can change."
+      },
+      "formations": [
+        {
+          "name": "Big Diamond",
+          "aircraftCount": 9,
+          "pattern": "diamond-nine",
+          "status": "team-reference"
+        },
+        {
+          "name": "Opposing solo passes",
+          "aircraftCount": 2,
+          "pattern": "opposition-pair",
+          "status": "team-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "RCAF Snowbirds FAQ",
+          "url": "https://www.canada.ca/en/air-force/services/showcasing/snowbirds/questions.html",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Government of Canada: 2026 final CT-114 season and replacement plan",
+          "url": "https://www.canada.ca/en/department-national-defence/news/2026/05/government-of-canada-to-procure-new-aircraft-for-the-iconic-canadian-forces-snowbirds.html",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "blue_angels",
+      "name": "Blue Angels",
+      "country": "United States",
+      "region": "North America",
+      "category": "military",
+      "aircraft": {
+        "type": "Boeing F/A-18E/F Super Hornet",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "2026/2027 schedule reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "simulator-display-default",
+            "note": "Official FAQ documents the smoke system; white is used as the simulator visual default, not a published dye list."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Six-aircraft display team. Smoke-system colour is not published in the cited FAQ; white is a simulator default."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft demonstration",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "official-team-reference"
+        },
+        {
+          "name": "Diamond and solo routines",
+          "aircraftCount": 6,
+          "pattern": "diamond-four-plus-solos",
+          "status": "official-programme-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "U.S. Navy Blue Angels FAQ",
+          "url": "https://www.blueangels.navy.mil/faq/default.htm",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Blue Angels official schedule",
+          "url": "https://blueangels.navy.mil/show/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "thunderbirds",
+      "name": "U.S. Air Force Thunderbirds",
+      "country": "United States",
+      "region": "North America",
+      "category": "military",
+      "aircraft": {
+        "type": "Lockheed Martin F-16C/D Fighting Falcon",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "official factsheet",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "simulator-display-default",
+            "note": "The factsheet describes the smoke-generating system; it does not specify a dye palette."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Six demonstration pilots: four-ship Diamond and two solo aircraft. White is a simulator default only."
+      },
+      "formations": [
+        {
+          "name": "Four-aircraft Diamond",
+          "aircraftCount": 4,
+          "pattern": "diamond-four",
+          "status": "official"
+        },
+        {
+          "name": "Two solo routines",
+          "aircraftCount": 2,
+          "pattern": "solo-pair",
+          "status": "official"
+        }
+      ],
+      "sources": [
+        {
+          "title": "U.S. Air Force Thunderbirds factsheet",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104552/thunderbirds/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "USAF Thunderbirds overview and maneuvers",
+          "url": "https://www.airforce.com/thunderbirds/overview",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "patrouille_suisse",
+      "name": "Patrouille Suisse",
+      "country": "Switzerland",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "Northrop F-5E/F Tiger II",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 team page",
+      "numbering": [
+        {
+          "number": 1,
+          "role": "Leader",
+          "source": "team page"
+        },
+        {
+          "number": 2,
+          "role": "Right Wing",
+          "source": "team page"
+        },
+        {
+          "number": 3,
+          "role": "Left Wing",
+          "source": "team page"
+        },
+        {
+          "number": 4,
+          "role": "Slot",
+          "source": "team page"
+        },
+        {
+          "number": 5,
+          "role": "2nd Solo",
+          "source": "team page"
+        },
+        {
+          "number": 6,
+          "role": "1st Solo",
+          "source": "team page"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "photo-reference",
+            "note": "White trails are visible in official imagery; exact system palette is not specified in the cited page."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Pilot role labels follow the official Swiss team page; display count is six for this simulator preset."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft team display",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "official-team-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Swiss Armed Forces Patrouille Suisse team",
+          "url": "https://www.vtg.admin.ch/en/patrouille-suisse-team-en",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Leader"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Right Wing"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Left Wing"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Slot"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "2nd Solo"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "1st Solo"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter Aerobatic Team",
+      "country": "Indonesia",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "KT-1B Woong Bee",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Six-aircraft KT-1B reference. No verified official colour palette included."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft team formation",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Jupiter Aerobatic Team profile",
+          "url": "https://aerobaticteams.net/en/teams/i81/Jupiter-Aerobatic-Team.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "esquadrilha_da_fumaca",
+      "name": "Esquadrilha da Fumaça (EDA)",
+      "country": "Brazil",
+      "region": "South America",
+      "category": "military",
+      "aircraft": {
+        "type": "Embraer A-29 Super Tucano",
+        "displayCount": 7,
+        "reserveCount": null
+      },
+      "seasonReference": "current EDA description",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "official-smoke-oil-reference",
+            "note": "Biodegradable smoke oil is stated; simulator white is the visual default."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Seven A-29 aircraft. Official material documents smoke-writing and 7-aircraft line-abreast displays."
+      },
+      "formations": [
+        {
+          "name": "Seven-aircraft line abreast",
+          "aircraftCount": 7,
+          "pattern": "line-abreast-seven",
+          "status": "official"
+        },
+        {
+          "name": "Smoke writing",
+          "aircraftCount": 7,
+          "pattern": "smoke-writing",
+          "status": "official"
+        },
+        {
+          "name": "24 sequence / around 50 aerobatic figures",
+          "aircraftCount": 7,
+          "pattern": "programme",
+          "status": "official"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Brazilian Air Force EDA official page",
+          "url": "https://www2.fab.mil.br/eda/index.php?tmpl=component",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Brazilian Air Force FAQ: smoke writing and display sequence",
+          "url": "https://www.fab.mil.br/perguntasfrequentes",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "halcones",
+      "name": "Escuadrilla de Alta Acrobacia Halcones",
+      "country": "Chile",
+      "region": "South America",
+      "category": "military",
+      "aircraft": {
+        "type": "Extra 300L (aircraft type reference)",
+        "displayCount": 5,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 insignia reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "insignia-reference"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "insignia-reference"
+          },
+          {
+            "id": "blue",
+            "name": "blue",
+            "hex": "#2458A6",
+            "status": "insignia-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Five aircraft and tricolour trails refer to the official 2026 heraldry depiction, not a verified current show roster or current smoke-system specification."
+      },
+      "formations": [
+        {
+          "name": "Five-aircraft insignia formation",
+          "aircraftCount": 5,
+          "pattern": "five-ship",
+          "status": "official-insignia-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Chilean Air Force heraldry regulation (2026)",
+          "url": "https://fach.mil.cl/gob_transp/marco_normativo/fach/reglamentos/e15.pdf",
+          "kind": "official-insignia",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "thunder_tigers",
+      "name": "Thunder Tigers",
+      "country": "Taiwan",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "AT-3 Tzu-Chiang",
+        "displayCount": 7,
+        "reserveCount": null
+      },
+      "seasonReference": "secondary team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "secondary-reference"
+          },
+          {
+            "id": "blue",
+            "name": "blue",
+            "hex": "#2458A6",
+            "status": "secondary-reference"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "secondary-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Secondary-source colour and aircraft reference; editable in the UI."
+      },
+      "formations": [
+        {
+          "name": "Seven-aircraft formation reference",
+          "aircraftCount": 7,
+          "pattern": "seven-ship",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Aerobatic Teams team directory",
+          "url": "https://aerobaticteams.net/en/teams/i185/Thunder-Tigers.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "roulettes",
+      "name": "RAAF Roulettes",
+      "country": "Australia",
+      "region": "Oceania",
+      "category": "military",
+      "aircraft": {
+        "type": "Pilatus PC-21",
+        "displayCount": 6,
+        "reserveCount": 1
+      },
+      "seasonReference": "2026",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "official-photo-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Six display aircraft and seven-member team. PC-21 replaced PC-9/A in 2019."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft formation display",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "official"
+        },
+        {
+          "name": "Various formation manoeuvres",
+          "aircraftCount": 6,
+          "pattern": "formation-sequence",
+          "status": "official"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Royal Australian Air Force Roulettes",
+          "url": "https://www.airforce.gov.au/community/event-participation/air-force-roulettes",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "RAAF 2026 display event",
+          "url": "https://www.airforce.gov.au/news-events/flying-activities-events/2026-05-16/raaf-celebrates-aviation-past-present-wings-over-shellharbour",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "black_eagles",
+      "name": "Black Eagles",
+      "country": "Republic of Korea",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "KAI T-50B Golden Eagle",
+        "displayCount": 8,
+        "reserveCount": null
+      },
+      "seasonReference": "2025-26 display reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Eight T-50B aircraft; official public-affairs material lists the named show figures. No confirmed smoke colour assigned."
+      },
+      "formations": [
+        {
+          "name": "Eight-ship display",
+          "aircraftCount": 8,
+          "pattern": "eight-ship",
+          "status": "official-reference"
+        },
+        {
+          "name": "Four-ship Double Helix",
+          "aircraftCount": 4,
+          "pattern": "double-helix-four",
+          "status": "official-reference"
+        },
+        {
+          "name": "Roll Back",
+          "aircraftCount": 8,
+          "pattern": "team-figure",
+          "status": "official-reference"
+        },
+        {
+          "name": "Afterburner Loop",
+          "aircraftCount": 8,
+          "pattern": "team-figure",
+          "status": "official-reference"
+        },
+        {
+          "name": "Typhoon Landing",
+          "aircraftCount": 8,
+          "pattern": "team-figure",
+          "status": "official-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "U.S. Air Force Osan Base: Black Eagles 2025",
+          "url": "https://www.osan.af.mil/News/Article-Display/Article/4151088/republic-of-korea-air-force-black-eagles-to-fly-at-osan-air-power-days-2025/",
+          "kind": "official-military-public-affairs",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "pc7_team",
+      "name": "Swiss PC-7 TEAM",
+      "country": "Switzerland",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "Pilatus PC-7",
+        "displayCount": 9,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 brochure",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "official-imagery-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Nine red-and-white PC-7 aircraft; Flying Diamond is a named 2026 formation. White trails are visible in the official 2025/2026 brochure."
+      },
+      "formations": [
+        {
+          "name": "Flying Diamond",
+          "aircraftCount": 9,
+          "pattern": "flying-diamond-nine",
+          "status": "official-2026-brochure"
+        },
+        {
+          "name": "Multiple crossings",
+          "aircraftCount": 9,
+          "pattern": "crossings",
+          "status": "official-team-history"
+        },
+        {
+          "name": "Mirror flights",
+          "aircraftCount": 2,
+          "pattern": "mirror-pair",
+          "status": "official-team-history"
+        },
+        {
+          "name": "Formation changes",
+          "aircraftCount": 9,
+          "pattern": "formation-change",
+          "status": "official-team-history"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Swiss Armed Forces PC-7 TEAM 2026 brochure",
+          "url": "https://www.vtg.admin.ch/dam/en/sd-web/g7F2BTyNKw4a/84_004_PC7_TEAM_Broschuere_2026.pdf",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "PC-7 TEAM official page",
+          "url": "https://www.vtg.admin.ch/en/the-pc-7-team",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "krila_oluje",
+      "name": "Krila Oluje (Wings of Storm)",
+      "country": "Croatia",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "Pilatus PC-9M",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "2026/2016",
+      "numbering": [
+        {
+          "range": [
+            1,
+            6
+          ],
+          "role": "Six-member formation team; exact slot descriptions vary by season",
+          "source": "MORH"
+        }
+      ],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "2026 presentation states six PC-9M aircraft, 21-minute full programme and 19 elements. Named figures from 2016 are historical references, not guaranteed 2026 sequence items."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft programme",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "official-2026"
+        },
+        {
+          "name": "Formation spin",
+          "aircraftCount": 6,
+          "pattern": "formation-spin",
+          "status": "official-historical-sequence"
+        },
+        {
+          "name": "Inverted diamond turn",
+          "aircraftCount": 6,
+          "pattern": "diamond-inverted",
+          "status": "official-historical-sequence"
+        },
+        {
+          "name": "Inside-outside loop",
+          "aircraftCount": 6,
+          "pattern": "loop-sequence",
+          "status": "official-historical-sequence"
+        },
+        {
+          "name": "Mirror brake",
+          "aircraftCount": 2,
+          "pattern": "mirror-pair",
+          "status": "official-historical-sequence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Croatian Ministry of Defence: 2026 programme presentation",
+          "url": "https://www.morh.hr/krila-oluje-predstavila-sluzbeni-program-i-novog-clana/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Croatian Ministry of Defence: 2016 sequence figures",
+          "url": "https://www.morh.hr/en/wings-of-storm-presents-the-season-2016-sequence-1/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Six-member formation team; exact slot descriptions vary by season"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "sarang",
+      "name": "Sarang Helicopter Display Team",
+      "country": "India",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "HAL Dhruv / Advanced Light Helicopter",
+        "displayCount": 4,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Four modified Dhruv helicopters are listed by the team directory. No smoke palette specified."
+      },
+      "formations": [
+        {
+          "name": "Four-helicopter team formation",
+          "aircraftCount": 4,
+          "pattern": "helicopter-diamond-four",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sarang team profile",
+          "url": "https://airshowdisplay.fr/en/display/indian-air-force-sarang-aerobatic-team",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "baltic_bees",
+      "name": "Baltic Bees Jet Team",
+      "country": "Latvia",
+      "region": "Europe",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Aero L-39 Albatros",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Civilian six-ship L-39 team based in Latvia. No verified smoke dye palette."
+      },
+      "formations": [
+        {
+          "name": "Six-ship jet formation",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "team-directory"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Baltic Bees Jet Team profile",
+          "url": "https://airshowdisplay.fr/en/display/baltic-bees-jet-team",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "midnight_hawks",
+      "name": "Midnight Hawks",
+      "country": "Finland",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "BAE Systems Hawk Mk.51",
+        "displayCount": 4,
+        "reserveCount": 1
+      },
+      "seasonReference": "official 2017 video description",
+      "numbering": [
+        {
+          "number": 1,
+          "role": "Team leader",
+          "source": "official video description"
+        },
+        {
+          "number": 4,
+          "role": "Camera/reference aircraft number",
+          "source": "official video description"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "simulator-default",
+            "note": "Smoke pods are documented; exact colour is not specified in the official description."
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Four Hawk Mk.51 aircraft in the display; one additional spare is reported in secondary team references."
+      },
+      "formations": [
+        {
+          "name": "Tight Diamond",
+          "aircraftCount": 4,
+          "pattern": "diamond-four",
+          "status": "official-video-description"
+        },
+        {
+          "name": "Dynamic breaks",
+          "aircraftCount": 4,
+          "pattern": "formation-break",
+          "status": "team-directory"
+        },
+        {
+          "name": "Opposition passes",
+          "aircraftCount": 2,
+          "pattern": "opposition-pair",
+          "status": "team-directory"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Finnish Defence Forces official Midnight Hawks video description",
+          "url": "https://www.youtube.com/watch?v=yfES5uNJa4g",
+          "kind": "official-video-description",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Midnight Hawks team profile",
+          "url": "https://airshowdisplay.fr/en/display/midnight-hawks",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team leader"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Camera/reference aircraft number"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "fursan_al_emarat",
+      "name": "Fursan Al Emarat",
+      "country": "United Arab Emirates",
+      "region": "Middle East",
+      "category": "military",
+      "aircraft": {
+        "type": "Aermacchi MB-339NAT",
+        "displayCount": 7,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 official team site",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "secondary-smoke-reference"
+          },
+          {
+            "id": "green",
+            "name": "green",
+            "hex": "#159447",
+            "status": "secondary-smoke-reference"
+          },
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "secondary-smoke-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Official site confirms seven display aircraft. National-colour smoke is secondary-source information; the black-and-gold paint scheme is not treated as a smoke colour."
+      },
+      "formations": [
+        {
+          "name": "Seven-aircraft national display",
+          "aircraftCount": 7,
+          "pattern": "seven-ship",
+          "status": "official-team-site"
+        },
+        {
+          "name": "UAE DNA smoke figure",
+          "aircraftCount": 7,
+          "pattern": "smoke-writing",
+          "status": "team-display-reference"
+        },
+        {
+          "name": "Two-aircraft barrel-roll finale reference",
+          "aircraftCount": 2,
+          "pattern": "paired-figure",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fursan Al Emarat official team website",
+          "url": "https://www.fursanalemarat.ae/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "The National team explainer and colour-smoke reference",
+          "url": "https://www.thenationalnews.com/uae/heritage/national-day-celebrations-what-you-need-to-know-about-uae-s-al-fursan-aerobatics-team-1.1119685",
+          "kind": "news",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "royal_jordanian_falcons",
+      "name": "Royal Jordanian Falcons",
+      "country": "Jordan",
+      "region": "Middle East",
+      "category": "military",
+      "aircraft": {
+        "type": "Extra 330LX",
+        "displayCount": 5,
+        "reserveCount": null
+      },
+      "seasonReference": "current official team site",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Official team website states five Extra 330LX aircraft. No verified smoke colour palette found."
+      },
+      "formations": [
+        {
+          "name": "Five-aircraft team display",
+          "aircraftCount": 5,
+          "pattern": "five-ship",
+          "status": "official-team-site"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Royal Jordanian Falcons official website",
+          "url": "https://rjfalcons.com/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "marche_verte",
+      "name": "La Marche Verte",
+      "country": "Morocco",
+      "region": "Africa",
+      "category": "military",
+      "aircraft": {
+        "type": "Mudry CAP 232",
+        "displayCount": 8,
+        "reserveCount": null
+      },
+      "seasonReference": "team profile",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "CAP 232 type is confirmed by the Portuguese Air Force profile; eight-ship count from airshow-directory reference."
+      },
+      "formations": [
+        {
+          "name": "Eight-aircraft aerobatic team",
+          "aircraftCount": 8,
+          "pattern": "eight-ship",
+          "status": "directory-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Portuguese Air Force team profile",
+          "url": "https://www.emfa.pt/p-1297-marche-verte",
+          "kind": "official-air-force-reference",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Airshow Display team profile",
+          "url": "https://airshowdisplay.fr/en/display/la-marche-verte",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "patriots_jet_team",
+      "name": "Patriots Jet Team",
+      "country": "United States",
+      "region": "North America",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Aero L-39 Albatros",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Civilian six-ship team based in California. No verified smoke palette supplied."
+      },
+      "formations": [
+        {
+          "name": "Six-ship jet formation",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "team-directory"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Patriots Jet Team profile",
+          "url": "https://airshowdisplay.fr/en/display/patriots-jet-team",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "silver_falcons",
+      "name": "Silver Falcons",
+      "country": "South Africa",
+      "region": "Africa",
+      "category": "military",
+      "aircraft": {
+        "type": "Pilatus PC-7 Mk II Astra",
+        "displayCount": 5,
+        "reserveCount": null
+      },
+      "seasonReference": "team reference",
+      "numbering": [
+        {
+          "number": 1,
+          "role": "Leader",
+          "source": "Airshow South Africa"
+        },
+        {
+          "number": 2,
+          "role": "No. 2",
+          "source": "Airshow South Africa"
+        },
+        {
+          "number": 3,
+          "role": "No. 3",
+          "source": "Airshow South Africa"
+        },
+        {
+          "number": 4,
+          "role": "No. 4",
+          "source": "Airshow South Africa"
+        },
+        {
+          "number": 5,
+          "role": "Soloist",
+          "source": "Airshow South Africa"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "simulator-default"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Five-ship PC-7 Mk II display reference. Team member roles are from a published event profile; white is a simulator default."
+      },
+      "formations": [
+        {
+          "name": "Five-aircraft precision formation",
+          "aircraftCount": 5,
+          "pattern": "five-ship",
+          "status": "team-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "South African Air Force Silver Falcons page",
+          "url": "https://www.saairforce.co.za/site/airforce/squadrons/silver_falcons.php",
+          "kind": "air-force-reference",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Airshow South Africa team roster",
+          "url": "https://www.airshowsa.org.za/about/heroes-of-the-sky.php",
+          "kind": "airshow-organizer",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Leader"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "No. 2"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "No. 3"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "No. 4"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Soloist"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "silver_stars",
+      "name": "Silver Stars",
+      "country": "Egypt",
+      "region": "Africa",
+      "category": "military",
+      "aircraft": {
+        "type": "Hongdu K-8E Karakorum",
+        "displayCount": 10,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [
+        {
+          "number": 1,
+          "role": "Star 1 / leader",
+          "source": "team directory"
+        },
+        {
+          "number": 10,
+          "role": "Solo",
+          "source": "team directory"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "secondary-smoke-reference"
+          },
+          {
+            "id": "red",
+            "name": "red",
+            "hex": "#D52B35",
+            "status": "secondary-smoke-reference"
+          },
+          {
+            "id": "blue",
+            "name": "blue",
+            "hex": "#2458A6",
+            "status": "secondary-smoke-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Secondary team directory lists ten K-8E aircraft: nine formation aircraft plus one solo, and white/red/blue smoke generators."
+      },
+      "formations": [
+        {
+          "name": "Nine-aircraft formation plus solo",
+          "aircraftCount": 10,
+          "pattern": "nine-plus-solo",
+          "status": "secondary-reference"
+        },
+        {
+          "name": "Eight display formations",
+          "aircraftCount": 9,
+          "pattern": "formation-set",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Silver Stars team profile",
+          "url": "https://aerobaticteams.net/en/teams/i159/Silver-Stars.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Star 1 / leader"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 10,
+          "label": "10番機",
+          "role": "Solo"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "orlik",
+      "name": "Orlik Aerobatic Team",
+      "country": "Poland",
+      "region": "Europe",
+      "category": "military",
+      "aircraft": {
+        "type": "PZL-130 TC-I Orlik",
+        "displayCount": 9,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "secondary-smoke-reference"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Nine PZL-130 aircraft and white smoke generators are listed by the team directory. Six smoke generators are noted, but the number in use can vary."
+      },
+      "formations": [
+        {
+          "name": "Nine-aircraft formation",
+          "aircraftCount": 9,
+          "pattern": "nine-ship",
+          "status": "secondary-reference"
+        },
+        {
+          "name": "Formation landing finale",
+          "aircraftCount": 9,
+          "pattern": "formation-landing",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Orlik team profile",
+          "url": "https://aerobaticteams.net/en/teams/i99/Orlik.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "patrulla_aspa",
+      "name": "Patrulla Aspa",
+      "country": "Spain",
+      "region": "Europe",
+      "category": "military-helicopter",
+      "aircraft": {
+        "type": "Airbus Helicopters EC-120B Colibrí / HE-25",
+        "displayCount": 5,
+        "reserveCount": null
+      },
+      "seasonReference": "official team page 2026",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Official team source confirms five EC-120 helicopters. No smoke system or smoke colour is specified; smoke is disabled by default for this team."
+      },
+      "formations": [
+        {
+          "name": "Five-helicopter display team",
+          "aircraftCount": 5,
+          "pattern": "helicopter-five",
+          "status": "official"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Patrulla Aspa official team page",
+          "url": "https://patrullaaspa.defensa.gob.es/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Patrulla Aspa official history and team composition",
+          "url": "https://patrullaaspa.defensa.gob.es/aspa.html",
+          "kind": "official",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Spanish Air and Space Force: Patrullas Aspa",
+          "url": "https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/Aire-y-Espacio/Patrullas/Patrulla/ded9621d-62a8-11ee-9e6c-005056bf91c5/",
+          "kind": "official",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "black_falcons_nz",
+      "name": "RNZAF Black Falcons",
+      "country": "New Zealand",
+      "region": "Oceania",
+      "category": "military",
+      "aircraft": {
+        "type": "Beechcraft T-6C Texan II",
+        "displayCount": 9,
+        "reserveCount": 2
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "The team directory reports the T-6 Texan II fleet and a nine-ship formation reference. Active season lineup should be rechecked."
+      },
+      "formations": [
+        {
+          "name": "Nine-ship Texan formation reference",
+          "aircraftCount": 9,
+          "pattern": "nine-ship",
+          "status": "secondary-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "RNZAF Black Falcons team profile",
+          "url": "https://airshowdisplay.fr/en/display/rnzaf-black-falcons",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 7,
+          "label": "7番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 8,
+          "label": "8番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 9,
+          "label": "9番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "team_torre",
+      "name": "Team Torre",
+      "country": "South Africa",
+      "region": "Africa",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Pitts Special",
+        "displayCount": 4,
+        "reserveCount": null
+      },
+      "seasonReference": "event organizer reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Civilian four-aircraft Pitts formation team reference. No smoke palette included."
+      },
+      "formations": [
+        {
+          "name": "Four-aircraft line-abreast loops",
+          "aircraftCount": 4,
+          "pattern": "line-abreast-four",
+          "status": "event-organizer-reference"
+        },
+        {
+          "name": "Formation aerobatics",
+          "aircraftCount": 4,
+          "pattern": "four-ship",
+          "status": "event-organizer-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Airshow South Africa team profile",
+          "url": "https://www.airshowsa.org.za/about/heroes-of-the-sky.php",
+          "kind": "airshow-organizer",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "goodyear_eagles",
+      "name": "Goodyear Eagles",
+      "country": "South Africa",
+      "region": "Africa",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Purpose-built aerobatic biplanes",
+        "displayCount": 4,
+        "reserveCount": null
+      },
+      "seasonReference": "event organizer reference",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Four-aircraft biplane formation reference from an airshow organiser. Exact aircraft subtypes are not asserted."
+      },
+      "formations": [
+        {
+          "name": "Switchblade",
+          "aircraftCount": 4,
+          "pattern": "opposition-passes",
+          "status": "event-organizer-reference"
+        },
+        {
+          "name": "Formation aerobatics",
+          "aircraftCount": 4,
+          "pattern": "four-ship",
+          "status": "event-organizer-reference"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Airshow South Africa display-team profile",
+          "url": "https://www.airshowsa.org.za/about/heroes-of-the-sky.php",
+          "kind": "airshow-organizer",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "fly_and_fun",
+      "name": "Fly & Fun Jet Team",
+      "country": "France",
+      "region": "Europe",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Aero L-39C Albatros",
+        "displayCount": 3,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "The directory says a third aircraft was added to the initial two-plane team. Team size can vary by event."
+      },
+      "formations": [
+        {
+          "name": "Three-aircraft L-39 patrol",
+          "aircraftCount": 3,
+          "pattern": "three-ship",
+          "status": "team-directory"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fly & Fun team profile",
+          "url": "https://airshowdisplay.fr/en/display/fly-and-fun",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "aerobatic_yakkers",
+      "name": "Aerobatic Yakkers",
+      "country": "Romania",
+      "region": "Europe",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Yakovlev Yak-52",
+        "displayCount": 2,
+        "reserveCount": null
+      },
+      "seasonReference": "team directory",
+      "numbering": [],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Two-pilot Yak-52 civilian display team; no smoke palette specified."
+      },
+      "formations": [
+        {
+          "name": "Two-aircraft formation aerobatics",
+          "aircraftCount": 2,
+          "pattern": "mirror-pair",
+          "status": "team-directory"
+        },
+        {
+          "name": "Loops and rolls display figures",
+          "aircraftCount": 2,
+          "pattern": "paired-aerobatics",
+          "status": "team-directory"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Aerobatic Yakkers team profile",
+          "url": "https://airshowdisplay.fr/en/display/aerobatic-yakkers",
+          "kind": "airshow-directory",
+          "checked": "2026-12-27"
+        }
+      ],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "bayi",
+      "name": "Bayi (August 1st) Aerobatic Team",
+      "country": "China",
+      "region": "Asia",
+      "category": "military",
+      "aircraft": {
+        "type": "Chengdu J-10C",
+        "displayCount": 6,
+        "reserveCount": 1
+      },
+      "seasonReference": "2026 Airshow China / Singapore Airshow",
+      "numbering": [],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Six J-10C aircraft flew the 2026 displays. Coloured smoke is documented, but the retrieved text does not specify the exact colour set or aircraft-by-aircraft assignment; use manual colours."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft synchronized roll",
+          "aircraftCount": 6,
+          "pattern": "synchronized-six",
+          "status": "2026-official-report"
+        },
+        {
+          "name": "Five-aircraft formation flypast",
+          "aircraftCount": 5,
+          "pattern": "flypast-five",
+          "status": "2026-official-report"
+        },
+        {
+          "name": "Four-aircraft line abreast flypast",
+          "aircraftCount": 4,
+          "pattern": "line-abreast-four",
+          "status": "2026-official-report"
+        },
+        {
+          "name": "Five-aircraft break / flower-like display",
+          "aircraftCount": 5,
+          "pattern": "flower-five",
+          "status": "2026-official-report"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "sources": [
+        {
+          "title": "China Ministry of National Defense: Bayi team at Singapore Airshow",
+          "url": "https://eng.mod.gov.cn/2025xb/D/V/16442027.html",
+          "kind": "official-government",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "CCTV Plus: Bayi team with coloured smoke at Airshow China 2026",
+          "url": "https://www.cctvplus.com/news/20261207/8511704.shtml",
+          "kind": "state-media",
+          "checked": "2026-12-27"
+        }
+      ],
+      "simulatorPreset": {
+        "width": 1.9,
+        "density": 3.6,
+        "opacity": 74,
+        "lifetime": 7.0,
+        "expansion": 2.4,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "red_bull_aerobatic",
+      "name": "Red Bull Aerobatic Team",
+      "country": "Czech Republic",
+      "region": "Europe",
+      "category": "civilian",
+      "aircraft": {
+        "type": "XtremeAir XA42 (current team reference)",
+        "displayCount": 4,
+        "reserveCount": null
+      },
+      "seasonReference": "2026 team identity / current lineup",
+      "numbering": [],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "smoke": {
+        "palettes": [
+          {
+            "id": "white",
+            "name": "white",
+            "hex": "#F2F3F4",
+            "status": "secondary-reported-smoke"
+          }
+        ],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Current team lists four pilots. XA42 is the aircraft reference; white smoke comes from a secondary team directory, so treat it as a reference palette."
+      },
+      "formations": [
+        {
+          "name": "Four-aircraft formation display",
+          "aircraftCount": 4,
+          "pattern": "four-ship",
+          "status": "official-team"
+        },
+        {
+          "name": "Mirror flight",
+          "aircraftCount": 2,
+          "pattern": "mirror-pair",
+          "status": "official-team"
+        },
+        {
+          "name": "Vertical formation loop",
+          "aircraftCount": 4,
+          "pattern": "formation-loop-four",
+          "status": "official-team"
+        },
+        {
+          "name": "Inverted formation loop",
+          "aircraftCount": 2,
+          "pattern": "inverted-mirror-pair",
+          "status": "official-team"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "sources": [
+        {
+          "title": "Red Bull Aerobatic Team official roster",
+          "url": "https://redbullaerobaticteam.com/",
+          "kind": "official-team",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Flying Bulls: Red Bull Aerobatic Team history and XA42 aircraft",
+          "url": "https://www.flyingbulls.at/en/friends/red-bull-aerobatic-team",
+          "kind": "official-team",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Aerobatic Teams: white smoke generators",
+          "url": "https://aerobaticteams.net/en/teams/i63/Flying-Bulls-Aerobatics-Team.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "red_bull_blanix",
+      "name": "Red Bull Blanix Aerobatic Team",
+      "country": "Austria",
+      "region": "Europe",
+      "category": "civilian-glider",
+      "aircraft": {
+        "type": "Let L-13 Blaník",
+        "displayCount": 2,
+        "reserveCount": null
+      },
+      "seasonReference": "current Red Bull team profile",
+      "numbering": [],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Two L-13 gliders; official profile mentions wingtip smoke and light effects. Smoke colour is not specified. This is a two-aircraft glider display reference."
+      },
+      "formations": [
+        {
+          "name": "Mirror flight",
+          "aircraftCount": 2,
+          "pattern": "mirror-pair",
+          "status": "official-team"
+        },
+        {
+          "name": "Paired glider aerobatics",
+          "aircraftCount": 2,
+          "pattern": "paired-aerobatics",
+          "status": "official-team"
+        }
+      ],
+      "simulatorSmokeStreams": 2,
+      "sources": [
+        {
+          "title": "Red Bull official team profile",
+          "url": "https://www.redbull.com/int-en/athlete/red-bull-blanix-aerobatic-team",
+          "kind": "official-team",
+          "checked": "2026-12-27"
+        }
+      ],
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    },
+    {
+      "id": "krisakti",
+      "name": "KRISAKTI / 1Malaysia Aerial Display Team",
+      "country": "Malaysia",
+      "region": "Asia",
+      "category": "civilian",
+      "aircraft": {
+        "type": "Extra 300L / Extra 330",
+        "displayCount": 6,
+        "reserveCount": null
+      },
+      "seasonReference": "specialist team-directory reference",
+      "numbering": [],
+      "numberSlots": [
+        {
+          "number": 1,
+          "label": "1番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 2,
+          "label": "2番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 3,
+          "label": "3番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 4,
+          "label": "4番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 5,
+          "label": "5番機",
+          "role": "Team member / slot not published"
+        },
+        {
+          "number": 6,
+          "label": "6番機",
+          "role": "Team member / slot not published"
+        }
+      ],
+      "smoke": {
+        "palettes": [],
+        "simulatorDefault": "#F2F3F4",
+        "note": "Specialist directory lists six Extra 300L/330 aircraft. No verified smoke palette was found; choose a manual colour."
+      },
+      "formations": [
+        {
+          "name": "Six-aircraft team formation",
+          "aircraftCount": 6,
+          "pattern": "six-ship",
+          "status": "secondary-reference"
+        },
+        {
+          "name": "Formation aerobatic display",
+          "aircraftCount": 6,
+          "pattern": "formation-sequence",
+          "status": "secondary-reference"
+        }
+      ],
+      "simulatorSmokeStreams": 1,
+      "sources": [
+        {
+          "title": "Aerobatic Teams: KRISAKTI profile",
+          "url": "https://aerobaticteams.net/en/teams/i86/KRISAKTI.html",
+          "kind": "secondary",
+          "checked": "2026-12-27"
+        }
+      ],
+      "simulatorPreset": {
+        "width": 1.45,
+        "density": 2.8,
+        "opacity": 68,
+        "lifetime": 6.0,
+        "expansion": 2.1,
+        "source": "simulator-estimate"
+      }
+    }
+  ],
+  "formationLibrary": [
+    {
+      "id": "diamond-four",
+      "name": "Diamond (4)",
+      "aircraftCount": 4,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "diamond-eight",
+      "name": "Diamond (8)",
+      "aircraftCount": 8,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "diamond-nine",
+      "name": "Flying Diamond (9)",
+      "aircraftCount": 9,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "line-abreast-four",
+      "name": "Line Abreast (4)",
+      "aircraftCount": 4,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "line-abreast-seven",
+      "name": "Line Abreast (7)",
+      "aircraftCount": 7,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "echelon",
+      "name": "Echelon",
+      "aircraftCount": null,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "v-formation",
+      "name": "V Formation",
+      "aircraftCount": null,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "arrowhead",
+      "name": "Arrowhead",
+      "aircraftCount": null,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "fan-five",
+      "name": "Fan / Rainfall (5)",
+      "aircraftCount": 5,
+      "category": "smoke-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "star-five",
+      "name": "Star Cross (5)",
+      "aircraftCount": 5,
+      "category": "smoke-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "heart-three",
+      "name": "Vertical Cupid (3)",
+      "aircraftCount": 3,
+      "category": "smoke-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "opposition-pair",
+      "name": "Opposition Pair",
+      "aircraftCount": 2,
+      "category": "display-segment",
+      "teamSpecific": false
+    },
+    {
+      "id": "mirror-pair",
+      "name": "Mirror Pair",
+      "aircraftCount": 2,
+      "category": "display-segment",
+      "teamSpecific": false
+    },
+    {
+      "id": "double-helix-four",
+      "name": "Double Helix (4)",
+      "aircraftCount": 4,
+      "category": "named-display-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "nine-plus-solo",
+      "name": "Nine formation + solo",
+      "aircraftCount": 10,
+      "category": "team-configuration",
+      "teamSpecific": true
+    },
+    {
+      "id": "helicopter-diamond-four",
+      "name": "Helicopter Diamond (4)",
+      "aircraftCount": 4,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "smoke-writing",
+      "name": "Smoke Writing",
+      "aircraftCount": null,
+      "category": "smoke-figure",
+      "teamSpecific": false
+    },
+    {
+      "id": "formation-change",
+      "name": "Formation Change Sequence",
+      "aircraftCount": null,
+      "category": "display-segment",
+      "teamSpecific": false
+    },
+    {
+      "id": "synchronized-six",
+      "name": "Synchronized Roll (6)",
+      "aircraftCount": 6,
+      "category": "display-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "flypast-five",
+      "name": "Five-aircraft Flypast",
+      "aircraftCount": 5,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "flower-five",
+      "name": "Flower-like Break (5)",
+      "aircraftCount": 5,
+      "category": "display-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "formation-loop-four",
+      "name": "Formation Loop (4)",
+      "aircraftCount": 4,
+      "category": "display-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "inverted-mirror-pair",
+      "name": "Inverted Mirror Pair",
+      "aircraftCount": 2,
+      "category": "display-figure",
+      "teamSpecific": true
+    },
+    {
+      "id": "helicopter-five",
+      "name": "Helicopter Team (5)",
+      "aircraftCount": 5,
+      "category": "formation",
+      "teamSpecific": true
+    },
+    {
+      "id": "delta-five",
+      "name": "Delta Formation (5)",
+      "aircraftCount": 5,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "front-five",
+      "name": "Front Section (5)",
+      "aircraftCount": 5,
+      "category": "formation",
+      "teamSpecific": true
+    },
+    {
+      "id": "rear-synchro-pair",
+      "name": "Rear Synchro Pair (2)",
+      "aircraftCount": 2,
+      "category": "formation",
+      "teamSpecific": true
+    },
+    {
+      "id": "nine-ship",
+      "name": "Nine-aircraft Formation",
+      "aircraftCount": 9,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "eight-ship",
+      "name": "Eight-aircraft Formation",
+      "aircraftCount": 8,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "seven-ship",
+      "name": "Seven-aircraft Formation",
+      "aircraftCount": 7,
+      "category": "formation",
+      "teamSpecific": false
+    },
+    {
+      "id": "six-ship",
+      "name": "Six-aircraft Formation",
+      "aircraftCount": 6,
+      "category": "formation",
+      "teamSpecific": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "jasdf-blue",
+      "title": "Japan Air Self-Defense Force Blue Impulse programme",
+      "url": "https://www.mod.go.jp/asdf/event/blueimpulse/program/",
+      "type": "official"
+    },
+    {
+      "id": "raf-red",
+      "title": "Royal Air Force Red Arrows displays",
+      "url": "https://www.raf.mod.uk/display-teams/red-arrows/displays/",
+      "type": "official"
+    },
+    {
+      "id": "black-eagles",
+      "title": "Osan Air Base / U.S. Air Force report on Black Eagles",
+      "url": "https://www.osan.af.mil/News/Article-Display/Article/4151088/republic-of-korea-air-force-black-eagles-to-fly-at-osan-air-power-days-2025/",
+      "type": "official-military-public-affairs"
+    },
+    {
+      "id": "pc7-2026",
+      "title": "Swiss Armed Forces PC-7 TEAM 2026 brochure",
+      "url": "https://www.vtg.admin.ch/dam/en/sd-web/g7F2BTyNKw4a/84_004_PC7_TEAM_Broschuere_2026.pdf",
+      "type": "official"
+    },
+    {
+      "id": "krila-2026",
+      "title": "Croatian Ministry of Defence Krila Oluje 2026 programme",
+      "url": "https://www.morh.hr/krila-oluje-predstavila-sluzbeni-program-i-novog-clana/",
+      "type": "official"
+    },
+    {
+      "id": "raaf-roulettes",
+      "title": "Royal Australian Air Force Roulettes",
+      "url": "https://www.airforce.gov.au/community/event-participation/air-force-roulettes",
+      "type": "official"
+    },
+    {
+      "id": "cloudflare-do",
+      "title": "Cloudflare Durable Objects pricing",
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "type": "official"
+    },
+    {
+      "id": "bayi-2026",
+      "title": "China MND Bayi Team 2026 display report",
+      "url": "https://eng.mod.gov.cn/2025xb/D/V/16442027.html",
+      "type": "official"
+    },
+    {
+      "id": "redbull-aerobatic-2026",
+      "title": "Red Bull Aerobatic Team official roster",
+      "url": "https://redbullaerobaticteam.com/",
+      "type": "official"
+    },
+    {
+      "id": "redbull-blanix",
+      "title": "Red Bull Blanix profile",
+      "url": "https://www.redbull.com/int-en/athlete/red-bull-blanix-aerobatic-team",
+      "type": "official"
+    },
+    {
+      "id": "krisakti",
+      "title": "KRISAKTI team reference",
+      "url": "https://aerobaticteams.net/en/teams/i86/KRISAKTI.html",
+      "type": "secondary"
+    },
+    {
+      "id": "patrulla-aspa",
+      "title": "Patrulla Aspa official website",
+      "url": "https://patrullaaspa.defensa.gob.es/",
+      "type": "official"
+    }
+  ],
+  "stats": {
+    "teamCount": 40,
+    "formationCount": 31,
+    "numberSlotCount": 251
+  }
+}
