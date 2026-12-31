@@ -139,7 +139,7 @@
           },
           "class": "control-pad",
           "manipulator": {
-            "setter": "cycleFlaps"
+            "setter": "setAccessories"
           },
           "overlays": [
             {
@@ -5767,23 +5767,27 @@
         "comment": "Existing GLB interior node for car 16; visible in insideView cameras."
       }
     ],
+    "soundSet": "player",
     "sounds": [
       {
         "id": "cabinChime",
-        "file": "https://raw.githubusercontent.com/supermanone-boop/model/refs/heads/main/Record_2026-12-31-11-57-55_b783bf344239542886fee7b48fa4b892~3.mp4",
-        "loop": false,
-        "lowLatency": true,
-        "fadeDuration": 40,
+        "file": "https://huggingface.co/atmosphereatmosphere/oo/resolve/main/Record_2026-12-31-11-57-55_b783bf344239542886fee7b48fa4b892~3.mp4",
         "effects": {
-          "start": {
-            "value": "flapsTarget",
+          "play": {
+            "value": "accessoriesPosition",
             "between": [
               0.01,
               0.99
             ]
+          },
+          "filter": {
+            "value": "insideView",
+            "valueRamp": [
+              24000,
+              600
+            ]
           }
-        },
-        "comment": "Cabin chime linked from the user GitHub model repository. MP4 is used as requested; the published GeoFS sound type documents MP3 URLs, so MP4 decoding must be tested in the GeoFS client."
+        }
       }
     ],
     "shadowBox": [
@@ -5795,7 +5799,7 @@
         "yaw",
         "airbrakesPosition",
         "maxAngularVRatio",
-        "flapsTarget"
+        "accessoriesPosition"
       ],
       "wrap": []
     },
