@@ -1,0 +1,4 @@
+// AIRCRAFT_LIST の中へ追加（JSONはGitHub modelのルートへアップロード）
+        ["N700S 16両 のぞみ", "https://raw.githubusercontent.com/supermanone-boop/model/refs/heads/main/N700S_Nozomi_aircraft.json", "9301", "", "", "Ground Vehicles"],
+        ["N700S 16両 ひかり", "https://raw.githubusercontent.com/supermanone-boop/model/refs/heads/main/N700S_Hikari_aircraft.json", "9302", "", "", "Ground Vehicles"],
+        ["N700S 16両 こだま", "https://raw.githubusercontent.com/supermanone-boop/model/refs/heads/main/N700S_Kodama_aircraft.json", "9303", "", "", "Ground Vehicles"],

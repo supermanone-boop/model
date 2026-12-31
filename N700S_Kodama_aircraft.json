@@ -1,0 +1,5806 @@
+[
+  {
+    "mass": 700000,
+    "dragFactor": 13,
+    "airbrakesTravelTime": 1.8,
+    "optionalAnimatedPartTravelTime": 0.8,
+    "accessoriesTravelTime": 2,
+    "cockpitShadowMapMaxDistance": 50,
+    "zeroRPMAltitude": 35000,
+    "minRPM": 0,
+    "maxRPM": 6000,
+    "driveRatio": 0.25,
+    "engineInertia": 0.6,
+    "startupTime": 1,
+    "startAltitude": 0.1,
+    "startTilt": 0,
+    "minimumSpeed": 0,
+    "autopilot": false,
+    "cockpitScaleFix": 1.0,
+    "cameras": {
+      "cockpit": [
+        0,
+        2.25,
+        184.0
+      ],
+      "follow": [
+        0,
+        24.0,
+        -470.0
+      ],
+      "GreenCar08": {
+        "position": [
+          0,
+          2.15,
+          12.5
+        ],
+        "orientation": [
+          0,
+          0,
+          0
+        ],
+        "rotatable": true,
+        "insideView": true
+      },
+      "GreenCar09": {
+        "position": [
+          0,
+          2.15,
+          -12.5
+        ],
+        "orientation": [
+          0,
+          0,
+          0
+        ],
+        "rotatable": true,
+        "insideView": true
+      }
+    },
+    "contactProperties": {
+      "wheel": {
+        "rollingFriction": 0.012,
+        "frictionCoef": 0.85,
+        "dynamicFriction": 0.72,
+        "damping": 5
+      }
+    },
+    "instruments": {
+      "optionDoors": {
+        "group": "controls",
+        "container": ".geofs-pads-container",
+        "overlay": {
+          "anchor": {
+            "x": 0,
+            "y": 0
+          },
+          "alignment": {
+            "x": "right",
+            "y": "bottom"
+          },
+          "position": {
+            "x": 60,
+            "y": 60
+          },
+          "inline": true,
+          "rescale": false,
+          "rescalePosition": false,
+          "size": {
+            "x": 64,
+            "y": 44
+          },
+          "class": "control-pad",
+          "manipulator": {
+            "setter": "setAirbrakes"
+          },
+          "overlays": [
+            {
+              "class": "control-pad-dyn-label",
+              "text": "DOOR",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 64,
+                "y": 44
+              },
+              "position": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      },
+      "optionChime": {
+        "group": "controls",
+        "container": ".geofs-pads-container",
+        "overlay": {
+          "anchor": {
+            "x": 0,
+            "y": 0
+          },
+          "alignment": {
+            "x": "right",
+            "y": "bottom"
+          },
+          "position": {
+            "x": 60,
+            "y": 112
+          },
+          "inline": true,
+          "rescale": false,
+          "rescalePosition": false,
+          "size": {
+            "x": 64,
+            "y": 44
+          },
+          "class": "control-pad",
+          "manipulator": {
+            "setter": "cycleFlaps"
+          },
+          "overlays": [
+            {
+              "class": "control-pad-dyn-label",
+              "text": "CHIME",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 64,
+                "y": 44
+              },
+              "position": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "parts": [
+      {
+        "name": "root",
+        "type": "root",
+        "model": "https://huggingface.co/atmosphereatmosphere/oo/resolve/main/N700S_Kodama.glb",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "points": {
+          "centerOfMass": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "trainFrame",
+        "type": "frame",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -1.05,
+            0.015,
+            -201.0
+          ],
+          [
+            1.05,
+            0.015,
+            -201.0
+          ],
+          [
+            -1.05,
+            0.015,
+            -151.0
+          ],
+          [
+            1.05,
+            0.015,
+            -151.0
+          ],
+          [
+            -1.05,
+            0.015,
+            151.0
+          ],
+          [
+            1.05,
+            0.015,
+            151.0
+          ],
+          [
+            -1.05,
+            0.015,
+            201.0
+          ],
+          [
+            1.05,
+            0.015,
+            201.0
+          ]
+        ],
+        "comment": "N700S 16-car frame. Contact points follow GLB Y-up / Z-longitudinal coordinates."
+      },
+      {
+        "name": "N700S_Traction",
+        "type": "engine",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "forceDirection": "Z",
+        "thrust": 220000,
+        "reverseThrust": 45000,
+        "comment": "Approximate 16-car distributed traction equivalent; tuned as a GeoFS vehicle force, not a motor-by-motor electrical simulation."
+      },
+      {
+        "name": "carriage_01",
+        "type": "none",
+        "node": "N700S_Car_01_head",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -8.594366926962348
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 14.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.3515625
+          }
+        ],
+        "comment": "Car 01: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_02",
+        "type": "none",
+        "node": "N700S_Car_02_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -7.448451336700702
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 10.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.22885416666666666
+          }
+        ],
+        "comment": "Car 02: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_03",
+        "type": "none",
+        "node": "N700S_Car_03_pantograph",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -6.302535746439055
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 7.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.13864583333333333
+          }
+        ],
+        "comment": "Car 03: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_04",
+        "type": "none",
+        "node": "N700S_Car_04_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -5.156620156177409
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 5.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.0759375
+          }
+        ],
+        "comment": "Car 04: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_05",
+        "type": "none",
+        "node": "N700S_Car_05_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -4.010704565915763
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 3.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.035729166666666666
+          }
+        ],
+        "comment": "Car 05: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_06",
+        "type": "none",
+        "node": "N700S_Car_06_pantograph",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -2.8647889756541165
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 1.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.013020833333333334
+          }
+        ],
+        "comment": "Car 06: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_07",
+        "type": "none",
+        "node": "N700S_Car_07_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -1.7188733853924696
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.0028125
+          }
+        ],
+        "comment": "Car 07: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_08",
+        "type": "none",
+        "node": "N700S_Car_08_green",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.5729577951308232
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": -0.00010416666666666667
+          }
+        ],
+        "comment": "Car 08: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_09",
+        "type": "none",
+        "node": "N700S_Car_09_green",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.5729577951308232
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.00010416666666666667
+          }
+        ],
+        "comment": "Car 09: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_10",
+        "type": "none",
+        "node": "N700S_Car_10_green",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 1.7188733853924696
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.0028125
+          }
+        ],
+        "comment": "Car 10: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_11",
+        "type": "none",
+        "node": "N700S_Car_11_pantograph",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 2.8647889756541165
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 1.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.013020833333333334
+          }
+        ],
+        "comment": "Car 11: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_12",
+        "type": "none",
+        "node": "N700S_Car_12_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 4.010704565915763
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 3.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.035729166666666666
+          }
+        ],
+        "comment": "Car 12: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_13",
+        "type": "none",
+        "node": "N700S_Car_13_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 5.156620156177409
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 5.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.0759375
+          }
+        ],
+        "comment": "Car 13: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_14",
+        "type": "none",
+        "node": "N700S_Car_14_pantograph",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 6.302535746439055
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 7.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.13864583333333333
+          }
+        ],
+        "comment": "Car 14: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_15",
+        "type": "none",
+        "node": "N700S_Car_15_standard",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 7.448451336700702
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 10.5625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.22885416666666666
+          }
+        ],
+        "comment": "Car 15: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "carriage_16",
+        "type": "none",
+        "node": "N700S_Car_16_tail",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 8.594366926962348
+          },
+          {
+            "type": "translate",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 14.0625
+          },
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "yaw",
+            "preoffset": -0.5,
+            "ratio": 0.3515625
+          }
+        ],
+        "comment": "Car 16: visual track curvature from GeoFS yaw input; node geometry/pose remains in GLB."
+      },
+      {
+        "name": "door_01_Door_1_Left",
+        "type": "none",
+        "node": "Car_01_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_01_Door_1_Right",
+        "type": "none",
+        "node": "Car_01_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_02_Door_1_Left",
+        "type": "none",
+        "node": "Car_02_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_02_Door_1_Right",
+        "type": "none",
+        "node": "Car_02_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_02_Door_2_Left",
+        "type": "none",
+        "node": "Car_02_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_02_Door_2_Right",
+        "type": "none",
+        "node": "Car_02_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_03_Door_1_Left",
+        "type": "none",
+        "node": "Car_03_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_03_Door_1_Right",
+        "type": "none",
+        "node": "Car_03_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_03_Door_2_Left",
+        "type": "none",
+        "node": "Car_03_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_03_Door_2_Right",
+        "type": "none",
+        "node": "Car_03_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_04_Door_1_Left",
+        "type": "none",
+        "node": "Car_04_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_04_Door_1_Right",
+        "type": "none",
+        "node": "Car_04_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_04_Door_2_Left",
+        "type": "none",
+        "node": "Car_04_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_04_Door_2_Right",
+        "type": "none",
+        "node": "Car_04_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_05_Door_1_Left",
+        "type": "none",
+        "node": "Car_05_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_05_Door_1_Right",
+        "type": "none",
+        "node": "Car_05_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_05_Door_2_Left",
+        "type": "none",
+        "node": "Car_05_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_05_Door_2_Right",
+        "type": "none",
+        "node": "Car_05_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_06_Door_1_Left",
+        "type": "none",
+        "node": "Car_06_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_06_Door_1_Right",
+        "type": "none",
+        "node": "Car_06_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_06_Door_2_Left",
+        "type": "none",
+        "node": "Car_06_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_06_Door_2_Right",
+        "type": "none",
+        "node": "Car_06_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_07_Door_1_Left",
+        "type": "none",
+        "node": "Car_07_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_07_Door_1_Right",
+        "type": "none",
+        "node": "Car_07_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_07_Door_2_Left",
+        "type": "none",
+        "node": "Car_07_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_07_Door_2_Right",
+        "type": "none",
+        "node": "Car_07_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_08_Door_1_Left",
+        "type": "none",
+        "node": "Car_08_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_08_Door_1_Right",
+        "type": "none",
+        "node": "Car_08_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_09_Door_1_Left",
+        "type": "none",
+        "node": "Car_09_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_09_Door_1_Right",
+        "type": "none",
+        "node": "Car_09_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_10_Door_1_Left",
+        "type": "none",
+        "node": "Car_10_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_10_Door_1_Right",
+        "type": "none",
+        "node": "Car_10_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_11_Door_1_Left",
+        "type": "none",
+        "node": "Car_11_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_11_Door_1_Right",
+        "type": "none",
+        "node": "Car_11_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_11_Door_2_Left",
+        "type": "none",
+        "node": "Car_11_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_11_Door_2_Right",
+        "type": "none",
+        "node": "Car_11_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_12_Door_1_Left",
+        "type": "none",
+        "node": "Car_12_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_12_Door_1_Right",
+        "type": "none",
+        "node": "Car_12_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_12_Door_2_Left",
+        "type": "none",
+        "node": "Car_12_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_12_Door_2_Right",
+        "type": "none",
+        "node": "Car_12_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_13_Door_1_Left",
+        "type": "none",
+        "node": "Car_13_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_13_Door_1_Right",
+        "type": "none",
+        "node": "Car_13_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_13_Door_2_Left",
+        "type": "none",
+        "node": "Car_13_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_13_Door_2_Right",
+        "type": "none",
+        "node": "Car_13_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_14_Door_1_Left",
+        "type": "none",
+        "node": "Car_14_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_14_Door_1_Right",
+        "type": "none",
+        "node": "Car_14_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_14_Door_2_Left",
+        "type": "none",
+        "node": "Car_14_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_14_Door_2_Right",
+        "type": "none",
+        "node": "Car_14_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_15_Door_1_Left",
+        "type": "none",
+        "node": "Car_15_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_15_Door_1_Right",
+        "type": "none",
+        "node": "Car_15_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_15_Door_2_Left",
+        "type": "none",
+        "node": "Car_15_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_15_Door_2_Right",
+        "type": "none",
+        "node": "Car_15_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_16_Door_1_Left",
+        "type": "none",
+        "node": "Car_16_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_16_Door_1_Right",
+        "type": "none",
+        "node": "Car_16_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": 0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_16_Door_2_Left",
+        "type": "none",
+        "node": "Car_16_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "door_16_Door_2_Right",
+        "type": "none",
+        "node": "Car_16_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "value": "airbrakesPosition",
+            "ratio": -0.949999988079071
+          }
+        ],
+        "comment": "Uses the original GLB door travel distance; airbrakesPosition 0=closed, 1=open."
+      },
+      {
+        "name": "wheel_01_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_01_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_01_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_02_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_02_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_03_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_03_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_04_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_04_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_05_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_05_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_06_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_06_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_07_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_07_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_08_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_08_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_09_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_09_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_10_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_10_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_11_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_11_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_12_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_12_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_13_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_13_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_14_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_14_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_15_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_15_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side+1_Axle1",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side+1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side+1_Axle2",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side+1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side+1_Axle3",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side+1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side+1_Axle4",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side+1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side-1_Axle1",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side-1_Axle1",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side-1_Axle2",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side-1_Axle2",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side-1_Axle3",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side-1_Axle3",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "wheel_16_Wheel_Side-1_Axle4",
+        "type": "wheel",
+        "node": "Car_16_Wheel_Side-1_Axle4",
+        "collisionPoints": [
+          [
+            0,
+            -0.43,
+            0
+          ]
+        ],
+        "suspension": {
+          "motion": "translate",
+          "axis": "Y",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5,
+          "restLength": 0.04
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "maxAngularVRatio",
+            "ratio": 57.29577951308232
+          }
+        ],
+        "comment": "Original 860 mm wheel mesh. X axle axis verified from source GLB wheel animation; angular speed converted rad/s to degrees."
+      },
+      {
+        "name": "interior_01",
+        "type": "none",
+        "node": "Car_01_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 01; visible in insideView cameras."
+      },
+      {
+        "name": "interior_02",
+        "type": "none",
+        "node": "Car_02_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 02; visible in insideView cameras."
+      },
+      {
+        "name": "interior_03",
+        "type": "none",
+        "node": "Car_03_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 03; visible in insideView cameras."
+      },
+      {
+        "name": "interior_04",
+        "type": "none",
+        "node": "Car_04_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 04; visible in insideView cameras."
+      },
+      {
+        "name": "interior_05",
+        "type": "none",
+        "node": "Car_05_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 05; visible in insideView cameras."
+      },
+      {
+        "name": "interior_06",
+        "type": "none",
+        "node": "Car_06_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 06; visible in insideView cameras."
+      },
+      {
+        "name": "interior_07",
+        "type": "none",
+        "node": "Car_07_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 07; visible in insideView cameras."
+      },
+      {
+        "name": "interior_08",
+        "type": "none",
+        "node": "Car_08_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 08; visible in insideView cameras."
+      },
+      {
+        "name": "interior_09",
+        "type": "none",
+        "node": "Car_09_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 09; visible in insideView cameras."
+      },
+      {
+        "name": "interior_10",
+        "type": "none",
+        "node": "Car_10_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 10; visible in insideView cameras."
+      },
+      {
+        "name": "interior_11",
+        "type": "none",
+        "node": "Car_11_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 11; visible in insideView cameras."
+      },
+      {
+        "name": "interior_12",
+        "type": "none",
+        "node": "Car_12_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 12; visible in insideView cameras."
+      },
+      {
+        "name": "interior_13",
+        "type": "none",
+        "node": "Car_13_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 13; visible in insideView cameras."
+      },
+      {
+        "name": "interior_14",
+        "type": "none",
+        "node": "Car_14_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 14; visible in insideView cameras."
+      },
+      {
+        "name": "interior_15",
+        "type": "none",
+        "node": "Car_15_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 15; visible in insideView cameras."
+      },
+      {
+        "name": "interior_16",
+        "type": "none",
+        "node": "Car_16_Interior",
+        "animations": [
+          {
+            "type": "show",
+            "value": "insideView",
+            "gt": 0.5
+          }
+        ],
+        "comment": "Existing GLB interior node for car 16; visible in insideView cameras."
+      }
+    ],
+    "sounds": [
+      {
+        "id": "cabinChime",
+        "file": "https://raw.githubusercontent.com/supermanone-boop/model/refs/heads/main/Record_2026-12-31-11-57-55_b783bf344239542886fee7b48fa4b892~3.mp4",
+        "loop": false,
+        "lowLatency": true,
+        "fadeDuration": 40,
+        "effects": {
+          "start": {
+            "value": "flapsTarget",
+            "between": [
+              0.01,
+              0.99
+            ]
+          }
+        },
+        "comment": "Cabin chime linked from the user GitHub model repository. MP4 is used as requested; the published GeoFS sound type documents MP3 URLs, so MP4 decoding must be tested in the GeoFS client."
+      }
+    ],
+    "shadowBox": [
+      405,
+      5.2
+    ],
+    "multiplayerSync": {
+      "values": [
+        "yaw",
+        "airbrakesPosition",
+        "maxAngularVRatio",
+        "flapsTarget"
+      ],
+      "wrap": []
+    },
+    "comment": "N700S 16-car Shinkansen (Kodama). Single embedded GLB; 16 articulated car nodes, 56 sliding doors, 128 wheel nodes. Updated: Hugging Face oo model URL, MP4-linked cabin chime control, two Green Car interior camera presets, and insideView-only visibility bindings for all 16 existing interior nodes. Original GLB mesh data and existing door/wheel/curve part definitions are preserved.",
+    "flapsSteps": 1,
+    "flapsTravelTime": 0.45
+  }
+]
