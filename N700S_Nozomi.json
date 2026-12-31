@@ -1,0 +1,4998 @@
+[
+  {
+    "comment": "N700S Nozomi 16-car GeoFS train definition. GLB nodes/door travel/curve profile are derived from the supplied N700S_Nozomi.glb. Train physics are an approximation.",
+    "mass": 700000,
+    "dragFactor": 13,
+    "tensorFactor": 0.02,
+    "com": [
+      0,
+      0,
+      0
+    ],
+    "flapsTravelTime": 0.2,
+    "flapsSteps": 1,
+    "airbrakesTravelTime": 0.1,
+    "optionalAnimatedPartTravelTime": 1.4,
+    "accessoriesTravelTime": 0.2,
+    "minRPM": 0,
+    "maxRPM": 6000,
+    "driveRatio": 0.25,
+    "engineInertia": 0.6,
+    "startupTime": 0,
+    "startAltitude": 0.03,
+    "startTilt": 0,
+    "minimumSpeed": 0,
+    "autopilot": false,
+    "instruments": {
+      "direction": {
+        "group": "controls",
+        "container": ".geofs-pads-container",
+        "overlay": {
+          "anchor": {
+            "x": 0,
+            "y": 0
+          },
+          "alignment": {
+            "x": "right",
+            "y": "bottom"
+          },
+          "position": {
+            "x": 60,
+            "y": 60
+          },
+          "inline": true,
+          "rescale": false,
+          "rescalePosition": false,
+          "size": {
+            "x": 50,
+            "y": 40
+          },
+          "class": "control-pad",
+          "manipulator": {
+            "setter": "cycleFlaps"
+          },
+          "overlays": [
+            {
+              "class": "control-pad-dyn-label",
+              "text": "DIR",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 50,
+                "y": 40
+              },
+              "position": {
+                "x": 0,
+                "y": 10
+              }
+            },
+            {
+              "animations": [
+                {
+                  "value": "flapsTarget",
+                  "type": "show",
+                  "ratio": 1,
+                  "inverse": 1
+                }
+              ],
+              "class": "control-pad-dyn-label",
+              "text": "FWD",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 50,
+                "y": 40
+              },
+              "position": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            {
+              "animations": [
+                {
+                  "value": "flapsTarget",
+                  "type": "show",
+                  "ratio": 1
+                }
+              ],
+              "class": "control-pad-dyn-label",
+              "text": "REV",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 50,
+                "y": 40
+              },
+              "position": {
+                "x": 0,
+                "y": -10
+              }
+            }
+          ]
+        }
+      },
+      "optionChime": {
+        "group": "controls",
+        "container": ".geofs-pads-container",
+        "overlay": {
+          "anchor": {
+            "x": 0,
+            "y": 0
+          },
+          "alignment": {
+            "x": "right",
+            "y": "bottom"
+          },
+          "position": {
+            "x": 60,
+            "y": 10
+          },
+          "inline": true,
+          "rescale": false,
+          "rescalePosition": false,
+          "size": {
+            "x": 50,
+            "y": 40
+          },
+          "class": "control-pad",
+          "manipulator": {
+            "setter": "setAirbrakes"
+          },
+          "overlays": [
+            {
+              "class": "control-pad-dyn-label",
+              "text": "CHIME",
+              "drawOrder": 1,
+              "anchor": {
+                "x": 0,
+                "y": 0
+              },
+              "size": {
+                "x": 50,
+                "y": 40
+              },
+              "position": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "parts": [
+      {
+        "name": "root",
+        "type": "root",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          90
+        ],
+        "model": "N700S_Nozomi.glb"
+      },
+      {
+        "name": "body",
+        "type": "frame",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            176.7,
+            -1.38,
+            0.16
+          ],
+          [
+            176.7,
+            1.38,
+            0.16
+          ],
+          [
+            198.3,
+            -1.38,
+            0.16
+          ],
+          [
+            198.3,
+            1.38,
+            0.16
+          ],
+          [
+            151.7,
+            -1.38,
+            0.16
+          ],
+          [
+            151.7,
+            1.38,
+            0.16
+          ],
+          [
+            173.3,
+            -1.38,
+            0.16
+          ],
+          [
+            173.3,
+            1.38,
+            0.16
+          ],
+          [
+            126.7,
+            -1.38,
+            0.16
+          ],
+          [
+            126.7,
+            1.38,
+            0.16
+          ],
+          [
+            148.3,
+            -1.38,
+            0.16
+          ],
+          [
+            148.3,
+            1.38,
+            0.16
+          ],
+          [
+            101.7,
+            -1.38,
+            0.16
+          ],
+          [
+            101.7,
+            1.38,
+            0.16
+          ],
+          [
+            123.3,
+            -1.38,
+            0.16
+          ],
+          [
+            123.3,
+            1.38,
+            0.16
+          ],
+          [
+            76.7,
+            -1.38,
+            0.16
+          ],
+          [
+            76.7,
+            1.38,
+            0.16
+          ],
+          [
+            98.3,
+            -1.38,
+            0.16
+          ],
+          [
+            98.3,
+            1.38,
+            0.16
+          ],
+          [
+            51.7,
+            -1.38,
+            0.16
+          ],
+          [
+            51.7,
+            1.38,
+            0.16
+          ],
+          [
+            73.3,
+            -1.38,
+            0.16
+          ],
+          [
+            73.3,
+            1.38,
+            0.16
+          ],
+          [
+            26.7,
+            -1.38,
+            0.16
+          ],
+          [
+            26.7,
+            1.38,
+            0.16
+          ],
+          [
+            48.3,
+            -1.38,
+            0.16
+          ],
+          [
+            48.3,
+            1.38,
+            0.16
+          ],
+          [
+            1.7,
+            -1.38,
+            0.16
+          ],
+          [
+            1.7,
+            1.38,
+            0.16
+          ],
+          [
+            23.3,
+            -1.38,
+            0.16
+          ],
+          [
+            23.3,
+            1.38,
+            0.16
+          ],
+          [
+            -23.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -23.3,
+            1.38,
+            0.16
+          ],
+          [
+            -1.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -1.7,
+            1.38,
+            0.16
+          ],
+          [
+            -48.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -48.3,
+            1.38,
+            0.16
+          ],
+          [
+            -26.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -26.7,
+            1.38,
+            0.16
+          ],
+          [
+            -73.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -73.3,
+            1.38,
+            0.16
+          ],
+          [
+            -51.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -51.7,
+            1.38,
+            0.16
+          ],
+          [
+            -98.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -98.3,
+            1.38,
+            0.16
+          ],
+          [
+            -76.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -76.7,
+            1.38,
+            0.16
+          ],
+          [
+            -123.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -123.3,
+            1.38,
+            0.16
+          ],
+          [
+            -101.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -101.7,
+            1.38,
+            0.16
+          ],
+          [
+            -148.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -148.3,
+            1.38,
+            0.16
+          ],
+          [
+            -126.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -126.7,
+            1.38,
+            0.16
+          ],
+          [
+            -173.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -173.3,
+            1.38,
+            0.16
+          ],
+          [
+            -151.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -151.7,
+            1.38,
+            0.16
+          ],
+          [
+            -198.3,
+            -1.38,
+            0.16
+          ],
+          [
+            -198.3,
+            1.38,
+            0.16
+          ],
+          [
+            -176.7,
+            -1.38,
+            0.16
+          ],
+          [
+            -176.7,
+            1.38,
+            0.16
+          ]
+        ]
+      },
+      {
+        "name": "tractionEngine",
+        "type": "engine",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "thrust": 505000,
+        "forceDirection": "X",
+        "points": {
+          "forceSourcePoint": [
+            0,
+            0,
+            0
+          ]
+        },
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "Z",
+            "value": "flapsTarget",
+            "ratio": 180
+          }
+        ]
+      },
+      {
+        "name": "C01_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          178.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          178.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          196.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          196.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          153.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          153.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          171.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          171.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          128.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          128.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          146.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          146.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          103.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          103.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          121.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          121.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          78.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          78.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          96.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          96.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          53.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          53.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          71.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          71.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          28.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          28.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          46.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          46.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          3.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          3.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          21.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          21.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -21.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -21.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -3.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -3.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -46.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -46.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -28.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -28.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -71.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -71.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -53.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -53.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -96.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -96.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -78.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -78.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -121.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -121.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -103.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -103.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -146.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -146.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -128.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -128.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -171.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -171.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -153.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -153.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Rear_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -196.25,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Rear_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -196.25,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Front_L_Wheel",
+        "type": "wheel",
+        "position": [
+          -178.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Front_R_Wheel",
+        "type": "wheel",
+        "position": [
+          -178.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "Car01Curve",
+        "type": "none",
+        "node": "N700S_Car_01_head",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 7.028
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 4.297
+          }
+        ]
+      },
+      {
+        "name": "Car02Curve",
+        "type": "none",
+        "node": "N700S_Car_02_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 5.279
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 3.724
+          }
+        ]
+      },
+      {
+        "name": "Car03Curve",
+        "type": "none",
+        "node": "N700S_Car_03_pantograph",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 3.78
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 3.151
+          }
+        ]
+      },
+      {
+        "name": "Car04Curve",
+        "type": "none",
+        "node": "N700S_Car_04_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 2.531
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 2.578
+          }
+        ]
+      },
+      {
+        "name": "Car05Curve",
+        "type": "none",
+        "node": "N700S_Car_05_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 1.531
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 2.005
+          }
+        ]
+      },
+      {
+        "name": "Car06Curve",
+        "type": "none",
+        "node": "N700S_Car_06_pantograph",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.781
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 1.432
+          }
+        ]
+      },
+      {
+        "name": "Car07Curve",
+        "type": "none",
+        "node": "N700S_Car_07_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.281
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 0.859
+          }
+        ]
+      },
+      {
+        "name": "Car08Curve",
+        "type": "none",
+        "node": "N700S_Car_08_green",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.031
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": 0.286
+          }
+        ]
+      },
+      {
+        "name": "Car09Curve",
+        "type": "none",
+        "node": "N700S_Car_09_green",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.031
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -0.286
+          }
+        ]
+      },
+      {
+        "name": "Car10Curve",
+        "type": "none",
+        "node": "N700S_Car_10_green",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.281
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -0.859
+          }
+        ]
+      },
+      {
+        "name": "Car11Curve",
+        "type": "none",
+        "node": "N700S_Car_11_pantograph",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 0.781
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -1.432
+          }
+        ]
+      },
+      {
+        "name": "Car12Curve",
+        "type": "none",
+        "node": "N700S_Car_12_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 1.531
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -2.005
+          }
+        ]
+      },
+      {
+        "name": "Car13Curve",
+        "type": "none",
+        "node": "N700S_Car_13_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 2.531
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -2.578
+          }
+        ]
+      },
+      {
+        "name": "Car14Curve",
+        "type": "none",
+        "node": "N700S_Car_14_pantograph",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 3.78
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -3.151
+          }
+        ]
+      },
+      {
+        "name": "Car15Curve",
+        "type": "none",
+        "node": "N700S_Car_15_standard",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 5.279
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -3.724
+          }
+        ]
+      },
+      {
+        "name": "Car16Curve",
+        "type": "none",
+        "node": "N700S_Car_16_tail",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "X",
+            "value": "yaw",
+            "ratio": 7.028
+          },
+          {
+            "type": "rotate",
+            "axis": "Y",
+            "frame": "parent",
+            "value": "yaw",
+            "ratio": -4.297
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_01_Door_1_Left",
+        "type": "none",
+        "node": "Car_01_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_01_Door_1_Right",
+        "type": "none",
+        "node": "Car_01_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_02_Door_1_Left",
+        "type": "none",
+        "node": "Car_02_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_02_Door_1_Right",
+        "type": "none",
+        "node": "Car_02_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_02_Door_2_Left",
+        "type": "none",
+        "node": "Car_02_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_02_Door_2_Right",
+        "type": "none",
+        "node": "Car_02_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_03_Door_1_Left",
+        "type": "none",
+        "node": "Car_03_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_03_Door_1_Right",
+        "type": "none",
+        "node": "Car_03_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_03_Door_2_Left",
+        "type": "none",
+        "node": "Car_03_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_03_Door_2_Right",
+        "type": "none",
+        "node": "Car_03_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_04_Door_1_Left",
+        "type": "none",
+        "node": "Car_04_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_04_Door_1_Right",
+        "type": "none",
+        "node": "Car_04_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_04_Door_2_Left",
+        "type": "none",
+        "node": "Car_04_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_04_Door_2_Right",
+        "type": "none",
+        "node": "Car_04_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_05_Door_1_Left",
+        "type": "none",
+        "node": "Car_05_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_05_Door_1_Right",
+        "type": "none",
+        "node": "Car_05_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_05_Door_2_Left",
+        "type": "none",
+        "node": "Car_05_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_05_Door_2_Right",
+        "type": "none",
+        "node": "Car_05_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_06_Door_1_Left",
+        "type": "none",
+        "node": "Car_06_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_06_Door_1_Right",
+        "type": "none",
+        "node": "Car_06_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_06_Door_2_Left",
+        "type": "none",
+        "node": "Car_06_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_06_Door_2_Right",
+        "type": "none",
+        "node": "Car_06_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_07_Door_1_Left",
+        "type": "none",
+        "node": "Car_07_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_07_Door_1_Right",
+        "type": "none",
+        "node": "Car_07_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_07_Door_2_Left",
+        "type": "none",
+        "node": "Car_07_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_07_Door_2_Right",
+        "type": "none",
+        "node": "Car_07_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_08_Door_1_Left",
+        "type": "none",
+        "node": "Car_08_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_08_Door_1_Right",
+        "type": "none",
+        "node": "Car_08_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_09_Door_1_Left",
+        "type": "none",
+        "node": "Car_09_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_09_Door_1_Right",
+        "type": "none",
+        "node": "Car_09_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_10_Door_1_Left",
+        "type": "none",
+        "node": "Car_10_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_10_Door_1_Right",
+        "type": "none",
+        "node": "Car_10_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_11_Door_1_Left",
+        "type": "none",
+        "node": "Car_11_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_11_Door_1_Right",
+        "type": "none",
+        "node": "Car_11_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_11_Door_2_Left",
+        "type": "none",
+        "node": "Car_11_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_11_Door_2_Right",
+        "type": "none",
+        "node": "Car_11_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_12_Door_1_Left",
+        "type": "none",
+        "node": "Car_12_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_12_Door_1_Right",
+        "type": "none",
+        "node": "Car_12_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_12_Door_2_Left",
+        "type": "none",
+        "node": "Car_12_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_12_Door_2_Right",
+        "type": "none",
+        "node": "Car_12_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_13_Door_1_Left",
+        "type": "none",
+        "node": "Car_13_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_13_Door_1_Right",
+        "type": "none",
+        "node": "Car_13_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_13_Door_2_Left",
+        "type": "none",
+        "node": "Car_13_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_13_Door_2_Right",
+        "type": "none",
+        "node": "Car_13_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_14_Door_1_Left",
+        "type": "none",
+        "node": "Car_14_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_14_Door_1_Right",
+        "type": "none",
+        "node": "Car_14_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_14_Door_2_Left",
+        "type": "none",
+        "node": "Car_14_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_14_Door_2_Right",
+        "type": "none",
+        "node": "Car_14_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_15_Door_1_Left",
+        "type": "none",
+        "node": "Car_15_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_15_Door_1_Right",
+        "type": "none",
+        "node": "Car_15_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_15_Door_2_Left",
+        "type": "none",
+        "node": "Car_15_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_15_Door_2_Right",
+        "type": "none",
+        "node": "Car_15_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_16_Door_1_Left",
+        "type": "none",
+        "node": "Car_16_Door_1_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_16_Door_1_Right",
+        "type": "none",
+        "node": "Car_16_Door_1_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": 0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_16_Door_2_Left",
+        "type": "none",
+        "node": "Car_16_Door_2_Left",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Door_Car_16_Door_2_Right",
+        "type": "none",
+        "node": "Car_16_Door_2_Right",
+        "animations": [
+          {
+            "type": "translate",
+            "axis": "Z",
+            "value": "optionalAnimatedPartPosition",
+            "ratio": -0.95
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_01_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_01_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_01_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_01_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_01_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_01_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_01_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_01_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_01_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C01_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_02_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_02_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_02_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_02_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_02_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_02_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_02_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_02_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_02_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C02_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_03_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_03_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_03_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_03_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_03_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_03_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_03_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_03_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_03_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C03_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_04_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_04_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_04_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_04_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_04_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_04_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_04_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_04_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_04_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C04_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_05_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_05_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_05_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_05_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_05_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_05_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_05_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_05_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_05_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C05_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_06_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_06_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_06_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_06_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_06_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_06_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_06_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_06_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_06_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C06_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_07_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_07_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_07_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_07_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_07_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_07_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_07_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_07_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_07_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C07_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_08_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_08_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_08_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_08_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_08_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_08_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_08_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_08_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_08_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C08_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_09_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_09_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_09_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_09_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_09_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_09_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_09_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_09_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_09_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C09_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_10_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_10_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_10_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_10_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_10_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_10_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_10_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_10_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_10_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C10_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_11_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_11_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_11_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_11_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_11_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_11_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_11_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_11_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_11_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C11_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_12_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_12_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_12_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_12_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_12_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_12_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_12_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_12_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_12_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C12_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_13_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_13_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_13_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_13_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_13_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_13_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_13_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_13_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_13_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C13_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_14_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_14_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_14_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_14_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_14_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_14_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_14_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_14_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_14_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C14_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_15_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_15_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_15_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_15_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_15_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_15_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_15_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_15_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_15_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C15_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side+1_Axle1",
+        "type": "none",
+        "node": "Car_16_Wheel_Side+1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side+1_Axle2",
+        "type": "none",
+        "node": "Car_16_Wheel_Side+1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Rear_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side+1_Axle3",
+        "type": "none",
+        "node": "Car_16_Wheel_Side+1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side+1_Axle4",
+        "type": "none",
+        "node": "Car_16_Wheel_Side+1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Front_R_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side-1_Axle1",
+        "type": "none",
+        "node": "Car_16_Wheel_Side-1_Axle1",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side-1_Axle2",
+        "type": "none",
+        "node": "Car_16_Wheel_Side-1_Axle2",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Rear_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side-1_Axle3",
+        "type": "none",
+        "node": "Car_16_Wheel_Side-1_Axle3",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      },
+      {
+        "name": "Visual_Car_16_Wheel_Side-1_Axle4",
+        "type": "none",
+        "node": "Car_16_Wheel_Side-1_Axle4",
+        "animations": [
+          {
+            "type": "rotate",
+            "axis": "X",
+            "value": "C16_Front_L_WheelRotation",
+            "ratio": 2
+          }
+        ]
+      }
+    ],
+    "contactProperties": {
+      "wheel": {
+        "frictionCoef": 60,
+        "dynamicFriction": 0.5,
+        "rollingFriction": 0.0001,
+        "damping": -2000
+      },
+      "frame": {
+        "frictionCoef": 2,
+        "dynamicFriction": 0.01,
+        "damping": 1
+      }
+    },
+    "soundSet": "player",
+    "sounds": [
+      {
+        "id": "nozomi_chime",
+        "file": "Record_2026-12-31-11-57-55_b783bf344239542886fee7b48fa4b892~3.mp3",
+        "effects": {
+          "play": {
+            "value": "airbrakesPosition",
+            "between": [
+              0.01,
+              0.99
+            ]
+          }
+        },
+        "fadeDuration": 50,
+        "loop": false,
+        "lowLatency": true
+      }
+    ],
+    "cameras": {
+      "follow": {
+        "distance": 225,
+        "lookAtHeight": 2.1
+      },
+      "cockpit": {
+        "position": [
+          190,
+          0,
+          2.65
+        ],
+        "FOV": 1.5
+      },
+      "Seat": {
+        "position": [
+          190,
+          0,
+          2.65
+        ],
+        "orientation": [
+          0,
+          0,
+          0
+        ],
+        "rotatable": true,
+        "insideView": true
+      }
+    },
+    "cockpitModel": true,
+    "cockpitShadowMapMaxDistance": 50,
+    "shadowBox": [
+      410,
+      6
+    ],
+    "multiplayerSync": {
+      "values": [
+        "yaw",
+        "optionalAnimatedPartPosition",
+        "C01_Rear_L_WheelRotation",
+        "C01_Rear_R_WheelRotation",
+        "C01_Front_L_WheelRotation",
+        "C01_Front_R_WheelRotation",
+        "C02_Rear_L_WheelRotation",
+        "C02_Rear_R_WheelRotation",
+        "C02_Front_L_WheelRotation",
+        "C02_Front_R_WheelRotation",
+        "C03_Rear_L_WheelRotation",
+        "C03_Rear_R_WheelRotation",
+        "C03_Front_L_WheelRotation",
+        "C03_Front_R_WheelRotation",
+        "C04_Rear_L_WheelRotation",
+        "C04_Rear_R_WheelRotation",
+        "C04_Front_L_WheelRotation",
+        "C04_Front_R_WheelRotation",
+        "C05_Rear_L_WheelRotation",
+        "C05_Rear_R_WheelRotation",
+        "C05_Front_L_WheelRotation",
+        "C05_Front_R_WheelRotation",
+        "C06_Rear_L_WheelRotation",
+        "C06_Rear_R_WheelRotation",
+        "C06_Front_L_WheelRotation",
+        "C06_Front_R_WheelRotation",
+        "C07_Rear_L_WheelRotation",
+        "C07_Rear_R_WheelRotation",
+        "C07_Front_L_WheelRotation",
+        "C07_Front_R_WheelRotation",
+        "C08_Rear_L_WheelRotation",
+        "C08_Rear_R_WheelRotation",
+        "C08_Front_L_WheelRotation",
+        "C08_Front_R_WheelRotation",
+        "C09_Rear_L_WheelRotation",
+        "C09_Rear_R_WheelRotation",
+        "C09_Front_L_WheelRotation",
+        "C09_Front_R_WheelRotation",
+        "C10_Rear_L_WheelRotation",
+        "C10_Rear_R_WheelRotation",
+        "C10_Front_L_WheelRotation",
+        "C10_Front_R_WheelRotation",
+        "C11_Rear_L_WheelRotation",
+        "C11_Rear_R_WheelRotation",
+        "C11_Front_L_WheelRotation",
+        "C11_Front_R_WheelRotation",
+        "C12_Rear_L_WheelRotation",
+        "C12_Rear_R_WheelRotation",
+        "C12_Front_L_WheelRotation",
+        "C12_Front_R_WheelRotation",
+        "C13_Rear_L_WheelRotation",
+        "C13_Rear_R_WheelRotation",
+        "C13_Front_L_WheelRotation",
+        "C13_Front_R_WheelRotation",
+        "C14_Rear_L_WheelRotation",
+        "C14_Rear_R_WheelRotation",
+        "C14_Front_L_WheelRotation",
+        "C14_Front_R_WheelRotation",
+        "C15_Rear_L_WheelRotation",
+        "C15_Rear_R_WheelRotation",
+        "C15_Front_L_WheelRotation",
+        "C15_Front_R_WheelRotation",
+        "C16_Rear_L_WheelRotation",
+        "C16_Rear_R_WheelRotation",
+        "C16_Front_L_WheelRotation",
+        "C16_Front_R_WheelRotation"
+      ],
+      "wrap": [
+        "C01_Rear_L_WheelRotation",
+        "C01_Rear_R_WheelRotation",
+        "C01_Front_L_WheelRotation",
+        "C01_Front_R_WheelRotation",
+        "C02_Rear_L_WheelRotation",
+        "C02_Rear_R_WheelRotation",
+        "C02_Front_L_WheelRotation",
+        "C02_Front_R_WheelRotation",
+        "C03_Rear_L_WheelRotation",
+        "C03_Rear_R_WheelRotation",
+        "C03_Front_L_WheelRotation",
+        "C03_Front_R_WheelRotation",
+        "C04_Rear_L_WheelRotation",
+        "C04_Rear_R_WheelRotation",
+        "C04_Front_L_WheelRotation",
+        "C04_Front_R_WheelRotation",
+        "C05_Rear_L_WheelRotation",
+        "C05_Rear_R_WheelRotation",
+        "C05_Front_L_WheelRotation",
+        "C05_Front_R_WheelRotation",
+        "C06_Rear_L_WheelRotation",
+        "C06_Rear_R_WheelRotation",
+        "C06_Front_L_WheelRotation",
+        "C06_Front_R_WheelRotation",
+        "C07_Rear_L_WheelRotation",
+        "C07_Rear_R_WheelRotation",
+        "C07_Front_L_WheelRotation",
+        "C07_Front_R_WheelRotation",
+        "C08_Rear_L_WheelRotation",
+        "C08_Rear_R_WheelRotation",
+        "C08_Front_L_WheelRotation",
+        "C08_Front_R_WheelRotation",
+        "C09_Rear_L_WheelRotation",
+        "C09_Rear_R_WheelRotation",
+        "C09_Front_L_WheelRotation",
+        "C09_Front_R_WheelRotation",
+        "C10_Rear_L_WheelRotation",
+        "C10_Rear_R_WheelRotation",
+        "C10_Front_L_WheelRotation",
+        "C10_Front_R_WheelRotation",
+        "C11_Rear_L_WheelRotation",
+        "C11_Rear_R_WheelRotation",
+        "C11_Front_L_WheelRotation",
+        "C11_Front_R_WheelRotation",
+        "C12_Rear_L_WheelRotation",
+        "C12_Rear_R_WheelRotation",
+        "C12_Front_L_WheelRotation",
+        "C12_Front_R_WheelRotation",
+        "C13_Rear_L_WheelRotation",
+        "C13_Rear_R_WheelRotation",
+        "C13_Front_L_WheelRotation",
+        "C13_Front_R_WheelRotation",
+        "C14_Rear_L_WheelRotation",
+        "C14_Rear_R_WheelRotation",
+        "C14_Front_L_WheelRotation",
+        "C14_Front_R_WheelRotation",
+        "C15_Rear_L_WheelRotation",
+        "C15_Rear_R_WheelRotation",
+        "C15_Front_L_WheelRotation",
+        "C15_Front_R_WheelRotation",
+        "C16_Rear_L_WheelRotation",
+        "C16_Rear_R_WheelRotation",
+        "C16_Front_L_WheelRotation",
+        "C16_Front_R_WheelRotation"
+      ]
+    }
+  }
+]
