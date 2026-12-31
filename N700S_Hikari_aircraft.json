@@ -18,16 +18,18 @@
     "autopilot": false,
     "cockpitScaleFix": 1.0,
     "cameras": {
-      "cockpit": [
-        0,
-        2.25,
-        184.0
-      ],
-      "follow": [
-        0,
-        24.0,
-        -470.0
-      ],
+      "cockpit": {
+        "position": [
+          0,
+          2.25,
+          184.0
+        ],
+        "FOV": 1.5
+      },
+      "follow": {
+        "distance": 470.612,
+        "lookAtHeight": 2.25
+      },
       "GreenCar08": {
         "position": [
           0,
@@ -231,7 +233,8 @@
             201.0
           ]
         ],
-        "comment": "N700S 16-car frame. Contact points follow GLB Y-up / Z-longitudinal coordinates."
+        "comment": "N700S 16-car frame. Contact points follow GLB Y-up / Z-longitudinal coordinates.",
+        "contactType": "wheel"
       },
       {
         "name": "N700S_Traction",
