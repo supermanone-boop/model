@@ -186,15 +186,6 @@
         "model": "N700S_Nozomi.glb"
       },
       {
-        "name": "body",
-        "type": "frame",
-        "position": [
-          0,
-          0,
-          0
-        ]
-      },
-      {
         "name": "tractionEngine",
         "type": "engine",
         "position": [
@@ -203,397 +194,13 @@
           0
         ],
         "thrust": 505000,
-        "forceDirection": "Y",
+        "forceDirection": "X",
         "points": {
           "forceSourcePoint": [
             0,
             0,
             0
           ]
-        }
-      },
-      {
-        "name": "C05_Rear_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          78.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C05_Rear_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          78.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C05_Front_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          96.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C05_Front_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          96.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C08_Rear_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          3.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C08_Rear_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          3.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C08_Front_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          21.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C08_Front_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          21.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C09_Rear_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          -21.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C09_Rear_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          -21.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C09_Front_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          -3.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C09_Front_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          -3.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C12_Rear_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          -96.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C12_Rear_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          -96.25,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C12_Front_L_Wheel",
-        "type": "wheel",
-        "position": [
-          0.836,
-          -78.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
-        }
-      },
-      {
-        "name": "C12_Front_R_Wheel",
-        "type": "wheel",
-        "position": [
-          -0.836,
-          -78.75,
-          0.43
-        ],
-        "collisionPoints": [
-          [
-            0,
-            0,
-            -0.458
-          ]
-        ],
-        "radius": 0.458,
-        "suspension": {
-          "motion": "translate",
-          "axis": "Z",
-          "ratio": 0.6,
-          "stiffness": 25,
-          "damping": 5
         }
       },
       {
@@ -605,11 +212,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -7.02795458
+            "ratio": 7.02795458
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 4.29784
@@ -625,11 +232,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -5.27938843
+            "ratio": 5.27938843
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 3.72479
@@ -645,11 +252,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -3.78030396
+            "ratio": 3.78030396
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 3.15175
@@ -665,11 +272,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -2.53082275
+            "ratio": 2.53082275
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 2.5787
@@ -685,11 +292,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -1.53109741
+            "ratio": 1.53109741
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 2.00566
@@ -705,11 +312,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.78121948
+            "ratio": 0.78121948
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 1.43261
@@ -725,11 +332,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.28125
+            "ratio": 0.28125
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 0.85957
@@ -745,11 +352,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.03125
+            "ratio": 0.03125
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": 0.28652
@@ -765,11 +372,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.03125
+            "ratio": 0.03125
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -0.28652
@@ -785,11 +392,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.28125
+            "ratio": 0.28125
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -0.85957
@@ -805,11 +412,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -0.78121948
+            "ratio": 0.78121948
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -1.43261
@@ -825,11 +432,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -1.53109741
+            "ratio": 1.53109741
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -2.00566
@@ -845,11 +452,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -2.53082275
+            "ratio": 2.53082275
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -2.5787
@@ -865,11 +472,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -3.78030396
+            "ratio": 3.78030396
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -3.15175
@@ -885,11 +492,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -5.27938843
+            "ratio": 5.27938843
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -3.72479
@@ -905,11 +512,11 @@
             "type": "translate",
             "axis": "X",
             "value": "trainCurveInput",
-            "ratio": -7.02795458
+            "ratio": 7.02795458
           },
           {
             "type": "rotate",
-            "axis": "Z",
+            "axis": "Y",
             "frame": "parent",
             "value": "trainCurveInput",
             "ratio": -4.29784
@@ -923,7 +530,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -936,7 +543,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -949,7 +556,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -962,7 +569,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -975,7 +582,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -988,7 +595,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1001,7 +608,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1014,7 +621,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1027,7 +634,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1040,7 +647,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1053,7 +660,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1066,7 +673,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1079,7 +686,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1092,7 +699,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1105,7 +712,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1118,7 +725,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1131,7 +738,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1144,7 +751,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1157,7 +764,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1170,7 +777,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1183,7 +790,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1196,7 +803,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1209,7 +816,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1222,7 +829,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1235,7 +842,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1248,7 +855,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1261,7 +868,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1274,7 +881,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1287,7 +894,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1300,7 +907,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1313,7 +920,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1326,7 +933,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1339,7 +946,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1352,7 +959,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1365,7 +972,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1378,7 +985,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1391,7 +998,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1404,7 +1011,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1417,7 +1024,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1430,7 +1037,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1443,7 +1050,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1456,7 +1063,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1469,7 +1076,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1482,7 +1089,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1495,7 +1102,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1508,7 +1115,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1521,7 +1128,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1534,7 +1141,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1547,7 +1154,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1560,7 +1167,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1573,7 +1180,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1586,7 +1193,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1599,7 +1206,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1612,7 +1219,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": 0.95
           }
@@ -1625,7 +1232,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1638,7 +1245,7 @@
         "animations": [
           {
             "type": "translate",
-            "axis": "Y",
+            "axis": "Z",
             "value": "optionalAnimatedPartPosition",
             "ratio": -0.95
           }
@@ -1653,8 +1260,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1667,8 +1273,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1681,8 +1286,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1695,8 +1299,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1709,8 +1312,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1723,8 +1325,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1737,8 +1338,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1751,8 +1351,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C01_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1765,8 +1364,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1779,8 +1377,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1793,8 +1390,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1807,8 +1403,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1821,8 +1416,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1835,8 +1429,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1849,8 +1442,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1863,8 +1455,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C02_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1877,8 +1468,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1891,8 +1481,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1905,8 +1494,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1919,8 +1507,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1933,8 +1520,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1947,8 +1533,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1961,8 +1546,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1975,8 +1559,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C03_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -1989,8 +1572,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2003,8 +1585,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2017,8 +1598,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2031,8 +1611,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2045,8 +1624,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2059,8 +1637,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2073,8 +1650,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2087,8 +1663,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C04_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2101,8 +1676,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2115,8 +1689,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2129,8 +1702,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2143,8 +1715,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2157,8 +1728,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2171,8 +1741,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2185,8 +1754,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2199,8 +1767,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C05_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2213,8 +1780,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2227,8 +1793,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2241,8 +1806,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2255,8 +1819,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2269,8 +1832,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2283,8 +1845,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2297,8 +1858,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2311,8 +1871,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C06_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2325,8 +1884,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2339,8 +1897,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2353,8 +1910,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2367,8 +1923,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2381,8 +1936,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2395,8 +1949,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2409,8 +1962,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2423,8 +1975,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C07_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2437,8 +1988,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2451,8 +2001,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2465,8 +2014,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2479,8 +2027,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2493,8 +2040,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2507,8 +2053,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2521,8 +2066,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2535,8 +2079,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C08_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2549,8 +2092,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2563,8 +2105,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2577,8 +2118,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2591,8 +2131,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2605,8 +2144,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2619,8 +2157,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2633,8 +2170,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2647,8 +2183,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C09_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2661,8 +2196,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2675,8 +2209,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2689,8 +2222,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2703,8 +2235,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2717,8 +2248,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2731,8 +2261,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2745,8 +2274,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2759,8 +2287,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C10_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2773,8 +2300,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2787,8 +2313,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2801,8 +2326,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2815,8 +2339,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2829,8 +2352,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2843,8 +2365,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2857,8 +2378,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2871,8 +2391,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C11_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2885,8 +2404,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2899,8 +2417,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2913,8 +2430,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2927,8 +2443,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2941,8 +2456,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2955,8 +2469,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2969,8 +2482,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2983,8 +2495,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C12_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -2997,8 +2508,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3011,8 +2521,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3025,8 +2534,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3039,8 +2547,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3053,8 +2560,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3067,8 +2573,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3081,8 +2586,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3095,8 +2599,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C13_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3109,8 +2612,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3123,8 +2625,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3137,8 +2638,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3151,8 +2651,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3165,8 +2664,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3179,8 +2677,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3193,8 +2690,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3207,8 +2703,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C14_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3221,8 +2716,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3235,8 +2729,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3249,8 +2742,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3263,8 +2755,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3277,8 +2768,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3291,8 +2781,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3305,8 +2794,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3319,8 +2807,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C15_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3333,8 +2820,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3347,8 +2833,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Rear_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3361,8 +2846,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3375,8 +2859,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Front_R_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3389,8 +2872,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3403,8 +2885,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Rear_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3417,8 +2898,7 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
@@ -3431,60 +2911,2512 @@
             "type": "rotate",
             "axis": "X",
             "value": "C16_Front_L_WheelRotation",
-            "ratio": -1,
-            "frame": "parent"
+            "ratio": 1
           }
         ]
       },
       {
-        "name": "N700S_ModelAxisAlign",
-        "type": "none",
-        "parent": "root",
-        "node": "N700S_16Car_Train",
+        "name": "C01_BodyFrame",
+        "type": "frame",
+        "parent": "Car01Curve",
         "position": [
           0,
           0,
           0
         ],
-        "rotation": [
-          0,
-          0,
-          180
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
         ]
       },
       {
-        "name": "N700S_YawRudder",
-        "type": "airfoil",
+        "name": "C02_BodyFrame",
+        "type": "frame",
+        "parent": "Car02Curve",
         "position": [
           0,
-          -183,
-          2.4
+          0,
+          0
         ],
-        "area": 64,
-        "forceDirection": "X",
-        "points": {
-          "forceSourcePoint": [
-            0,
-            0,
-            0
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
           ]
-        },
-        "animations": [
-          {
-            "type": "rotate",
-            "axis": "Z",
-            "value": "yaw",
-            "ratio": -23
-          }
         ]
+      },
+      {
+        "name": "C03_BodyFrame",
+        "type": "frame",
+        "parent": "Car03Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C04_BodyFrame",
+        "type": "frame",
+        "parent": "Car04Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C05_BodyFrame",
+        "type": "frame",
+        "parent": "Car05Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C06_BodyFrame",
+        "type": "frame",
+        "parent": "Car06Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C07_BodyFrame",
+        "type": "frame",
+        "parent": "Car07Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C08_BodyFrame",
+        "type": "frame",
+        "parent": "Car08Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C09_BodyFrame",
+        "type": "frame",
+        "parent": "Car09Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C10_BodyFrame",
+        "type": "frame",
+        "parent": "Car10Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C11_BodyFrame",
+        "type": "frame",
+        "parent": "Car11Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C12_BodyFrame",
+        "type": "frame",
+        "parent": "Car12Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C13_BodyFrame",
+        "type": "frame",
+        "parent": "Car13Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C14_BodyFrame",
+        "type": "frame",
+        "parent": "Car14Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C15_BodyFrame",
+        "type": "frame",
+        "parent": "Car15Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C16_BodyFrame",
+        "type": "frame",
+        "parent": "Car16Curve",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "collisionPoints": [
+          [
+            -10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            -10.0,
+            0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            -7.5,
+            0.705,
+            0.022
+          ],
+          [
+            7.5,
+            -0.705,
+            0.022
+          ],
+          [
+            7.5,
+            0.705,
+            0.022
+          ],
+          [
+            10.0,
+            -0.705,
+            0.022
+          ],
+          [
+            10.0,
+            0.705,
+            0.022
+          ]
+        ]
+      },
+      {
+        "name": "C01_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car01Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car01Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car01Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C01_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car01Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car02Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car02Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car02Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C02_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car02Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car03Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car03Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car03Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C03_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car03Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car04Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car04Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car04Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C04_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car04Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car05Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car05Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car05Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C05_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car05Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car06Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car06Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car06Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C06_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car06Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car07Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car07Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car07Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C07_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car07Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car08Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car08Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car08Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C08_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car08Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car09Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car09Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car09Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C09_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car09Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car10Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car10Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car10Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C10_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car10Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car11Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car11Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car11Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C11_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car11Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car12Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car12Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car12Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C12_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car12Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car13Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car13Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car13Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C13_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car13Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car14Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car14Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car14Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C14_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car14Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car15Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car15Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car15Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C15_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car15Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Rear_L_Wheel",
+        "type": "wheel",
+        "parent": "Car16Curve",
+        "position": [
+          -8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Front_L_Wheel",
+        "type": "wheel",
+        "parent": "Car16Curve",
+        "position": [
+          8.75,
+          -0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Rear_R_Wheel",
+        "type": "wheel",
+        "parent": "Car16Curve",
+        "position": [
+          -8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
+      },
+      {
+        "name": "C16_Front_R_Wheel",
+        "type": "wheel",
+        "parent": "Car16Curve",
+        "position": [
+          8.75,
+          0.836,
+          0.43
+        ],
+        "collisionPoints": [
+          [
+            0,
+            0,
+            -0.458
+          ]
+        ],
+        "radius": 0.458,
+        "contactType": "wheel",
+        "suspension": {
+          "motion": "translate",
+          "axis": "Z",
+          "ratio": 0.6,
+          "stiffness": 25,
+          "damping": 5
+        }
       }
     ],
     "contactProperties": {
       "wheel": {
-        "frictionCoef": 5,
-        "dynamicFriction": 0.01,
-        "rollingFriction": 1e-05,
-        "lockSpeed": 0.008,
+        "frictionCoef": 2,
+        "dynamicFriction": 0.5,
+        "rollingFriction": 0.0001,
         "damping": 1
       },
       "frame": {
@@ -3513,13 +5445,18 @@
       }
     ],
     "cameras": {
-      "follow": 225,
-      "lookAtHeight": 2.1,
-      "cockpit": [
-        0,
-        190,
-        2.65
-      ]
+      "follow": {
+        "distance": 225,
+        "lookAtHeight": 2.1
+      },
+      "cockpit": {
+        "position": [
+          190,
+          0,
+          2.65
+        ],
+        "FOV": 1.5
+      }
     },
     "cockpitModel": true,
     "cockpitShadowMapMaxDistance": 50,
